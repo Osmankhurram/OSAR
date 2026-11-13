@@ -10,7 +10,8 @@ import Combine
     @Published var errorMessage: String?
     @Published private(set) var purchasePending = false
     private var updatesTask: Task<Void, Never>?
-    init() {
+    init(observeTransactions: Bool = true) {
+        guard observeTransactions else { return }
         updatesTask = Task { [weak self] in
             for await result in Transaction.updates {
                 guard let self else { return }

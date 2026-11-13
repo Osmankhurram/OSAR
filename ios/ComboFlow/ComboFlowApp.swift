@@ -3,14 +3,19 @@ import SwiftUI
 @main
 struct ComboFlowApp: App {
     @StateObject private var history = HistoryStore()
-    @StateObject private var subscriptions = SubscriptionStore()
+    @StateObject private var subscriptions = SubscriptionStore(observeTransactions: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil)
     @StateObject private var account = AccountStore()
     var body: some Scene {
         WindowGroup {
             AppRootView()
                 .environmentObject(history).environmentObject(subscriptions).environmentObject(account)
                 .preferredColorScheme(.dark).tint(CF.yellow)
-                .task { history.setAccount(account.account); await subscriptions.load(); await account.restoreSession(); await account.sync(history) }
+                .task {
+                    history.setAccount(account.account)
+                    // Hosted unit tests install their own StoreKit environment.
+                    guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
+                    await subscriptions.load(); await account.restoreSession(); await account.sync(history)
+                }
         }
     }
 }
@@ -47,7 +52,9 @@ struct AppRootView: View {
         .sheet(isPresented: $showPaywall) { PaywallView() }
         .onChange(of: phase) { _, value in
             if value == .background { account.lockIfNeeded() }
-            if value == .active && !account.isLocked { Task { await subscriptions.refreshEntitlements(); await account.sync(history) } }
+            if value == .active && !account.isLocked && ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+                Task { await subscriptions.refreshEntitlements(); await account.sync(history) }
+            }
         }
         .onChange(of: account.account) { _, value in history.setAccount(value); Task { await account.sync(history) } }
         .onChange(of: account.isLocked) { _, value in if !value { history.setAccount(account.account) } }
