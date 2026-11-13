@@ -26,6 +26,11 @@ final class FlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Renews every week"].exists)
         app.swipeUp()
         app.swipeUp()
+        let terms = app.staticTexts["paywall.billingTerms"]
+        XCTAssertTrue(terms.exists)
+        XCTAssertTrue(terms.label.contains("payment begins after the trial"))
+        XCTAssertTrue(terms.label.contains("24 hours"))
+        XCTAssertTrue(app.staticTexts["Cancel anytime in You → Manage subscription."].exists)
         XCTAssertTrue(app.buttons["Restore purchases"].exists)
         XCTAssertTrue(app.buttons["Privacy"].exists)
         XCTAssertTrue(app.buttons["Terms"].exists)

@@ -68,7 +68,17 @@ struct SettingsView: View {
             Section("Membership") {
                 Button { showPaywall = true } label: { HStack { Label(subscriptions.hasPro ? "Combo Flow Pro is active" : "Explore Combo Flow Pro", systemImage: "sparkle"); Spacer(); Image(systemName: "arrow.up.right") } }
                 Button("Restore purchases") { Task { await subscriptions.restore() } }
-                Button("Manage subscription") { Task { if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene { try? await AppStore.showManageSubscriptions(in: scene) } } }
+                Button("Manage subscription") { Task {
+                    guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else {
+                        subscriptions.errorMessage = "Open iPhone Settings → your name → Subscriptions to manage or cancel your plan."
+                        return
+                    }
+                    do {
+                        try await AppStore.showManageSubscriptions(in: scene)
+                        await subscriptions.refreshEntitlements()
+                    } catch { subscriptions.errorMessage = "Couldn't open subscription settings. Open iPhone Settings → your name → Subscriptions to manage or cancel your plan." }
+                } }
+                Text("Cancel your trial or subscription anytime here. To avoid the next charge, cancel at least 24 hours before the trial or billing period ends.").font(.caption).foregroundStyle(CF.muted)
                 if let error = subscriptions.errorMessage { Text(error).font(.caption).foregroundStyle(CF.yellow) }
             }
             Section("In your corner") {
@@ -116,7 +126,8 @@ struct LegalView: View {
                     if page == .support {
                         supportEntry("Camera not working?", "Allow camera access in iPhone Settings → Combo Flow. Real camera training requires an iPhone; the simulator has no camera. No microphone access is needed.")
                         supportEntry("Getting no score?", "Step back until your hands, shoulders, and hips stay visible. Use even light, a stable phone, and slow movements. Unclear video is never given a made-up score.")
-                        supportEntry("How do I cancel?", "Open You → Manage subscription, or iPhone Settings → your name → Subscriptions. Deleting an account or app doesn't cancel an Apple subscription.")
+                        supportEntry("How does the free trial work?", "Eligible subscribers can try any Pro plan free for 7 days. After the trial, the selected weekly, monthly, or annual price renews automatically. Apple allows one introductory trial per subscription group; switching plans or reinstalling doesn't reset it.")
+                        supportEntry("How do I cancel?", "Cancel anytime in You → Manage subscription, or iPhone Settings → your name → Subscriptions. To avoid a charge, cancel at least 24 hours before your trial or billing period ends. Deleting an account or app doesn't cancel an Apple subscription.")
                         supportEntry("Where is my video?", "Video is discarded after analysis unless you turn on Keep recordings. Saved recordings stay on this phone and can be replayed from the log. They don't sync.")
                         supportEntry("New phone?", "Sign in with the same Apple account and enable progress sync. Restore purchases to recover your membership. Only previously synced results can be restored.")
                         if let email, let url = URL(string: "mailto:\(email)?subject=Combo%20Flow%20support") { Link("Email support", destination: url).font(.headline) }
@@ -137,7 +148,7 @@ struct LegalView: View {
     private var legalText: String {
         if let url = Bundle.main.url(forResource: page.rawValue, withExtension: "txt", subdirectory: "Legal"), let text = try? String(contentsOf: url, encoding: .utf8) { return text }
         if page == .privacy { return "Your training video is processed on this iPhone. Video is never sent to our servers or an AI provider. It is deleted after analysis unless you choose to keep it. Local files are protected by iOS and excluded from backup.\n\nAn optional Apple account stores a name, account identifier, and email if shared. Optional cloud sync stores session dates, technique choices, visible movement estimates, and feedback. We do not use advertising, tracking, or sell your data. Face ID is managed by iOS; we never receive face or biometric data.\n\nYou can export or delete your history and delete your account in You. Apple processes purchases. Cloud features use Supabase.\n\nThis development build is awaiting the operator's legal name, support address, retention details, and final published policy. These must be completed before public release." }
-        return "Combo Flow supports personal, non-contact movement practice. Demonstrations and feedback are estimates and can contain errors. They are not medical advice or a substitute for a qualified coach.\n\nSubscriptions renew automatically: 1 week cap at US$10 per week, Monthly at US$15 per month, Annual at US$126 per year. Annual saves 30% versus twelve US$15 monthly payments. The App Store purchase sheet shows your local price and billing terms. No free trial is included.\n\nCancel through your Apple Account at least 24 hours before renewal. Deleting your app or account does not cancel a subscription. Refund requests are handled by Apple.\n\nApple's standard Licensed Application End User License Agreement applies where selected in App Store Connect.\n\nThe operator's legal identity, support address, eligibility rules, and applicable consumer terms must be finalized before release."
+        return "Combo Flow supports personal, non-contact movement practice. Demonstrations and feedback are estimates and can contain errors. They are not medical advice or a substitute for a qualified coach.\n\nEligible subscribers receive a 7-day free trial when the App Store confirms the offer. One introductory offer is available per Apple Account in the Combo Flow Pro subscription group. After the trial, subscriptions renew automatically: 1 week cap at US$10 per week, Monthly at US$15 per month, Annual at US$126 per year. Annual saves 30% versus twelve US$15 monthly payments. The App Store purchase sheet shows your local price and billing terms. Without an eligible trial, payment is charged on confirmation.\n\nCancel anytime through You → Manage subscription or your Apple Account. To avoid the next charge, cancel at least 24 hours before the trial or current billing period ends. Deleting your app or account does not cancel a subscription. Refund requests are handled by Apple.\n\nApple's standard Licensed Application End User License Agreement applies where selected in App Store Connect.\n\nThe operator's legal identity, support address, eligibility rules, and applicable consumer terms must be finalized before release."
     }
     private var configuredURL: URL? {
         let key = page == .privacy ? "PRIVACY_URL" : "TERMS_URL"

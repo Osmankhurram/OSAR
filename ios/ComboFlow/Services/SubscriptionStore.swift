@@ -2,6 +2,17 @@ import Foundation
 import StoreKit
 import Combine
 
+enum FreeTrialPolicy {
+    // Never advertise seven free days based on eligibility alone: Apple may return
+    // eligible even when no introductory offer is configured for this storefront.
+    static func offersOneFreeWeek(isEligible: Bool, paymentMode: Product.SubscriptionOffer.PaymentMode,
+                                 price: Decimal, unit: Product.SubscriptionPeriod.Unit,
+                                 value: Int, periodCount: Int) -> Bool {
+        guard isEligible, paymentMode == .freeTrial, price == 0, periodCount == 1 else { return false }
+        return (unit == .week && value == 1) || (unit == .day && value == 7)
+    }
+}
+
 @MainActor final class SubscriptionStore: ObservableObject {
     static let productIDs = ["combo.flow.weekly", "combo.flow.monthly", "combo.flow.annual"]
     @Published private(set) var products: [Product] = []
@@ -9,6 +20,7 @@ import Combine
     @Published private(set) var isLoading = false
     @Published var errorMessage: String?
     @Published private(set) var purchasePending = false
+    @Published private(set) var freeTrialProductIDs: Set<String> = []
     private var updatesTask: Task<Void, Never>?
     init(observeTransactions: Bool = true) {
         guard observeTransactions else { return }
@@ -24,19 +36,31 @@ import Combine
     }
     deinit { updatesTask?.cancel() }
     func load() async {
+        guard !isLoading else { return }
         isLoading = true; defer { isLoading = false }
+        freeTrialProductIDs = []
         do {
             products = try await Product.products(for: Self.productIDs).sorted { a, b in
                 (Self.productIDs.firstIndex(of: a.id) ?? 0) < (Self.productIDs.firstIndex(of: b.id) ?? 0)
             }
             errorMessage = products.isEmpty ? "Subscriptions aren't available yet. Please try again later." : nil
-        } catch { errorMessage = "Couldn't load subscription options. Check your connection." }
+        } catch {
+            products = []
+            errorMessage = "Couldn't load subscription options. Check your connection."
+        }
         await refreshEntitlements()
     }
-    func purchase(_ product: Product) async {
+    func purchase(_ product: Product, expectingFreeTrial: Bool = false) async {
         guard !isLoading, Self.productIDs.contains(product.id) else { return }
         isLoading = true; errorMessage = nil; purchasePending = false
         defer { isLoading = false }
+        if expectingFreeTrial {
+            await refreshTrialEligibility()
+            guard hasFreeTrial(for: product.id) else {
+                errorMessage = "Your free-trial eligibility changed. Review the updated price before continuing."
+                return
+            }
+        }
         do {
             switch try await product.purchase() {
             case .success(.verified(let transaction)):
@@ -50,6 +74,7 @@ import Combine
         } catch { errorMessage = "The purchase couldn't complete. Please try again." }
     }
     func restore() async {
+        guard !isLoading else { return }
         isLoading = true; errorMessage = nil; defer { isLoading = false }
         do {
             try await AppStore.sync()
@@ -58,6 +83,7 @@ import Combine
         } catch { errorMessage = "Couldn't restore purchases. Check your connection and Apple Account." }
     }
     func refreshEntitlements() async {
+        freeTrialProductIDs = []
         var active = false
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
@@ -67,6 +93,29 @@ import Combine
             active = true
         }
         hasPro = active
+        await refreshTrialEligibility()
     }
+    private func refreshTrialEligibility() async {
+        freeTrialProductIDs = []
+        guard !hasPro else { return }
+        var eligibleProducts: Set<String> = []
+        var eligibilityByGroup: [String: Bool] = [:]
+        for product in products {
+            guard let subscription = product.subscription, let offer = subscription.introductoryOffer else { continue }
+            let eligible: Bool
+            if let cached = eligibilityByGroup[subscription.subscriptionGroupID] { eligible = cached }
+            else {
+                eligible = await subscription.isEligibleForIntroOffer
+                eligibilityByGroup[subscription.subscriptionGroupID] = eligible
+            }
+            if FreeTrialPolicy.offersOneFreeWeek(isEligible: eligible, paymentMode: offer.paymentMode,
+                                                price: offer.price, unit: offer.period.unit,
+                                                value: offer.period.value, periodCount: offer.periodCount) {
+                eligibleProducts.insert(product.id)
+            }
+        }
+        freeTrialProductIDs = hasPro ? [] : eligibleProducts
+    }
+    func hasFreeTrial(for id: String) -> Bool { !hasPro && freeTrialProductIDs.contains(id) }
     func product(_ id: String) -> Product? { products.first { $0.id == id } }
 }

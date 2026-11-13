@@ -8,7 +8,7 @@ This is a new implementation in the requested `arturR18/Fighting-APP` repository
 
 1. Open `ios/ComboFlow.xcodeproj` in Xcode 26 or later.
 2. Select `ComboFlow`, an iPhone simulator, and Run. Guest jab training is free. A physical iPhone is necessary for camera recording.
-3. To test subscriptions without spending real money, select the separate **ComboFlow-StoreKit** scheme. It uses `ios/ComboFlow.storekit`; the normal scheme uses actual App Store products and does not unlock access when products are unavailable.
+3. To test subscriptions without spending real money, select the separate **ComboFlow-StoreKit** scheme. It uses `ios/ComboFlow.storekit`, including a seven-day trial on every plan. Use Xcode’s StoreKit transaction manager to clear local test transactions for a fresh eligible test customer, then open the paywall. After a trial has been used, switching plans must show regular pricing. The normal scheme uses actual App Store products and does not unlock access when products are unavailable. See the release checklist for live offer setup and sandbox acceptance.
 4. For a device, copy `ios/Config.example.xcconfig` to `ios/Config.local.xcconfig`, set your Apple team and registered bundle identifier, and choose automatic signing.
 5. Configure Apple sign-in and Supabase using [BACKEND_SETUP.md](docs/BACKEND_SETUP.md). The app shows accounts as unavailable until configured; it never pretends to sign someone in.
 
@@ -34,7 +34,7 @@ No package dependencies are required by the app. SwiftUI, SceneKit, AVFoundation
 | Monthly | $15.00 | Auto-renews monthly |
 | Annual | $126.00 | Auto-renews annually |
 
-Annual saves $54, or 30%, against twelve $15 monthly payments. The paywall computes savings from fetched localized prices. There is no free trial. Weekly is explicitly recurring, not a prepaid pass. All three products must be created in one App Store subscription group with the identifiers in `SubscriptionStore.swift`. Apple controls available storefront price points and localized checkout pricing.
+Annual saves $54, or 30%, against twelve $15 monthly payments. The paywall computes savings from fetched localized prices. Every plan includes a **7-day free introductory trial for eligible subscribers**, followed by its regular auto-renewing price. Apple allows one introductory offer per subscription group. The paywall checks both the actual zero-price, one-week offer and Apple eligibility before showing the trial CTA. Customers can cancel anytime through You → Manage subscription; cancel at least 24 hours before the trial or billing period ends to avoid the next charge. Weekly is explicitly recurring, not a prepaid pass. All three products must be created in one App Store subscription group with the identifiers in `SubscriptionStore.swift`, and each must have a **Free / 1 Week** introductory offer in App Store Connect. The checked-in StoreKit configuration only sets up local testing; it does not create live offers. Apple controls available storefront price points and localized checkout pricing.
 
 ## Privacy architecture
 

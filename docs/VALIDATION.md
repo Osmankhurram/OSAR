@@ -1,5 +1,11 @@
 # Validation and remaining release gates
 
+Seven-day trial update checked 13 November 2026, Xcode 27.2 / iOS 26.5 simulator:
+
+- Unsigned simulator build and **20 tests passed**. Four new billing checks cover the requested prices and one-week offers on all three plans in one group, eligible versus ineligible customers, rejecting paid or differently sized offers, and refusing to promise a trial or unlock access without loaded products. The paywall UI check verifies trial billing and cancellation disclosures alongside restore and policy links.
+- Result: `output/test-results/FreeTrial2.xcresult` (excluded from Git). The StoreKit purchase test remains explicitly skipped on this affected runtime. It now checks verified seven-day trial access, cancellation/expiry, and the absence of another introductory offer across the group. These transaction assertions and trial-to-paid conversion still require a working StoreKit test runtime or App Store sandbox; the passing policy/configuration tests do not establish live billing acceptance.
+- App Store Connect must have a **Free / 1 Week** introductory offer on each of the three products before live trials are available. Local configuration, paywall checks, in-app help, bundled/hosted terms drafts, and listing/setup documentation have been updated together. No live offers have been published by this change.
+
 iPhone checks on 12 November 2026, Xcode 27.2 / iOS 26.5 simulator:
 
 - Unsigned Debug simulator build **passed**.
