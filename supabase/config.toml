@@ -1,0 +1,28 @@
+project_id = "combo-flow"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = true
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+
+# Edge functions validate bearer JWTs against Auth themselves. This supports the
+# current asymmetric signing keys as well as legacy project JWT signing keys.
+[functions.register-apple-revocation]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false

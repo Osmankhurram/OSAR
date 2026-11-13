@@ -1,0 +1,62 @@
+{
+  "generator": "Native SceneKit + AVAssetWriter; no generative video service",
+  "rigSource": "ios/ComboFlow/Views/TechniqueSimulationView.swift",
+  "rigSHA256": "739e3ae9fb28e741d6c0bd8bb384e94edfb7b152f4e126139580ce36c89b8edb",
+  "renderedAt": "2026-11-13T03:53:14.394559+00:00",
+  "dimensions": [
+    1376,
+    768
+  ],
+  "framesPerSecond": 30,
+  "coachReview": "Required before public release",
+  "assets": {
+    "cross.mp4": {
+      "sha256": "e47f2ed62c0bfca312929b7c20fe85f27e28d061747a2bd46d02b82ce08cb77c",
+      "bytes": 266784
+    },
+    "cross.png": {
+      "sha256": "eb8a8fdf91db8f2944f24d20fae67923357811cccfc47ed784aeff7940d354d5",
+      "bytes": 156776
+    },
+    "hook.mp4": {
+      "sha256": "5678a6b02b85e1693d7a2faf2e98b43545387e4413faec0732dff3ff606718a1",
+      "bytes": 250793
+    },
+    "hook.png": {
+      "sha256": "f767e8147df4145072034d7543a5435187502990ebccbcad4d71cedb400aa5ee",
+      "bytes": 149131
+    },
+    "jab.mp4": {
+      "sha256": "369ba919b98a00c9dfeba5b94d20137cb212d27425681125598a033d05c2aab8",
+      "bytes": 189731
+    },
+    "jab.png": {
+      "sha256": "41c9df7cc64372c0756ef1891ca6e87ad989c37d803633778892edb1cb7586b8",
+      "bytes": 151435
+    },
+    "one-two-hook.mp4": {
+      "sha256": "4efcd7047e78e848e675d54a49d3394b642da554767b53e26e610376969c4762",
+      "bytes": 608941
+    },
+    "one-two-hook.png": {
+      "sha256": "f767e8147df4145072034d7543a5435187502990ebccbcad4d71cedb400aa5ee",
+      "bytes": 149131
+    },
+    "one-two.mp4": {
+      "sha256": "e45f6d004e985a73eb893205f077aebf7a4ce44d2bff7f53dd20850bccdfd468",
+      "bytes": 398150
+    },
+    "one-two.png": {
+      "sha256": "eb8a8fdf91db8f2944f24d20fae67923357811cccfc47ed784aeff7940d354d5",
+      "bytes": 156776
+    },
+    "slip-cross.mp4": {
+      "sha256": "23551700cedf60474c8de12c317f546e270c7e7e65d31bf7726a1effe9f12983",
+      "bytes": 453049
+    },
+    "slip-cross.png": {
+      "sha256": "6a408a6a2b05d35620094dce61530de686d4e8e05beb6f75f67f5d2fcaf16c37",
+      "bytes": 153803
+    }
+  }
+}

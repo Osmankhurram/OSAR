@@ -1,0 +1,49 @@
+Terms of use.
+
+Draft for owner and legal review. Effective date: {{EFFECTIVE_DATE}}. Replace all placeholders and confirm local consumer requirements before publishing.
+
+These service terms describe Combo Flow, operated by {{LEGAL_OPERATOR_NAME}}, {{CONTACT_ADDRESS}}. Contact {{SUPPORT_EMAIL}}. Use of the iPhone app is also subject to Apple's Standard Licensed Application End User License Agreement unless a valid custom EULA is selected in App Store Connect. These service terms do not remove your mandatory consumer rights.
+
+The service
+
+Combo Flow provides boxing movement demonstrations, camera practice, movement estimates, and a training log. Demonstrations and feedback are educational fitness aids. Camera analysis may be incomplete or inaccurate and does not measure muscle activation, punch force, injury risk, or medical conditions. A qualified coach can assess technique and your circumstances in ways the app cannot.
+
+Training responsibly
+
+Use adequate clear space, stable footing, and controlled movement. Do not strike a person, the camera, or a hard surface during shadowboxing. Stop if you feel pain, dizziness, or unusual symptoms. Seek appropriate professional advice if you are unsure whether training is suitable for you. Read Training safely.
+
+Accounts and privacy
+
+You may use local features without an account. Optional account features require accurate information and a supported Apple sign-in. Protect access to your device and Apple account. You control whether to export your own data; do not upload or share another person's recording without appropriate permission. Our Privacy Policy explains how personal data is handled.
+
+Subscriptions
+
+Plan | Intended US price | Billing |
+
+1 week cap | $10 | Every week, auto-renewing |
+
+Monthly | $15 | Every month, auto-renewing |
+
+Annual | $126 | Every year, auto-renewing |
+
+The annual target price saves 30% compared with twelve monthly payments of $15. Final local price and billing period are displayed by the App Store before purchase. The weekly plan is not a free trial and does not automatically stop after one week. Before release, the operator must replace intended prices with the actual configured prices.
+
+Payment is charged to your Apple account when you confirm purchase. Subscriptions renew unless canceled at least 24 hours before the current period ends. Your account is charged for renewal within the 24 hours before the current period ends. Manage or cancel through iPhone Settings → your name → Subscriptions or the app's Manage Subscription option. Deleting the app or account does not cancel billing. Access generally continues for the paid period after cancellation, subject to Apple's rules and any applicable refund.
+
+Restore Purchases is available for the Apple account used to buy access. Apple handles billing and refund requests through Report a Problem. Applicable statutory refund and withdrawal rights remain available. No free trial is promised by these terms.
+
+Acceptable use and content
+
+Use the app lawfully. Do not attempt to access another user's data, bypass security, extract server credentials, disrupt the service, or misrepresent the app's estimates as medical results. We retain rights in our app and original content; you retain rights you hold in your recordings. Using the app does not grant us permission to sell or publish your recordings.
+
+Availability and changes
+
+We may maintain or update the app and will communicate material changes as required. Network services may occasionally be unavailable. Keep an export of history you need. If we discontinue paid functionality, we will follow applicable consumer obligations and provide appropriate notice and remedies.
+
+Ending use and deleting data
+
+You can stop using the app, cancel your subscription through Apple, and use in-app account deletion. Deletion may require reauthentication for security. We may restrict misuse where lawful and proportionate, with notice where appropriate. Privacy and retention details appear in the Privacy Policy.
+
+Consumer rights and applicable law
+
+Nothing here excludes liability or rights that cannot lawfully be excluded, including mandatory consumer protections. Any additional warranty, liability, dispute, or jurisdiction provisions must be reviewed for the operator's actual business and launch markets before publication: {{JURISDICTION_REVIEW}}.

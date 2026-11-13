@@ -1,0 +1,337 @@
+{
+  "created": "2026-11-13T03:34:45.943560+00:00",
+  "tasks": {
+    "jab-poster": {
+      "taskId": "6073a57080bf555f2de8603603dc0a94",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Original premium 3D sports training illustration, one adult athletic faceless mannequin, smooth matte golden yellow head and torso, anatomically plausible athletic build, black boxing gloves, black fitted athletic shorts, black ankle-high boxing shoes. No facial features, no hair, no logos, no lettering, no watermarks. Full body including both feet, centered with generous margin, on a near-black charcoal studio floor with subtle circular yellow floor marking and soft shadows. Three-quarter camera at waist height, fixed orthographic-like 70mm camera, yellow rim light, strong soft studio lighting, minimal high-end fitness app aesthetic. Two arms, two legs, physically coherent joints. Black and warm yellow palette only. Orthodox left-lead boxing stance. A clean straight left jab at its extension, right glove protects the cheek, chin gently tucked, left foot forward and right heel light. Do not lock the elbow.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "jpg",
+        "image_input": []
+      },
+      "destination": "ios/ComboFlow/Resources/Media/jab.jpg",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 14,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540899373-12inr5yy1kvj.jpg"
+      ],
+      "sha256": "7d2a88b2c2a17008ed648d27d0e84609bbcea77d25d3643a40668f1e9e2ad5b9"
+    },
+    "cross-poster": {
+      "taskId": "821592bc476ae6ac074caed721fa2c48",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Original premium 3D sports training illustration, one adult athletic faceless mannequin, smooth matte golden yellow head and torso, anatomically plausible athletic build, black boxing gloves, black fitted athletic shorts, black ankle-high boxing shoes. No facial features, no hair, no logos, no lettering, no watermarks. Full body including both feet, centered with generous margin, on a near-black charcoal studio floor with subtle circular yellow floor marking and soft shadows. Three-quarter camera at waist height, fixed orthographic-like 70mm camera, yellow rim light, strong soft studio lighting, minimal high-end fitness app aesthetic. Two arms, two legs, physically coherent joints. Black and warm yellow palette only. Orthodox left-lead boxing stance. A clean straight right cross at its extension, left glove protects the cheek, rear right heel rotates outward and hips turn with shoulders, chin gently tucked. Do not lock the elbow.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "jpg",
+        "image_input": []
+      },
+      "destination": "ios/ComboFlow/Resources/Media/cross.jpg",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 12,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898889-ddoruvtaech.jpg"
+      ],
+      "sha256": "c38cbc81aaf9582ea3cc5522be9e35704bb65e5f10565918ea2b655a88036ad4"
+    },
+    "hook-poster": {
+      "taskId": "e05861e827b216e2157d8989de6ba9eb",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Original premium 3D sports training illustration, one adult athletic faceless mannequin, smooth matte golden yellow head and torso, anatomically plausible athletic build, black boxing gloves, black fitted athletic shorts, black ankle-high boxing shoes. No facial features, no hair, no logos, no lettering, no watermarks. Full body including both feet, centered with generous margin, on a near-black charcoal studio floor with subtle circular yellow floor marking and soft shadows. Three-quarter camera at waist height, fixed orthographic-like 70mm camera, yellow rim light, strong soft studio lighting, minimal high-end fitness app aesthetic. Two arms, two legs, physically coherent joints. Black and warm yellow palette only. Orthodox left-lead boxing stance. A compact lead left hook with left elbow bent roughly 90 degrees, left fist at cheek height, right glove at right cheek, torso rotates naturally, knees soft.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "jpg",
+        "image_input": []
+      },
+      "destination": "ios/ComboFlow/Resources/Media/hook.jpg",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 11,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540897964-n352m0l675.jpg"
+      ],
+      "sha256": "d090fd38f3aa12e975d4bd26bde070ed44b98a46bfaefb43e89d4806d49955bd"
+    },
+    "one-two-poster": {
+      "taskId": "107d23c0f74000d12b5d464189076660",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Original premium 3D sports training illustration, one adult athletic faceless mannequin, smooth matte golden yellow head and torso, anatomically plausible athletic build, black boxing gloves, black fitted athletic shorts, black ankle-high boxing shoes. No facial features, no hair, no logos, no lettering, no watermarks. Full body including both feet, centered with generous margin, on a near-black charcoal studio floor with subtle circular yellow floor marking and soft shadows. Three-quarter camera at waist height, fixed orthographic-like 70mm camera, yellow rim light, strong soft studio lighting, minimal high-end fitness app aesthetic. Two arms, two legs, physically coherent joints. Black and warm yellow palette only. Orthodox left-lead boxing stance, alert balanced high guard at the beginning of a jab-cross combination; both gloves protect cheeks, left foot forward, knees soft. Body faces diagonally toward camera left.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "jpg",
+        "image_input": []
+      },
+      "destination": "ios/ComboFlow/Resources/Media/one-two.jpg",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 11,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898159-zak0yt6rch.jpg"
+      ],
+      "sha256": "d344de4112e73014fef815feb4f1f7d55a4b879a5c5a48b43b29cf6020000cab"
+    },
+    "one-two-hook-poster": {
+      "taskId": "c5bfc053533850bac77360994e1319ee",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Original premium 3D sports training illustration, one adult athletic faceless mannequin, smooth matte golden yellow head and torso, anatomically plausible athletic build, black boxing gloves, black fitted athletic shorts, black ankle-high boxing shoes. No facial features, no hair, no logos, no lettering, no watermarks. Full body including both feet, centered with generous margin, on a near-black charcoal studio floor with subtle circular yellow floor marking and soft shadows. Three-quarter camera at waist height, fixed orthographic-like 70mm camera, yellow rim light, strong soft studio lighting, minimal high-end fitness app aesthetic. Two arms, two legs, physically coherent joints. Black and warm yellow palette only. Orthodox left-lead boxing stance, balanced high guard at the beginning of a jab-cross-left-hook combination; both gloves protect cheeks, left foot forward, knees soft. Body faces diagonally toward camera right.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "jpg",
+        "image_input": []
+      },
+      "destination": "ios/ComboFlow/Resources/Media/one-two-hook.jpg",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 11,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898346-y21cssa3t7.jpg"
+      ],
+      "sha256": "485326652d608357b0e507ec684617b90817700085d8086448282f31f64a92f1"
+    },
+    "slip-cross-poster": {
+      "taskId": "aecb6b24ee6acdcbfb529de86c227538",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Original premium 3D sports training illustration, one adult athletic faceless mannequin, smooth matte golden yellow head and torso, anatomically plausible athletic build, black boxing gloves, black fitted athletic shorts, black ankle-high boxing shoes. No facial features, no hair, no logos, no lettering, no watermarks. Full body including both feet, centered with generous margin, on a near-black charcoal studio floor with subtle circular yellow floor marking and soft shadows. Three-quarter camera at waist height, fixed orthographic-like 70mm camera, yellow rim light, strong soft studio lighting, minimal high-end fitness app aesthetic. Two arms, two legs, physically coherent joints. Black and warm yellow palette only. Orthodox left-lead boxing stance, small defensive slip to the boxer right: head gently off the center line, knees slightly bent, both gloves protect cheeks. Left foot forward, balanced stance, spine neutral.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "jpg",
+        "image_input": []
+      },
+      "destination": "ios/ComboFlow/Resources/Media/slip-cross.jpg",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 10,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898083-f9jqnnw4b4.jpg"
+      ],
+      "sha256": "c3049781a4512e0ffc3d27a33f5dd982a874d4daf1cc1ee3b30adadb30732519"
+    },
+    "store-background": {
+      "taskId": "aa66d800877ff58fcedcedd126114b1a",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Premium fitness app campaign background. Vertical 9:16 composition, near-black charcoal studio with a subtle golden-yellow illuminated ring on the floor at the bottom and abstract smooth yellow motion ribbons curving along the right edge. Large clean empty dark area across the upper two thirds for actual app screenshots and headings added later. Cinematic soft light, tactile matte 3D materials, elegant minimal editorial sports campaign. Black and warm yellow only. No text, no phone, no person, no logo, no watermark.",
+        "aspect_ratio": "9:16",
+        "resolution": "2K",
+        "output_format": "png",
+        "image_input": []
+      },
+      "destination": "assets/store/nano-banana-2-background.png",
+      "state": "success",
+      "creditsConsumed": 12.0,
+      "costTime": 23,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540910860-vs9mtemjjm.png"
+      ],
+      "sha256": "bf427bee8a27752670432ff4bf2695ee35817de4b60838de8d0d977bb789a713"
+    },
+    "app-icon": {
+      "taskId": "cc3b170284eee079c373969232a3ef39",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "An original highly legible minimalist iOS app icon for a boxing technique training app called Combo Flow. Do not write any text. Edge-to-edge rich golden-yellow square background. In its center a single bold black geometric symbol: three connected forward motion chevrons that together trace a compact dynamic punch sequence in an open circular flow. The mark suggests repeat, precision and progression. Flat vector-like solid black silhouette, heavy geometric shapes, precise spacing, beautifully balanced, rounded corners on the strokes. Icon mark occupies central 60 percent; generous padding. No border, no rounded app tile corners, no mockup, no gradient, no shadows, no letters, no numbers, no glove drawing, no watermark. Exactly two colors, golden yellow and near-black. Square 1024 design.",
+        "aspect_ratio": "1:1",
+        "resolution": "1K",
+        "output_format": "png",
+        "image_input": []
+      },
+      "destination": "assets/store/app-icon-generated.png",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 145,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/a2/cc3b170284eee079c373969232a3ef39_1794541032490.png"
+      ],
+      "sha256": "07312cb7f2b38d80805129167b8d770df7339a1fabaca31c80819e84d7714004"
+    },
+    "jab-video": {
+      "taskId": "48149ccc684e21ebc111de29f2daca19",
+      "model": "kling/v2-5-turbo-image-to-video-pro",
+      "input": {
+        "prompt": "Locked off camera. The exact original yellow faceless mannequin with black gloves and shorts in the supplied image performs a slow controlled boxing technique demonstration in place. Return the extended left glove to the left cheek. Then demonstrate exactly one smooth left jab: left glove travels straight forward, right glove stays at cheek, shoulder protects chin; left glove returns along the same line to high guard. Maintain plausible human anatomy and grounded feet. Smooth deliberate movement, no aggressive impact, no opponent, no bag, no camera motion, no scene cuts. Five second educational 3D animation. Preserve the same character, lighting, and black background. Full body remains visible throughout.",
+        "image_url": "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540899373-12inr5yy1kvj.jpg",
+        "duration": "5",
+        "negative_prompt": "camera movement, cuts, text, logos, extra limbs, extra fingers, distorted anatomy, falling, fighting another person, hyperextended elbows, changing gloves, teleportation, jump cuts",
+        "cfg_scale": 0.6
+      },
+      "destination": "assets/generation/rejected/jab.mp4",
+      "state": "success",
+      "creditsConsumed": 63.0,
+      "costTime": 91,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/k/48149ccc684e21ebc111de29f2daca19_1_1794541009_6859.mp4"
+      ],
+      "sha256": "71396e11846782a376d23033b8e9cd8b6b550e3da2f7f9f6915d47276cf73b94",
+      "qaStatus": "rejected-for-instruction",
+      "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    },
+    "cross-video": {
+      "taskId": "046ee2ae639648ee82029595ece128a8",
+      "model": "kling/v2-5-turbo-image-to-video-pro",
+      "input": {
+        "prompt": "Locked off camera. The exact original yellow faceless mannequin with black gloves and shorts in the supplied image performs a slow controlled boxing technique demonstration in place. Return the extended right glove to the right cheek. Then demonstrate exactly one straight right cross: rear heel pivots, hip and shoulder turn together, right glove travels straight forward, left glove stays at cheek. Return to balanced high guard. Maintain plausible human anatomy and grounded feet. Smooth deliberate movement, no aggressive impact, no opponent, no bag, no camera motion, no scene cuts. Five second educational 3D animation. Preserve the same character, lighting, and black background. Full body remains visible throughout.",
+        "image_url": "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898889-ddoruvtaech.jpg",
+        "duration": "5",
+        "negative_prompt": "camera movement, cuts, text, logos, extra limbs, extra fingers, distorted anatomy, falling, fighting another person, hyperextended elbows, changing gloves, teleportation, jump cuts",
+        "cfg_scale": 0.6
+      },
+      "destination": "assets/generation/rejected/cross.mp4",
+      "state": "success",
+      "creditsConsumed": 63.0,
+      "costTime": 92,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/k/046ee2ae639648ee82029595ece128a8_1_1794541010_5803.mp4"
+      ],
+      "sha256": "0a3b2d957ab6db766922c7c7d04033d61d67e0b260c8f29f7fcde310aca52423",
+      "qaStatus": "rejected-for-instruction",
+      "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    },
+    "hook-video": {
+      "taskId": "1a67fdece1ade9a5a62d81df49db60ed",
+      "model": "kling/v2-5-turbo-image-to-video-pro",
+      "input": {
+        "prompt": "Locked off camera. The exact original yellow faceless mannequin with black gloves and shorts in the supplied image performs a slow controlled boxing technique demonstration in place. Return the left glove to high guard. Then demonstrate one compact lead left hook: gently pivot lead foot and turn hips and torso, left elbow remains bent about 90 degrees, fist travels horizontally at cheek height. Right glove stays at cheek. Return to balanced high guard. Maintain plausible human anatomy and grounded feet. Smooth deliberate movement, no aggressive impact, no opponent, no bag, no camera motion, no scene cuts. Five second educational 3D animation. Preserve the same character, lighting, and black background. Full body remains visible throughout.",
+        "image_url": "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540897964-n352m0l675.jpg",
+        "duration": "5",
+        "negative_prompt": "camera movement, cuts, text, logos, extra limbs, extra fingers, distorted anatomy, falling, fighting another person, hyperextended elbows, changing gloves, teleportation, jump cuts",
+        "cfg_scale": 0.6
+      },
+      "destination": "assets/generation/rejected/hook.mp4",
+      "state": "success",
+      "creditsConsumed": 63.0,
+      "costTime": 101,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/k/1a67fdece1ade9a5a62d81df49db60ed_1_1794541021_2297.mp4"
+      ],
+      "sha256": "e8cb945ba5bb94149e552d66a6a842b47562198daa0aea0c9606ff97a61009da",
+      "qaStatus": "rejected-for-instruction",
+      "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    },
+    "one-two-video": {
+      "taskId": "9831372278127e6aedbb41f3f07f6764",
+      "model": "kling/v2-5-turbo-image-to-video-pro",
+      "input": {
+        "prompt": "Locked off camera. The exact original yellow faceless mannequin with black gloves and shorts in the supplied image performs a slow controlled boxing technique demonstration in place. From high guard demonstrate exactly one jab-cross combination: first extend the left glove straight as a jab and retract it to cheek; then rotate rear heel, hip and shoulder and extend a straight right cross while left glove guards cheek; return right glove to high guard. Clear distinct left-then-right sequence. Maintain plausible human anatomy and grounded feet. Smooth deliberate movement, no aggressive impact, no opponent, no bag, no camera motion, no scene cuts. Five second educational 3D animation. Preserve the same character, lighting, and black background. Full body remains visible throughout.",
+        "image_url": "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898159-zak0yt6rch.jpg",
+        "duration": "5",
+        "negative_prompt": "camera movement, cuts, text, logos, extra limbs, extra fingers, distorted anatomy, falling, fighting another person, hyperextended elbows, changing gloves, teleportation, jump cuts",
+        "cfg_scale": 0.6
+      },
+      "destination": "assets/generation/rejected/one-two.mp4",
+      "state": "success",
+      "creditsConsumed": 63.0,
+      "costTime": 90,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/k/9831372278127e6aedbb41f3f07f6764_1_1794541009_1167.mp4"
+      ],
+      "sha256": "47bd3290b9358b524e083a9040f7adbb65528d966133543fd7b9d43d81552359",
+      "qaStatus": "rejected-for-instruction",
+      "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    },
+    "one-two-hook-video": {
+      "taskId": "c458eacd0a83ca1cb70caa7915d7b5af",
+      "model": "kling/v2-5-turbo-image-to-video-pro",
+      "input": {
+        "prompt": "Locked off camera. The exact original yellow faceless mannequin with black gloves and shorts in the supplied image performs a slow controlled boxing technique demonstration in place. From high guard demonstrate exactly one left jab, right cross, left hook combination. Left straight jab then retract. Right straight cross with hip rotation then retract. Compact left hook with elbow bent and torso rotation. Return to high guard. Three distinct smooth movements in that order. Maintain plausible human anatomy and grounded feet. Smooth deliberate movement, no aggressive impact, no opponent, no bag, no camera motion, no scene cuts. Five second educational 3D animation. Preserve the same character, lighting, and black background. Full body remains visible throughout.",
+        "image_url": "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898346-y21cssa3t7.jpg",
+        "duration": "5",
+        "negative_prompt": "camera movement, cuts, text, logos, extra limbs, extra fingers, distorted anatomy, falling, fighting another person, hyperextended elbows, changing gloves, teleportation, jump cuts",
+        "cfg_scale": 0.6
+      },
+      "destination": "assets/generation/rejected/one-two-hook.mp4",
+      "state": "success",
+      "creditsConsumed": 63.0,
+      "costTime": 101,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/k/c458eacd0a83ca1cb70caa7915d7b5af_1_1794541020_2743.mp4"
+      ],
+      "sha256": "9821a3b888f4126f57da2e6ab501a8035c7e47904eb60629705da8eda15c68f6",
+      "qaStatus": "rejected-for-instruction",
+      "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    },
+    "slip-cross-video": {
+      "taskId": "575f36fd241367c3c524847eea3976c6",
+      "model": "kling/v2-5-turbo-image-to-video-pro",
+      "input": {
+        "prompt": "Locked off camera. The exact original yellow faceless mannequin with black gloves and shorts in the supplied image performs a slow controlled boxing technique demonstration in place. From the small slip to the boxer right, return briefly to balanced high guard. Make one small slip to boxer right by bending knees gently with neutral spine, then throw a straight right cross with hip and rear-foot rotation. Left glove guards cheek. Return to high guard. Maintain plausible human anatomy and grounded feet. Smooth deliberate movement, no aggressive impact, no opponent, no bag, no camera motion, no scene cuts. Five second educational 3D animation. Preserve the same character, lighting, and black background. Full body remains visible throughout.",
+        "image_url": "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898083-f9jqnnw4b4.jpg",
+        "duration": "5",
+        "negative_prompt": "camera movement, cuts, text, logos, extra limbs, extra fingers, distorted anatomy, falling, fighting another person, hyperextended elbows, changing gloves, teleportation, jump cuts",
+        "cfg_scale": 0.6
+      },
+      "destination": "assets/generation/rejected/slip-cross.mp4",
+      "state": "success",
+      "creditsConsumed": 63.0,
+      "costTime": 102,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/k/575f36fd241367c3c524847eea3976c6_1_1794541021_3609.mp4"
+      ],
+      "sha256": "9bff40c42c18a39660dcdb9ea5752a37b83c3ea4ae336dacbc5671a85f04d371",
+      "qaStatus": "rejected-for-instruction",
+      "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    },
+    "jab-motion-v2": {
+      "taskId": "e71073f5bd7eeb6cd12f5460d745a285",
+      "model": "kling-3.0/video",
+      "input": {
+        "prompt": "The 3D animated athlete actively throws one left straight jab and returns his fist to his cheek. His left arm visibly bends, extends forward, and bends back to guard. His right glove stays near his face. Clear deliberate full-range arm movement with a stable boxing stance. A living animated character, not a rigid statue. Keep the yellow skin, black gloves, black shorts, dark studio and fixed camera. No text. Three-second continuous shot.",
+        "image_urls": [
+          "https://tempfile.aiquickdraw.com/models/nano-banana-2/1794540898159-zak0yt6rch.jpg"
+        ],
+        "duration": "3",
+        "mode": "std",
+        "sound": false,
+        "multi_shots": false
+      },
+      "destination": "assets/generation/rejected/jab-motion-v2.mp4",
+      "state": "success",
+      "creditsConsumed": 45.3,
+      "costTime": 59,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/k/e71073f5bd7eeb6cd12f5460d745a285_1_1794541187_5793.mp4"
+      ],
+      "sha256": "8cd2b23314ad6703e7b53b8db68f6d81aeab8b15e12fcaa99bb5ac7afbd534ec",
+      "qaStatus": "rejected-for-instruction",
+      "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    }
+  }
+}

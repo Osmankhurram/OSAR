@@ -1,0 +1,18 @@
+begin;
+set local search_path = public, extensions;
+create extension if not exists pgtap with schema extensions;
+select plan(4);
+insert into auth.users(id,aud,role,email) values ('33333333-3333-4333-8333-333333333333','authenticated','authenticated','rls-c@example.invalid');
+insert into public.training_results(id,user_id,technique_id) values ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','33333333-3333-4333-8333-333333333333','jab');
+set local role authenticated;
+select set_config('request.jwt.claims','{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}',true);
+delete from public.training_results where id='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+select is((select count(*)::integer from public.training_result_deletions),1,'Own deletion recorded');
+insert into public.training_results(id,user_id,technique_id) values ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','33333333-3333-4333-8333-333333333333','jab');
+select is((select count(*)::integer from public.training_results),0,'Offline stale insert does not resurrect');
+select throws_ok($$delete from public.training_result_deletions$$,'42501',null,'Client cannot erase tombstones');
+reset role;
+delete from auth.users where id='33333333-3333-4333-8333-333333333333';
+select is((select count(*)::integer from public.training_result_deletions),0,'Account deletion removes tombstones');
+select * from finish();
+rollback;

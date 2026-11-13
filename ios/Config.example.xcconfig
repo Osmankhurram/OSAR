@@ -1,0 +1,9 @@
+// Copy to Config.local.xcconfig; excluded from Git. Use your registered bundle/team.
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.comboflow
+// xcconfig URLs need slash escaping through an empty expansion.
+SUPABASE_URL = https:/$()/your-project.supabase.co
+SUPABASE_ANON_KEY =
+SUPPORT_EMAIL =
+PRIVACY_URL =
+TERMS_URL =

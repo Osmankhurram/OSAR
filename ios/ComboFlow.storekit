@@ -1,0 +1,93 @@
+{
+  "identifier": "CF202600",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "COMBOFLOWPRO",
+      "localizations": [
+        {
+          "description": "Full technique library and unlimited local training",
+          "displayName": "Combo Flow Pro",
+          "locale": "en_US"
+        }
+      ],
+      "name": "Combo Flow Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "10.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "CFWEEKLY",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "1 week cap access to all techniques, training and progress history. Automatically renews.",
+              "displayName": "1 week cap",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "combo.flow.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "1 week cap",
+          "subscriptionGroupID": "COMBOFLOWPRO",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "15.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "CFMONTHLY",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Monthly access to all techniques, training and progress history. Automatically renews.",
+              "displayName": "Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "combo.flow.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Monthly",
+          "subscriptionGroupID": "COMBOFLOWPRO",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "126.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "CFANNUAL",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Annual access to all techniques, training and progress history. Automatically renews.",
+              "displayName": "Annual",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "combo.flow.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Annual",
+          "subscriptionGroupID": "COMBOFLOWPRO",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
