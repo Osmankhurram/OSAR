@@ -5,8 +5,8 @@ The app works locally without an account. Optional cloud history uses Supabase A
 ## Provisioning
 
 1. Create a Supabase project in an appropriate region. Review the provider agreement, data processing terms, retention, backups, incident response, and transfer arrangements for your launch countries.
-2. Install the Supabase CLI and Docker for local integration tests. Run `supabase start`, `supabase db reset`, and `supabase test db` from this repository. These actions operate on the local development stack. The SQL RLS suite lives in `supabase/tests/rls.sql`.
-3. Link your intended project with `supabase link --project-ref YOUR_PROJECT_REF`, inspect the target, then run `supabase db push` to apply the migration. Do not point development tests at production.
+2. Install the Supabase CLI and Docker for local integration tests. Run `supabase start`, `supabase db reset`, and `supabase test db` from this repository. These actions operate on the local development stack. The SQL suites in `supabase/tests/` cover account isolation, deletion, and the exercise catalog.
+3. Link your intended project with `supabase link --project-ref YOUR_PROJECT_REF`, inspect the target, then run `supabase db push` to apply all pending migrations. Do not point development tests at production.
 4. Enable Apple in Supabase Authentication → Providers. Configure the native bundle ID as an allowed client ID. Register the same App ID with Sign in with Apple in Apple Developer. Native Apple authentication uses the hashed nonce for Apple's request and the raw nonce when exchanging the ID token with Supabase. See [Supabase's native Apple guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-apple).
 5. Fill the app's `SUPABASE_URL` and `SUPABASE_ANON_KEY` build configuration. The public client key is safe only with the supplied RLS policies. Never ship the service-role key, Apple private key, Apple token encryption key, or KIE key in the app.
 6. Set server secrets from a local ignored file through `supabase secrets set --env-file PATH_TO_IGNORED_FILE`. Required names: `APPLE_CLIENT_ID` (native bundle ID), `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (PKCS#8 .p8 contents), and `APPLE_TOKEN_ENCRYPTION_KEY` (base64 encoding of 32 cryptographically random bytes). Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to hosted Edge functions. Store a recoverable encryption key in your secret manager; losing it requires Apple reauthentication for existing users. Rotate by decrypting and reencrypting records before replacing the active key.
@@ -45,3 +45,13 @@ This backend source is deployable infrastructure, not evidence that a live Supab
 ## Deletion tombstones
 
 `training_result_deletions(id,user_id,deleted_at)` is readable only by its owner and writable only by database triggers/service role. Deleting a result records a tombstone; stale inserts/updates for the same UUID are ignored. Clients must fetch tombstones with pagination and remove matching local records before merging cloud history. The records live until account deletion so an old offline device cannot recreate deleted content. Account deletion cascades tombstones too.
+
+## Senior exercise catalog update
+
+Apply `202611130001_senior_exercise_catalog.sql` to the intended Supabase project before releasing this app update. It expands the `training_results.technique_id` constraint to accept `weight-shift`, `side-step`, `mini-squat`, `heel-raise`, `march`, and `arm-raise`. The original six boxing IDs remain accepted, so historical rows and older clients retain their original identifiers. No history rows are rewritten or deleted; RLS, account isolation, tombstones, and the wire contract remain unchanged. Without this migration, the server will reject new senior exercise results during cloud sync.
+
+The local database check applies the first two migrations, inserts legacy history, then applies the catalog migration. It verifies all six new IDs, retained legacy data, rejection of unsupported IDs, owner isolation, deletion tombstones, and account-deletion cascades:
+
+```sh
+COMBO_FLOW_SQL_TOOLS=/tmp/combo-flow-sql-check node scripts/release_database_check.mjs
+```

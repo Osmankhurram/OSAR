@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose App Store artwork from real screenshots and the requested Nano Banana 2 background.
+"""Compose senior exercise App Store artwork from real screenshots and a neutral background.
 
 Example: python3 scripts/assets_store.py --screen home=path/to/home.png --screen library=path/to/library.png
 Never invents UI, results, or performance metrics. Requires Pillow.
@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SIZE = (1320, 2868)
 YELLOW = '#F7CA2B'
 COPY = {
-    'home': ('MAKE EVERY', 'REP COUNT.', 'A little practice. A better next rep.'),
-    'library': ('CHOOSE YOUR', 'NEXT MOVE.', 'Single punches. Connected combinations.'),
+    'home': ('MOVE WELL.', 'EVERY DAY.', 'Gentle exercise for seniors. At your pace.'),
+    'library': ('SMALL MOVES.', 'DAILY PROGRESS.', 'Balance. Strength. Mobility. No equipment.'),
     'preview': ('SEE IT.', 'THEN DO IT.', 'Watch the movement. Find your rhythm.'),
-    'camera': ('STEP IN.', 'FOCUS UP.', 'Practice with on-device movement feedback.'),
+    'camera': ('MOVE AT', 'YOUR PACE.', 'Practice with on-device movement feedback.'),
     'history': ('YOUR PRACTICE.', 'YOUR PROGRESS.', 'Keep the cues that move you forward.'),
     'paywall': ('FIND YOUR', 'TRAINING RHYTHM.', 'Choose the plan that fits your practice.'),
 }
@@ -45,8 +45,7 @@ def cover(image, dimensions):
     return image.crop((left, top, left + dimensions[0], top + dimensions[1]))
 
 def compose(role, screenshot, output, export_size=SIZE):
-    background = Image.open(ROOT / 'assets/store/nano-banana-2-background.png').convert('RGB')
-    canvas = cover(background, SIZE).convert('RGBA')
+    canvas = Image.new('RGBA', SIZE, '#101B18')
     overlay = Image.new('RGBA', SIZE, (0, 0, 0, 0))
     overlay_draw = ImageDraw.Draw(overlay)
     overlay_draw.rectangle((0, 0, SIZE[0], 660), fill=(8, 9, 8, 145))
@@ -81,7 +80,7 @@ def compose(role, screenshot, output, export_size=SIZE):
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, screen_width - 1, screen_height - 1), radius=94, fill=255)
     canvas.paste(screen, (x, y), mask)
     draw = ImageDraw.Draw(canvas)
-    footer = 'TRAIN.  REVIEW.  REPEAT.'
+    footer = 'BALANCE.  STRENGTH.  MOBILITY.'
     chosen = font(31, True)
     width = draw.textbbox((0, 0), footer, font=chosen)[2]
     draw.text(((SIZE[0] - width) / 2, 2765), footer, font=chosen, fill='#DBD9CC')

@@ -10,7 +10,19 @@ struct Technique: Identifiable, Codable, Hashable {
     let assetName: String
     let instructions: [String]
 
+    // Keep the stored field name `punches` so older exported Technique records still decode.
+    // For the current catalog it holds short exercise steps.
     static let catalog: [Technique] = [
+        .init(id: "march", title: "Gentle marching", subtitle: "Hip flexors · Quads", punches: ["Lift", "Lower", "Alternate"], durationSeconds: 20, category: "Mobility", assetName: "march", instructions: ["Stand tall near a wall or stable surface for support.", "Lift one knee a little, then place your foot down gently.", "Alternate legs at your own pace. Small steps are enough."]),
+        .init(id: "weight-shift", title: "Weight shifts", subtitle: "Balance · Core", punches: ["Shift", "Center", "Repeat"], durationSeconds: 20, category: "Balance", assetName: "weight-shift", instructions: ["Stand with feet apart near a wall for support.", "Keep both feet on the floor and gently shift toward one side.", "Return to the middle, then shift the other way. Keep it small."]),
+        .init(id: "side-step", title: "Side steps", subtitle: "Glutes · Balance", punches: ["Step", "Together", "Return"], durationSeconds: 25, category: "Balance", assetName: "side-step", instructions: ["Stand tall near a wall, with room to step each way.", "Take a small step sideways. Bring the other foot toward it without crossing.", "Step back the other way slowly, keeping your hips level."]),
+        .init(id: "mini-squat", title: "Mini squats", subtitle: "Quads · Glutes", punches: ["Bend", "Pause", "Rise"], durationSeconds: 20, category: "Strength", assetName: "mini-squat", instructions: ["Stand with feet hip-width apart. Use a stable surface for support if needed.", "Bend your knees and hips a little, keeping your knees facing forward.", "Only lower as far as comfortable. Slowly return to standing."]),
+        .init(id: "heel-raise", title: "Heel raises", subtitle: "Calves · Ankles", punches: ["Lift", "Pause", "Lower"], durationSeconds: 20, category: "Strength", assetName: "heel-raise", instructions: ["Stand with feet hip-width apart near a stable surface for support.", "Slowly lift both heels, keeping the balls of your feet on the floor.", "Lower your heels gently. Use a small, comfortable range."]),
+        .init(id: "arm-raise", title: "Gentle arm raises", subtitle: "Shoulders · Upper back", punches: ["Raise", "Pause", "Lower"], durationSeconds: 20, category: "Mobility", assetName: "arm-raise", instructions: ["Stand comfortably with your arms relaxed by your sides.", "With soft elbows, lift both arms out to the sides, no higher than your shoulders.", "Lower slowly. Keep the movement small if that feels better."])
+    ]
+
+    // Old results keep their original identity; they are never relabeled as senior exercises.
+    private static let legacyCatalog: [Technique] = [
         .init(id: "jab", title: "The jab", subtitle: "Find your range. Set your rhythm.", punches: ["1"], durationSeconds: 20, category: "FOUNDATION", assetName: "jab", instructions: ["Keep your rear hand by your cheek.", "Send your lead hand straight out.", "Bring it straight back to your guard."]),
         .init(id: "cross", title: "The cross", subtitle: "Turn your body. Let the hand follow.", punches: ["2"], durationSeconds: 20, category: "FOUNDATION", assetName: "cross", instructions: ["Start in a balanced guard.", "Turn your rear heel and hip together.", "Extend without locking your elbow. Reset."]),
         .init(id: "hook", title: "The hook", subtitle: "A short arc. A strong connection.", punches: ["3"], durationSeconds: 20, category: "FOUNDATION", assetName: "hook", instructions: ["Keep your elbow softly bent.", "Turn your lead foot, hip, and shoulder.", "Keep the arc short. Return to guard."]),
@@ -18,7 +30,11 @@ struct Technique: Identifiable, Codable, Hashable {
         .init(id: "one-two-hook", title: "Jab · cross · hook", subtitle: "Build the sequence. Own the rhythm.", punches: ["1", "2", "3"], durationSeconds: 30, category: "COMBINATION", assetName: "one-two-hook", instructions: ["Start slowly with a jab, then a cross.", "Turn back into a compact lead hook.", "Keep your free hand up throughout."]),
         .init(id: "slip-cross", title: "Slip · cross", subtitle: "Move off the line. Come back sharp.", punches: ["S", "2"], durationSeconds: 25, category: "COMBINATION", assetName: "slip-cross", instructions: ["Bend your knees slightly in guard.", "Move your head a little off the center line.", "Return with a controlled cross. Reset."])
     ]
-    static func find(_ id: String) -> Technique { catalog.first { $0.id == id } ?? catalog[0] }
+    static func find(_ id: String) -> Technique {
+        if let technique = (catalog + legacyCatalog).first(where: { $0.id == id }) { return technique }
+        return .init(id: id, title: "Previous exercise", subtitle: "Saved from an earlier program.", punches: [], durationSeconds: 20, category: "History", assetName: "march", instructions: [])
+    }
+
 }
 
 struct MovementMetric: Identifiable, Codable, Hashable {
@@ -58,69 +74,34 @@ struct PoseFrame: Codable {
     let time: Double
     let joints: [String: PosePoint]
     func reliable(_ key: String) -> PosePoint? {
-        guard let p = joints[key], p.confidence >= 0.45 else { return nil }
+        guard let p = joints[key], p.confidence.isFinite, p.confidence >= 0.45, p.x.isFinite, p.y.isFinite else { return nil }
         return p
     }
 }
 
-/// A transparent 2D heuristic, not a validated boxing classifier or a measurement of force.
-/// No score is returned without visible movement, adequate tracking, and a full torso.
+/// Uses the existing on-device pose pipeline for observable movement cues.
+/// The percentage is tracking coverage, never a validated exercise-accuracy or safety grade.
 enum PoseFeedback {
     static func evaluate(frames: [PoseFrame], sampledFrames: Int, techniqueID: String, stance: String = "Orthodox") -> TrainingResult {
-        let note = "Experimental 2D form estimate. Camera angle affects results. This does not measure power, muscle activation, or verify a combination's order."
+        let note = "Experimental 2D movement feedback. The percentage shows clear tracking, not exercise accuracy. Camera angle affects results. This cannot assess balance safety, pain, or medical suitability."
+        let required = TechniqueEvidence.requiredJoints(for: techniqueID)
         let usable = frames.filter { frame in
-            ["leftShoulder", "rightShoulder", "leftHip", "rightHip", "leftWrist", "rightWrist"].allSatisfy { frame.reliable($0) != nil }
-        }
-        let coverage = Double(usable.count) / Double(max(sampledFrames, 1))
-        guard usable.count >= 8, coverage >= 0.6,
+            frame.time.isFinite && required.allSatisfy { frame.reliable($0) != nil }
+        }.sorted { $0.time < $1.time }
+        let coverage = min(1, Double(usable.count) / Double(max(sampledFrames, 1)))
+        guard !required.isEmpty, usable.count >= 8, coverage >= 0.6,
               let first = usable.first, let last = usable.last, last.time - first.time >= 2 else {
-            return TrainingResult(techniqueID: techniqueID, score: nil, cues: ["Step back so your hands and hips stay in frame.", "Use brighter light. Try a slower repetition."], metrics: [], analysisNote: "Not enough clear movement to give feedback. " + note)
+            return TrainingResult(techniqueID: techniqueID, score: nil,
+                cues: ["Set the phone on a steady surface so your whole body is visible.", "Use good light and move at a comfortable pace."],
+                metrics: [], analysisNote: "Not enough clear movement to give feedback. " + note)
         }
-        var guards: [Double] = [], angles: [Double] = [], relativeWrists: [(Double, Double, Double, Double)] = []
-        for f in usable {
-            guard let ls = f.reliable("leftShoulder"), let rs = f.reliable("rightShoulder"), let lh = f.reliable("leftHip"), let rh = f.reliable("rightHip"), let lw = f.reliable("leftWrist"), let rw = f.reliable("rightWrist") else { continue }
-            let torso = max(0.08, hypot((ls.x + rs.x - lh.x - rh.x) / 2, (ls.y + rs.y - lh.y - rh.y) / 2))
-            let centerX = (ls.x + rs.x) / 2, centerY = (ls.y + rs.y) / 2
-            relativeWrists.append(((lw.x-centerX)/torso, (lw.y-centerY)/torso, (rw.x-centerX)/torso, (rw.y-centerY)/torso))
-            // At least one hand should stay near the face while the other punches.
-            let leftGuarded = lw.y - ls.y >= -0.12 * torso && abs(lw.x - ls.x) <= 0.5 * torso
-            let rightGuarded = rw.y - rs.y >= -0.12 * torso && abs(rw.x - rs.x) <= 0.5 * torso
-            let guarded = leftGuarded || rightGuarded
-            guards.append(guarded ? 1 : 0)
-            for side in ["left", "right"] {
-                if let shoulder = f.reliable(side + "Shoulder"), let elbow = f.reliable(side + "Elbow"), let wrist = f.reliable(side + "Wrist") {
-                    angles.append(angle(shoulder, elbow, wrist))
-                }
-            }
-        }
-        let motion = maximumTravel(relativeWrists)
-        guard motion >= 0.35 else {
-            return TrainingResult(techniqueID: techniqueID, score: nil, cues: ["We couldn't see a clear repetition.", "Show your full movement, then return to guard."], metrics: [.init(id: "coverage", title: "Clear tracking", value: coverage * 100, unit: "%")], analysisNote: note)
-        }
-        let guardRate = guards.reduce(0, +) / Double(max(guards.count, 1))
-        let guardScore = Int((guardRate * 100).rounded())
         let evidence = TechniqueEvidence.evaluate(frames: usable, techniqueID: techniqueID, stance: stance)
+        let metrics = [MovementMetric(id: "coverage", title: "Clear tracking", value: coverage * 100, unit: "%")] + evidence.metrics
         guard evidence.matched else {
             return TrainingResult(techniqueID: techniqueID, score: nil, cues: evidence.cues,
-                metrics: [.init(id: "coverage", title: "Clear tracking", value: coverage * 100, unit: "%")] + evidence.metrics,
-                analysisNote: "The selected movement wasn't clear enough to score. " + note)
+                metrics: metrics, analysisNote: "The selected movement wasn't clear enough to review. " + note)
         }
-        let cues = [guardRate < 0.8 ? "Keep your free hand beside your cheek." : "Good guard height. Keep your free hand there."] + evidence.cues
-        return TrainingResult(techniqueID: techniqueID, score: guardScore, cues: cues, metrics: [
-            .init(id: "guard", title: "Visible guard", value: guardRate * 100, unit: "%"),
-            .init(id: "coverage", title: "Clear tracking", value: coverage * 100, unit: "%")
-        ] + evidence.metrics, analysisNote: "Score shows the share of tracked frames with at least one wrist close to its shoulder and at guard height. " + note)
-    }
-    private static func maximumTravel(_ values: [(Double, Double, Double, Double)]) -> Double {
-        guard values.count > 1 else { return 0 }
-        let leftX = values.map { $0.0 }, leftY = values.map { $0.1 }, rightX = values.map { $0.2 }, rightY = values.map { $0.3 }
-        func range(_ a: [Double]) -> Double { (a.max() ?? 0) - (a.min() ?? 0) }
-        return max(hypot(range(leftX), range(leftY)), hypot(range(rightX), range(rightY)))
-    }
-    private static func angle(_ a: PosePoint, _ b: PosePoint, _ c: PosePoint) -> Double {
-        let x1 = a.x-b.x, y1 = a.y-b.y, x2 = c.x-b.x, y2 = c.y-b.y
-        let denominator = hypot(x1,y1) * hypot(x2,y2)
-        guard denominator > 0.0001 else { return 0 }
-        return acos(max(-1, min(1, (x1*x2+y1*y2)/denominator))) * 180 / .pi
+        return TrainingResult(techniqueID: techniqueID, score: Int((coverage * 100).rounded()),
+            cues: evidence.cues, metrics: metrics, analysisNote: note)
     }
 }

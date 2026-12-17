@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4177A28E026B633C31AB5769"
+               BlueprintIdentifier = "712AF1F8FA55D735AC2B83B0"
                BuildableName = "ComboFlow.app"
                BlueprintName = "ComboFlow"
                ReferencedContainer = "container:ComboFlow.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4177A28E026B633C31AB5769"
+            BlueprintIdentifier = "712AF1F8FA55D735AC2B83B0"
             BuildableName = "ComboFlow.app"
             BlueprintName = "ComboFlow"
             ReferencedContainer = "container:ComboFlow.xcodeproj">
@@ -41,7 +41,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C32754777257AC5E0A19E7F4"
+               BlueprintIdentifier = "D1FD73DA2C0B4AE9C1B6F9C4"
                BuildableName = "ComboFlowTests.xctest"
                BlueprintName = "ComboFlowTests"
                ReferencedContainer = "container:ComboFlow.xcodeproj">
@@ -51,7 +51,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "84357BF2B6CE9B9972C04BDB"
+               BlueprintIdentifier = "8E36ED1F163BE9E8A839643C"
                BuildableName = "ComboFlowUITests.xctest"
                BlueprintName = "ComboFlowUITests"
                ReferencedContainer = "container:ComboFlow.xcodeproj">
@@ -73,7 +73,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4177A28E026B633C31AB5769"
+            BlueprintIdentifier = "712AF1F8FA55D735AC2B83B0"
             BuildableName = "ComboFlow.app"
             BlueprintName = "ComboFlow"
             ReferencedContainer = "container:ComboFlow.xcodeproj">
@@ -90,7 +90,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4177A28E026B633C31AB5769"
+            BlueprintIdentifier = "712AF1F8FA55D735AC2B83B0"
             BuildableName = "ComboFlow.app"
             BlueprintName = "ComboFlow"
             ReferencedContainer = "container:ComboFlow.xcodeproj">

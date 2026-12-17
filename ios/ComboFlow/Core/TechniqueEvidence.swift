@@ -1,91 +1,138 @@
 import Foundation
 
-/// Technique-specific visibility checks. These screen out obvious mismatches, but are not
-/// a trained technique classifier. They use normalized image geometry, never inferred force.
+/// Exercise-specific observations from the same Vision joint samples as the original app.
+/// These heuristics reject obvious mismatches; they do not certify form or fall risk.
 enum TechniqueEvidence {
     struct Assessment {
         let matched: Bool
         let cues: [String]
         let metrics: [MovementMetric]
     }
-    private struct ArmSample {
-        let time: Double
-        let x: Double
-        let y: Double
-        let angle: Double
-        let reach: Double
-    }
-    static func evaluate(frames: [PoseFrame], techniqueID: String, stance: String = "Orthodox") -> Assessment {
-        let left = track(frames, side: "left"), right = track(frames, side: "right")
-        let arms = [left, right]
-        let straight = arms.map(straightEvidence)
-        let hook = arms.map(hookEvidence)
-        let returned = arms.contains { returnedToGuard($0) }
-        let straightCount = straight.filter { $0 }.count
-        let lead = stance == "Southpaw" ? 1 : 0
-        let rear = 1 - lead
-        let maxAngle = arms.flatMap { $0 }.map(\.angle).max() ?? 0
-        let metrics = [MovementMetric(id: "elbow", title: "Largest visible elbow angle", value: maxAngle, unit: "°")]
+
+    static func requiredJoints(for techniqueID: String) -> [String] {
+        let torso = ["leftShoulder", "rightShoulder", "leftHip", "rightHip"]
         switch techniqueID {
-        case "jab", "cross":
-            let expectedArm = techniqueID == "jab" ? lead : rear
-            guard straight[expectedArm] else {
-                return .init(matched: false, cues: ["We couldn't see a clear straight punch.", techniqueID == "jab" ? "Use your lead hand. Punch forward at shoulder height." : "Use your rear hand. Punch forward at shoulder height.", "Extend gently, then bring your hand back."], metrics: metrics)
-            }
-            return .init(matched: true, cues: [returned ? "Your hand returned toward guard. Keep that reset." : "Bring your punching hand back to your cheek.", "Keep your elbow soft at the end of the punch."], metrics: metrics)
-        case "hook":
-            guard hook[lead] else {
-                return .init(matched: false, cues: ["We couldn't see a clear bent-arm arc.", "Keep your elbow bent. Turn through a short, level arc.", "Try a slight side view so your arm stays visible."], metrics: metrics)
-            }
-            return .init(matched: true, cues: ["Keep your hook compact and your wrist aligned.", returned ? "Reset your guard before the next hook." : "Return your hand beside your cheek."], metrics: metrics)
-        case "one-two":
-            guard straightCount == 2 else {
-                return .init(matched: false, cues: ["Show a straight punch with each hand.", "Slow down the jab and cross so both arms stay visible.", "Return each hand to guard."], metrics: metrics)
-            }
-            return .init(matched: true, cues: ["Both arms showed straight-punch movement.", "Let the jab return as the cross goes out."], metrics: metrics)
-        case "one-two-hook":
-            guard straightCount == 2, hook[lead] else {
-                return .init(matched: false, cues: ["Show two straight punches, then a bent-arm hook.", "Separate the three movements and slow down.", "Keep your full arms in view."], metrics: metrics)
-            }
-            return .init(matched: true, cues: ["Straight and bent-arm movements were visible.", "Reset your guard after the third punch."], metrics: metrics)
-        case "slip-cross":
-            let heads = frames.compactMap { f -> Double? in
-                guard let nose = f.reliable("nose"), let ls = f.reliable("leftShoulder"), let rs = f.reliable("rightShoulder"), let lh = f.reliable("leftHip"), let rh = f.reliable("rightHip") else { return nil }
-                let torso = max(0.08, abs((ls.y + rs.y - lh.y - rh.y)/2))
-                return (nose.x - (ls.x+rs.x)/2)/torso
-            }
-            let headTravel = (heads.max() ?? 0) - (heads.min() ?? 0)
-            guard straight[rear], heads.count >= 8, headTravel > 0.16 else {
-                return .init(matched: false, cues: ["Keep your face and arms visible.", "Move your head a little off the line, then throw a cross.", "Stay balanced. Avoid a deep bend."], metrics: metrics)
-            }
-            return .init(matched: true, cues: ["Head movement and a straight punch were visible.", "Keep the slip small, then return to guard."], metrics: metrics)
-        default: return .init(matched: false, cues: ["Choose a supported technique and try again."], metrics: [])
+        case "arm-raise": return torso + ["leftElbow", "rightElbow", "leftWrist", "rightWrist"]
+        case "weight-shift", "side-step", "mini-squat", "heel-raise", "march":
+            return torso + ["leftKnee", "rightKnee", "leftAnkle", "rightAnkle"]
+        default: return []
         }
     }
-    private static func track(_ frames: [PoseFrame], side: String) -> [ArmSample] {
-        frames.compactMap { f in
-            guard let s = f.reliable(side+"Shoulder"), let e = f.reliable(side+"Elbow"), let w = f.reliable(side+"Wrist"), let h = f.reliable(side+"Hip") else { return nil }
-            let torso = max(0.08, s.distance(to: h))
-            let a = hypot(s.x-e.x,s.y-e.y), b = hypot(w.x-e.x,w.y-e.y)
-            guard a*b > 0.0001 else { return nil }
-            let cosine = ((s.x-e.x)*(w.x-e.x)+(s.y-e.y)*(w.y-e.y))/(a*b)
-            return ArmSample(time: f.time, x: (w.x-s.x)/torso, y: (w.y-s.y)/torso, angle: acos(max(-1,min(1,cosine)))*180 / .pi, reach: s.distance(to: w)/torso)
+
+    static func evaluate(frames: [PoseFrame], techniqueID: String, stance: String = "Orthodox") -> Assessment {
+        let required = requiredJoints(for: techniqueID)
+        let visible = frames.filter { frame in !required.isEmpty && required.allSatisfy { frame.reliable($0) != nil } }
+        guard visible.count >= 8 else { return uncertain("Keep your whole body in view, including your feet.") }
+        let scales = visible.map { frame -> Double in
+            let shoulders = midpoint(frame.joints["leftShoulder"]!, frame.joints["rightShoulder"]!)
+            let hips = midpoint(frame.joints["leftHip"]!, frame.joints["rightHip"]!)
+            return shoulders.distance(to: hips)
+        }.sorted()
+        let scale = scales[scales.count / 2]
+        guard scale > 0.08 else { return uncertain("Move the phone so your full body is clearly visible.") }
+        func values(_ body: (PoseFrame) -> Double) -> [Double] { visible.map(body) }
+        func point(_ frame: PoseFrame, _ key: String) -> PosePoint { frame.joints[key]! }
+        func hip(_ frame: PoseFrame) -> PosePoint { midpoint(point(frame, "leftHip"), point(frame, "rightHip")) }
+        func shoulder(_ frame: PoseFrame) -> PosePoint { midpoint(point(frame, "leftShoulder"), point(frame, "rightShoulder")) }
+        let lean = values { abs(shoulder($0).x - hip($0).x) / scale }.reduce(0, +) / Double(visible.count)
+        let posture = lean > 0.35 ? "Keep your upper body comfortably upright." : "Your upper body stayed fairly upright in this view."
+
+        if techniqueID == "arm-raise" {
+            let elevations = ["left", "right"].map { side in
+                values { frame in
+                    let s = point(frame, side + "Shoulder"), w = point(frame, side + "Wrist")
+                    return atan2(abs(w.x - s.x), s.y - w.y) * 180 / .pi
+                }
+            }
+            let elbowAngles = ["left", "right"].map { side in
+                values { angle(point($0, side + "Shoulder"), point($0, side + "Elbow"), point($0, side + "Wrist")) }
+            }
+            let matched = elevations.allSatisfy { excursion($0, minimum: 30) && ($0.min() ?? 180) < 40 }
+                && elbowAngles.allSatisfy { ($0.max() ?? 0) > 130 }
+            let peak = elevations.flatMap { $0 }.max() ?? 0
+            return .init(matched: matched,
+                cues: matched ? ["Both arms showed a raise-and-lower movement.", peak > 105 ? "Try a lower lift, no higher than shoulder level." : "Keep the range comfortable and lower slowly.", posture]
+                    : ["We couldn't clearly see both arms raise and lower.", "Face the camera with room on each side. Use a small, comfortable lift."],
+                metrics: [.init(id: "arm-elevation", title: "Visible arm lift", value: peak, unit: "°")])
+        }
+
+        let leftX = values { point($0, "leftAnkle").x / scale }
+        let rightX = values { point($0, "rightAnkle").x / scale }
+        let leftY = values { point($0, "leftAnkle").y / scale }
+        let rightY = values { point($0, "rightAnkle").y / scale }
+        let footWidth = values { abs(point($0, "leftAnkle").x - point($0, "rightAnkle").x) / scale }
+        let hipHeight = values { (hip($0).y - (point($0, "leftAnkle").y + point($0, "rightAnkle").y) / 2) / scale }
+        let kneeAngles = ["left", "right"].map { side in
+            values { angle(point($0, side + "Hip"), point($0, side + "Knee"), point($0, side + "Ankle")) }
+        }
+        let feetStay = range(leftX) < 0.13 && range(rightX) < 0.13 && range(leftY) < 0.10 && range(rightY) < 0.10
+
+        switch techniqueID {
+        case "weight-shift":
+            let shifts = values { (hip($0).x - (point($0, "leftAnkle").x + point($0, "rightAnkle").x) / 2) / scale }
+            let matched = feetStay && excursion(shifts, minimum: 0.14) && range(hipHeight) < 0.16
+            return .init(matched: matched,
+                cues: matched ? ["Side-to-side movement was visible with your feet in place.", "Keep each shift small and a stable support within reach.", posture]
+                    : ["We couldn't clearly see a weight shift with feet in place.", "Keep both feet down and gently shift side to side. Don't lean farther to get a score."], metrics: [])
+        case "side-step":
+            let matched = excursion(footWidth, minimum: 0.22) && range(leftX) > 0.15 && range(rightX) > 0.15
+                && range(leftY) < 0.25 && range(rightY) < 0.25
+            return .init(matched: matched,
+                cues: matched ? ["Both feet showed sideways stepping movement.", "Bring the second foot toward the first without crossing your feet.", posture]
+                    : ["We couldn't clearly see both feet step sideways.", "Take one small side step, then bring the other foot toward it. Keep your feet in view."], metrics: [])
+        case "mini-squat":
+            let bend = kneeAngles.map { range($0) }.min() ?? 0
+            let matched = feetStay && excursion(hipHeight, minimum: 0.12) && bend >= 8
+                && kneeAngles.allSatisfy { ($0.max() ?? 0) >= 155 }
+            return .init(matched: matched,
+                cues: matched ? ["A small lower-and-rise movement was visible.", "Keep your knees facing forward and use only a comfortable bend."]
+                    : ["We couldn't clearly see a small knee bend and return.", "Try a slight side view with both knees and feet visible. Don't squat deeper for the camera."],
+                metrics: [.init(id: "knee-bend", title: "Visible knee-angle change", value: bend, unit: "°")])
+        case "heel-raise":
+            // Vision provides ankles, not toe/heel contact. Observe a synchronized rise only.
+            let ankleDifference = zip(leftY, rightY).map { $0 - $1 }
+            let bothRise = excursion(leftY, minimum: 0.04) && excursion(rightY, minimum: 0.04)
+            let matched = bothRise && range(ankleDifference) < 0.07 && range(hipHeight) < 0.12
+                && range(leftX) < 0.13 && range(rightX) < 0.13
+                && kneeAngles.allSatisfy { ($0.min() ?? 0) > 150 && range($0) < 15 }
+            return .init(matched: matched,
+                cues: matched ? ["A small rise-and-lower movement was visible.", "The camera cannot confirm heel or toe contact. Keep the balls of your feet down and lower gently.", "Use a stable surface for support if needed."]
+                    : ["We couldn't clearly see a small rise and return.", "Keep both feet visible and the phone still. A small lift is enough; don't lift higher for feedback."], metrics: [])
+        case "march":
+            let kneeLifts = ["left", "right"].map { side in
+                values { (point($0, side + "Knee").y - point($0, side + "Hip").y) / scale }
+            }
+            let ankleDifference = zip(leftY, rightY).map { $0 - $1 }
+            let alternates = (ankleDifference.min() ?? 0) < -0.08 && (ankleDifference.max() ?? 0) > 0.08
+            let matched = alternates && kneeLifts.allSatisfy { excursion($0, minimum: 0.12) }
+                && range(footWidth) < 0.3
+            return .init(matched: matched,
+                cues: matched ? ["Alternating leg lifts were visible.", "Set each foot down gently before lifting the other.", posture]
+                    : ["We couldn't clearly see alternating steps.", "Keep both knees and feet in view. Lift a little, lower, then change legs."], metrics: [])
+        default: return uncertain("Choose an exercise from the current programs.")
         }
     }
-    private static func straightEvidence(_ samples: [ArmSample]) -> Bool {
-        guard samples.count >= 8, let peak = samples.max(by: { $0.reach < $1.reach }), let minAngle = samples.map(\.angle).min(), let minReach = samples.map(\.reach).min() else { return false }
-        // A visible outward movement, near shoulder height, with elbow extension.
-        return peak.angle >= 140 && peak.angle-minAngle >= 20 && peak.reach-minReach >= 0.3 && abs(peak.y) <= 0.65
+
+    private static func uncertain(_ cue: String) -> Assessment { .init(matched: false, cues: [cue], metrics: []) }
+    private static func midpoint(_ a: PosePoint, _ b: PosePoint) -> PosePoint {
+        .init(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, confidence: min(a.confidence, b.confidence))
     }
-    private static func hookEvidence(_ samples: [ArmSample]) -> Bool {
-        let bent = samples.filter { $0.angle >= 55 && $0.angle <= 125 && abs($0.y) <= 0.65 }
-        guard bent.count >= 4 else { return false }
-        let horizontalSpan = (bent.map(\.x).max() ?? 0) - (bent.map(\.x).min() ?? 0)
-        return horizontalSpan > 0.35
+    private static func range(_ values: [Double]) -> Double { (values.max() ?? 0) - (values.min() ?? 0) }
+    /// Require movement out and back. A static pose or one-way drift cannot satisfy a set.
+    private static func excursion(_ values: [Double], minimum: Double) -> Bool {
+        guard values.count >= 8, range(values) >= minimum else { return false }
+        for sign in [1.0, -1.0] {
+            let samples = values.map { $0 * sign }
+            guard let peak = samples.indices.max(by: { samples[$0] < samples[$1] }), peak > 0, peak < samples.count - 1 else { continue }
+            let threshold = samples[peak] - minimum * 0.7
+            if samples[..<peak].contains(where: { $0 <= threshold }) && samples[(peak + 1)...].contains(where: { $0 <= threshold }) { return true }
+        }
+        return false
     }
-    private static func returnedToGuard(_ samples: [ArmSample]) -> Bool {
-        guard let peakIndex = samples.indices.max(by: { samples[$0].reach < samples[$1].reach }), peakIndex < samples.count-2 else { return false }
-        let peak = samples[peakIndex]
-        return samples[(peakIndex+1)...].contains { $0.reach < peak.reach-0.3 && $0.reach < 0.65 && $0.y > -0.15 }
+    private static func angle(_ a: PosePoint, _ b: PosePoint, _ c: PosePoint) -> Double {
+        let dx1 = a.x - b.x, dy1 = a.y - b.y, dx2 = c.x - b.x, dy2 = c.y - b.y
+        let magnitude = hypot(dx1, dy1) * hypot(dx2, dy2)
+        guard magnitude > 0.0001 else { return 0 }
+        return acos(max(-1, min(1, (dx1 * dx2 + dy1 * dy2) / magnitude))) * 180 / .pi
     }
 }

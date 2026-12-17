@@ -6,66 +6,211 @@ import UIKit
 struct TechniqueDetailView: View {
     @State var technique: Technique
     @EnvironmentObject private var subscriptions: SubscriptionStore
-    @EnvironmentObject private var history: HistoryStore
+    @EnvironmentObject private var practiceAccess: PracticeAccessStore
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var instructionFocused: Bool
+    @ScaledMetric(relativeTo: .title) private var instructionSize = 30.0
     @State private var showCamera = false
     @State private var showPaywall = false
-    @State private var consent = false
-    @State private var playing = true
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @AppStorage("stance") private var stance = "Orthodox"
+    @State private var accessError: String?
+    @State private var playing = false
+    @State private var playbackSpeed = DemonstrationSpeed.normal
+    @State private var showSpeedPicker = false
+    @State private var step = 0
+    @State private var movingForward = true
+    @State private var checkingAccess = false
+
+    private var isReadiness: Bool { step >= technique.instructions.count }
+    private var pageTitle: String { isReadiness ? "Before you begin" : "Step \(step + 1) of \(technique.instructions.count)" }
+    private var transition: AnyTransition {
+        reduceMotion ? .identity : .asymmetric(insertion: .opacity.combined(with: .offset(x: movingForward ? 20 : -20)), removal: .opacity)
+    }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
-                HStack {
-                    Eyebrow(text: "Learn it. Then own it.")
-                    Spacer()
-                    Menu {
-                        ForEach(Technique.catalog) { item in Button(item.title) { technique = item } }
-                    } label: { Label("Change", systemImage: "arrow.triangle.2.circlepath").font(.caption.bold()) }
+        VStack(spacing: 0) {
+            HStack(spacing: 6) {
+                ForEach(0...technique.instructions.count, id: \.self) { index in
+                    Capsule().fill(index <= step ? CF.yellow : CF.line).frame(height: 5)
                 }
-                Text(technique.title.uppercased()).font(CF.display(39)).tracking(-1.5)
-                ZStack(alignment: .bottomTrailing) {
-                    TechniqueSimulationView(techniqueID: technique.id, animated: playing, mirrored: stance == "Southpaw").id(technique.id)
-                    Button { playing.toggle() } label: { Label(playing ? "Pause" : "Play", systemImage: playing ? "pause.fill" : "play.fill").font(.caption.bold()).padding(12).background(.black.opacity(0.75), in: Capsule()) }.padding(14)
-                }.frame(height: 290).clipShape(RoundedRectangle(cornerRadius: 24))
-                HStack {
-                    Label("3D movement study", systemImage: "cube.transparent")
-                    Spacer()
-                    Text("\(technique.durationSeconds)s round")
-                }.font(.system(size: 11, weight: .medium)).foregroundStyle(CF.muted)
-                Text("MAKE EVERY\nMOVE COUNT.").font(CF.display(25)).tracking(-0.7)
-                VStack(alignment: .leading, spacing: 18) {
-                    ForEach(Array(technique.instructions.enumerated()), id: \.offset) { index, text in
-                        HStack(alignment: .top, spacing: 14) {
-                            Text(String(format: "%02d", index + 1)).font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(CF.yellow).padding(.top, 3)
-                            Text(text).font(.system(size: 14)).fixedSize(horizontal: false, vertical: true)
+            }.padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 10)
+                .accessibilityLabel(pageTitle)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        if !isReadiness {
+                            ExerciseDemonstrationView(techniqueID: technique.id, playing: playing && phase == .active && !showCamera && !showPaywall,
+                                                      speed: playbackSpeed.rawValue)
+                                .id(technique.id).aspectRatio(16.0 / 9.0, contentMode: .fit)
+                                .accessibilityIdentifier("demonstration.video")
+                            playbackControlsLayout {
+                                demonstrationControl(playing ? "Pause" : "Play", icon: playing ? "pause.fill" : "play.fill", id: "demonstration.playback") { playing.toggle() }
+                                demonstrationControl(playbackSpeed.label, icon: "chevron.down", id: "demonstration.speed") { showSpeedPicker = true }
+                                    .accessibilityLabel("Playback speed")
+                                    .accessibilityValue(playbackSpeed.label)
+                                    .accessibilityHint("Choose a slower or faster speed")
+                            }.fixedSize(horizontal: false, vertical: true)
                         }
-                    }
+                        Group {
+                            if isReadiness { readinessCard }
+                            else { instructionCard }
+                        }.id(step).transition(transition)
+                    }.id("instruction-top").padding(.horizontal, 20).padding(.bottom, 16)
+                }.onChange(of: step) { _, _ in
+                    proxy.scrollTo("instruction-top", anchor: .top)
+                    instructionFocused = true
                 }
-                Panel {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Label("Set your stance", systemImage: "shoeprints.fill").font(.subheadline.bold())
-                        Picker("Stance", selection: $stance) { Text("Orthodox").tag("Orthodox"); Text("Southpaw").tag("Southpaw") }.pickerStyle(.segmented)
-                        Text(stance == "Orthodox" ? "Left foot leads. Rear hand throws the cross." : "Right foot leads. Mirror the demonstration.").font(.caption).foregroundStyle(CF.muted)
-                    }
-                }
-                Toggle(isOn: $consent) {
-                    Text("I have clear space and will shadowbox at a comfortable pace.").font(.caption)
-                }.tint(CF.yellow)
-                Text("Illustrations can be imperfect. Train without contact, avoid locking your joints, and stop if anything hurts. Movement feedback is an estimate, not a coach or medical assessment.").font(.system(size: 11)).foregroundStyle(CF.muted)
-                PrimaryButton(title: "I'm ready. Train.", icon: "camera.fill") {
-                    Task {
-                        await subscriptions.refreshEntitlements()
-                        if subscriptions.hasPro || technique.id == "jab" { showCamera = true } else { showPaywall = true }
-                    }
-                }.disabled(!consent).opacity(consent ? 1 : 0.45).accessibilityIdentifier("training.ready")
-                if technique.id == "jab" { Text("Try the jab free. No subscription required.").font(.caption).foregroundStyle(CF.muted).frame(maxWidth: .infinity) }
-            }.padding(24)
-        }.background(CF.background).navigationTitle("The breakdown").navigationBarTitleDisplayMode(.inline)
+                .onChange(of: technique.id) { _, _ in proxy.scrollTo("instruction-top", anchor: .top) }
+            }
+        }
+        .background(CF.background)
+        .navigationTitle(isReadiness ? "Before you begin" : "Learn the movement").navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
+        .safeAreaInset(edge: .bottom, spacing: 0) { navigationControls }
         .fullScreenCover(isPresented: $showCamera) { TrainingCameraView(technique: technique) }
         .sheet(isPresented: $showPaywall, onDismiss: { if subscriptions.hasPro { showCamera = true } }) { PaywallView() }
+        .sheet(isPresented: $showSpeedPicker) { speedPicker }
+        .alert("Free exercise unavailable", isPresented: Binding(get: { accessError != nil }, set: { if !$0 { accessError = nil } })) {
+            Button("Try again") { practiceAccess.refresh() }
+            Button("OK", role: .cancel) { }
+        } message: { Text(accessError ?? "Please try again.") }
         .onAppear { playing = !reduceMotion }
         .onChange(of: reduceMotion) { _, value in if value { playing = false } }
+    }
+
+    private var instructionCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(pageTitle).font(.title3.bold()).foregroundStyle(CF.yellow)
+            Text(technique.instructions[step])
+                .font(.system(size: instructionSize, weight: .semibold, design: .rounded))
+                .dynamicTypeSize(.large ... .accessibility5)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader).accessibilityFocused($instructionFocused)
+                .accessibilityIdentifier("instruction.text")
+        }.padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var readinessCard: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Ready to move?").font(.largeTitle.bold())
+                    .accessibilityAddTraits(.isHeader).accessibilityFocused($instructionFocused)
+                Text(technique.title).font(.title2.weight(.semibold))
+                Label("\(technique.durationSeconds) seconds · Your pace", systemImage: "clock")
+                    .font(.body).foregroundStyle(CF.muted)
+            }
+            Text("Clear a little space. Stop if you feel pain or dizziness.")
+                .font(.body).foregroundStyle(CF.muted)
+            if !subscriptions.hasPro && practiceAccess.hasFreeSession {
+                Text("First exercise free").font(.subheadline.weight(.semibold)).foregroundStyle(CF.accent)
+            }
+        }.fixedSize(horizontal: false, vertical: true)
+            .padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            .background(CF.surface, in: RoundedRectangle(cornerRadius: 26))
+    }
+
+    private var navigationControls: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 12))
+        return Group {
+            if isReadiness {
+                VStack(spacing: 8) {
+                    PrimaryButton(title: checkingAccess ? "Checking…" : "Open camera", icon: "camera") { startExercise() }
+                        .disabled(checkingAccess).accessibilityIdentifier("training.ready")
+                    Button("Review steps") { changeStep(by: -1) }
+                        .font(.body.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
+                        .accessibilityIdentifier("instruction.previous")
+                }
+            } else {
+                layout {
+                    Button { changeStep(by: -1) } label: {
+                        Label("Previous", systemImage: "arrow.left")
+                            .font(.title3.bold()).frame(maxWidth: .infinity, minHeight: 64)
+                            .background(CF.surface, in: RoundedRectangle(cornerRadius: 18))
+                    }.disabled(step == 0).opacity(step == 0 ? 0.4 : 1).accessibilityIdentifier("instruction.previous")
+                    PrimaryButton(title: "Next", icon: "arrow.right") { changeStep(by: 1) }
+                        .accessibilityIdentifier("instruction.next")
+                }
+            }
+        }.padding(.horizontal, 20).padding(.top, 10).padding(.bottom, 12)
+            .background(CF.background)
+    }
+
+    private var playbackControlsLayout: AnyLayout {
+        dynamicTypeSize >= .accessibility3
+            ? AnyLayout(VStackLayout(spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 12))
+    }
+
+    private func demonstrationControl(_ title: String, icon: String, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    Image(systemName: icon)
+                    Text(title).monospacedDigit()
+                }
+                VStack(spacing: 8) {
+                    Image(systemName: icon)
+                    Text(title).monospacedDigit()
+                }
+            }.font(.title.bold()).padding(.horizontal, 12).padding(.vertical, 16)
+                .frame(maxWidth: .infinity, minHeight: 80, maxHeight: .infinity)
+                .foregroundStyle(CF.accent).background(CF.surface, in: RoundedRectangle(cornerRadius: 16))
+        }.buttonStyle(FlowButtonStyle()).accessibilityIdentifier(id)
+    }
+
+    private var speedPicker: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 12) {
+                    ForEach(DemonstrationSpeed.allCases) { speed in
+                        Button {
+                            playbackSpeed = speed
+                            showSpeedPicker = false
+                        } label: {
+                            HStack {
+                                Text(speed.label).monospacedDigit()
+                                Spacer()
+                                if speed == .normal { Text("Normal").font(.title3) }
+                                if speed == playbackSpeed { Image(systemName: "checkmark.circle.fill") }
+                            }.font(.title.bold()).padding(20).frame(maxWidth: .infinity, minHeight: 72)
+                                .foregroundStyle(speed == playbackSpeed ? CF.onAccent : CF.ink)
+                                .background(speed == playbackSpeed ? CF.accent : CF.surface, in: RoundedRectangle(cornerRadius: 16))
+                        }.buttonStyle(FlowButtonStyle())
+                            .accessibilityIdentifier("demonstration.speed.\(speed.id)")
+                            .accessibilityAddTraits(speed == playbackSpeed ? .isSelected : [])
+                    }
+                }.padding(20)
+            }.background(CF.background)
+                .navigationTitle("Playback speed").navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { showSpeedPicker = false }.font(.title3.bold())
+                    }
+                }
+        }.presentationDetents([.large]).presentationDragIndicator(.visible)
+    }
+
+    private func changeStep(by offset: Int) {
+        movingForward = offset > 0
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.28)) {
+            step = min(technique.instructions.count, max(0, step + offset))
+        }
+    }
+
+    private func startExercise() {
+        practiceAccess.refresh()
+        // The complimentary exercise works without waiting for App Store products.
+        if practiceAccess.hasFreeSession { showCamera = true; return }
+        checkingAccess = true
+        Task { @MainActor in
+            await subscriptions.refreshEntitlements()
+            checkingAccess = false
+            practiceAccess.refresh()
+            if practiceAccess.canStart(hasPro: subscriptions.hasPro) { showCamera = true }
+            else if let error = practiceAccess.errorMessage { accessError = error }
+            else { showPaywall = true }
+        }
     }
 }
 
@@ -95,6 +240,8 @@ struct TrainingCameraView: View {
     @StateObject private var camera = CameraService()
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var account: AccountStore
+    @EnvironmentObject private var subscriptions: SubscriptionStore
+    @EnvironmentObject private var practiceAccess: PracticeAccessStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
     @AppStorage("stance") private var stance = "Orthodox"
@@ -107,6 +254,8 @@ struct TrainingCameraView: View {
     @State private var result: TrainingResult?
     @State private var saved = false
     @State private var lifecycle = UUID()
+    @State private var showPaywall = false
+    @State private var accessError: String?
     var body: some View {
         ZStack {
             CF.background.ignoresSafeArea()
@@ -115,68 +264,114 @@ struct TrainingCameraView: View {
                     saved = history.add(result)
                     if saved { Task { await account.sync(history) } }
                 }, onDone: { dismiss() }, onRetry: {
-                    if !saved { discardRecording(result) }
-                    self.result = nil; saved = false; camera.start()
+                    let retryLifecycle = lifecycle
+                    Task { @MainActor in
+                        if !practiceAccess.hasFreeSession { await subscriptions.refreshEntitlements() }
+                        guard retryLifecycle == lifecycle else { return }
+                        if practiceAccess.canStart(hasPro: subscriptions.hasPro) {
+                            if !saved { discardRecording(result) }
+                            self.result = nil; saved = false; camera.start()
+                        } else if let error = practiceAccess.errorMessage { accessError = error }
+                        else { showPaywall = true }
+                    }
                 })
             } else {
+                Color.black.ignoresSafeArea()
                 if camera.isReady { CameraPreview(session: camera.session, mirrored: mirror).ignoresSafeArea() }
                 LinearGradient(colors: [.black.opacity(0.85), .clear, .black.opacity(0.9)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                 VStack(spacing: 20) {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Eyebrow(text: camera.isRecording ? "Recording · on your device" : "Find your frame")
-                            Text(technique.title.uppercased()).font(CF.display(25))
-                        }
-                        Spacer()
+                    HStack(alignment: .top, spacing: 16) {
+                        Text(technique.title).font(.title2.bold())
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityAddTraits(.isHeader).accessibilityIdentifier("training.title")
                         CloseButton { roundTask?.cancel(); camera.stop(); dismiss() }
                     }
-                    HStack(spacing: 7) { Circle().fill(camera.isRecording ? .red : CF.yellow).frame(width: 6, height: 6); Text(camera.statusText).font(.caption) }.padding(12).background(.black.opacity(0.55), in: Capsule())
-                    if camera.isReady, let error = camera.errorMessage { Text(error).font(.caption).foregroundStyle(CF.yellow).multilineTextAlignment(.center) }
-                    Spacer()
-                    if let countdown { Text("\(countdown)").font(.system(size: 120, weight: .black, design: .rounded)).foregroundStyle(CF.yellow) }
-                    else if camera.isRecording { Text(String(format: "00:%02d", remaining)).font(.system(size: 64, weight: .black, design: .monospaced)).foregroundStyle(CF.yellow) }
+                    Spacer(minLength: 0)
+                    if let countdown {
+                        Text("\(countdown)").font(.system(size: 120, weight: .black, design: .rounded))
+                            .accessibilityLabel("Starting in \(countdown)")
+                    } else if camera.isRecording {
+                        HStack(spacing: 12) {
+                            Circle().fill(.red).frame(width: 12, height: 12).accessibilityHidden(true)
+                            Text(String(format: "00:%02d", remaining))
+                                .font(.system(size: 64, weight: .bold, design: .monospaced))
+                                .minimumScaleFactor(0.6).lineLimit(1)
+                        }.accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Recording. \(remaining) seconds remaining")
+                    } else if camera.isAnalyzing {
+                        ProgressView("Reviewing…").tint(.white)
+                    }
                     else if !camera.isReady {
-                        VStack(spacing: 20) {
-                            Image(systemName: "camera.viewfinder").font(.system(size: 70, weight: .ultraLight)).foregroundStyle(CF.yellow)
-                            Text("YOU'RE THE\nMAIN EVENT.").font(CF.display(32)).multilineTextAlignment(.center)
-                            Text(camera.errorMessage ?? "Allow camera access to see your stance and record a round. Audio is never recorded.").font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                            if camera.permission == .denied {
-                                Button("Open iPhone Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
-                            }
-                        }.padding(24)
-                    } else {
-                        RoundedRectangle(cornerRadius: 100).stroke(CF.yellow.opacity(0.5), style: StrokeStyle(lineWidth: 1, dash: [10, 10])).frame(width: 210, height: 300).overlay(alignment: .bottom) { Text("Head to feet in frame").font(.caption).padding(10).background(.black.opacity(0.6), in: Capsule()).offset(y: 22) }.accessibilityHidden(true)
+                        ScrollView {
+                            VStack(spacing: 16) {
+                                Image(systemName: "camera").font(.system(size: 44, weight: .light)).accessibilityHidden(true)
+                                Text(camera.permission == .denied ? "Camera access is off" : "Camera unavailable")
+                                    .font(.title2.bold())
+                                Text(camera.errorMessage ?? "Allow camera access to begin.")
+                                    .font(.body).foregroundStyle(.white.opacity(0.8))
+                            }.frame(maxWidth: .infinity).padding(.vertical, 24)
+                        }.multilineTextAlignment(.center)
                     }
-                    Spacer()
-                    if camera.isAnalyzing {
-                        ProgressView("Finding your next improvement…").tint(CF.yellow).padding()
-                    } else if camera.isReady {
-                        VStack(spacing: 14) {
-                            if !camera.isRecording && countdown == nil {
-                                Text("Prop your phone at waist height, 2–3 metres away. Keep your whole body visible.").font(.caption).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.8))
-                                Toggle("Keep video on this iPhone", isOn: $keepVideo).font(.caption).tint(CF.yellow)
+                    Spacer(minLength: 0)
+                    if !camera.isAnalyzing {
+                        if camera.isReady {
+                            VStack(spacing: 16) {
+                                if let error = camera.errorMessage {
+                                    Text(error).font(.body).fixedSize(horizontal: false, vertical: true)
+                                }
+                                if !camera.isRecording && countdown == nil {
+                                    Toggle("Save video", isOn: $keepVideo)
+                                        .font(.body).tint(Color(red: 0.78, green: 0.94, blue: 0.82))
+                                        .accessibilityLabel("Save video on this iPhone")
+                                }
+                                PrimaryButton(title: camera.isRecording ? "Finish" : countdown != nil ? "Get ready…" : "Start · \(technique.durationSeconds)s", icon: camera.isRecording ? "stop.fill" : "record.circle") {
+                                    if camera.isRecording { roundTask?.cancel(); Task { await finish() } } else { beginCountdown() }
+                                }.disabled(countdown != nil).accessibilityIdentifier("training.record")
                             }
-                            PrimaryButton(title: camera.isRecording ? "Finish round" : "Start \(technique.durationSeconds)s round", icon: camera.isRecording ? "stop.fill" : "record.circle") {
-                                if camera.isRecording { roundTask?.cancel(); Task { await finish() } } else { beginCountdown() }
-                            }.disabled(countdown != nil)
-                            Text("Video stays here. Only your movement is analyzed.").font(.system(size: 10)).foregroundStyle(CF.muted)
+                        } else if camera.permission == .denied {
+                            PrimaryButton(title: "Open Settings", icon: "gearshape") {
+                                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                            }
+                        } else if camera.permission == .unknown {
+                            PrimaryButton(title: "Enable camera", icon: "camera") { Task { await camera.requestAccess(); camera.start() } }
+                        } else if camera.permission == .authorized || camera.permission == .unavailable {
+                            PrimaryButton(title: "Try again", icon: "arrow.clockwise") { camera.start() }
                         }
-                    } else if camera.permission == .unknown {
-                        PrimaryButton(title: "Enable camera", icon: "camera") { Task { await camera.requestAccess(); camera.start() } }
-                    } else if camera.permission == .authorized {
-                        PrimaryButton(title: "Try camera again", icon: "arrow.clockwise") { camera.start() }
                     }
-                }.padding(24)
+                }.padding(20).foregroundStyle(.white)
             }
         }.task { await camera.requestAccess(); camera.start() }
+        .sheet(isPresented: $showPaywall, onDismiss: {
+            if subscriptions.hasPro {
+                if let result, !saved { discardRecording(result) }
+                result = nil; saved = false; camera.start()
+            }
+        }) { PaywallView() }
+        .alert("Free exercise unavailable", isPresented: Binding(get: { accessError != nil }, set: { if !$0 { accessError = nil } })) {
+            Button("Try again") { practiceAccess.refresh() }
+            Button("OK", role: .cancel) { }
+        } message: { Text(accessError ?? "Please try again.") }
         .onDisappear { lifecycle = UUID(); roundTask?.cancel(); camera.stop(); if let result, !saved { discardRecording(result) } }
+        .onChange(of: account.account) { _, _ in
+            lifecycle = UUID(); roundTask?.cancel(); camera.stop(); dismiss()
+        }
         .onChange(of: phase) { _, state in
             if state != .active { lifecycle = UUID(); roundTask?.cancel(); countdown = nil; camera.stop() }
             else if result == nil { camera.start() }
         }
     }
     private func beginCountdown() {
+        guard countdown == nil else { return }
+        countdown = 3
         roundTask = Task { @MainActor in
+            if !practiceAccess.hasFreeSession { await subscriptions.refreshEntitlements() }
+            guard !Task.isCancelled else { countdown = nil; return }
+            guard practiceAccess.canStart(hasPro: subscriptions.hasPro) else {
+                countdown = nil
+                if let error = practiceAccess.errorMessage { accessError = error } else { showPaywall = true }
+                return
+            }
             for value in (1...3).reversed() {
                 guard !Task.isCancelled else { countdown = nil; return }
                 countdown = value
@@ -199,8 +394,11 @@ struct TrainingCameraView: View {
         let currentLifecycle = lifecycle
         let completed = await camera.finishRecording(technique: technique, keepVideo: keepVideo, stance: stance)
         guard currentLifecycle == lifecycle else { if let completed { discardRecording(completed) }; return }
-        if let completed { result = completed; camera.stop() }
-        else if phase == .active { camera.errorMessage = "The recording ended before review. Try another round."; camera.start() }
+        if let completed {
+            _ = practiceAccess.complete(completed, hasPro: subscriptions.hasPro)
+            result = completed; camera.stop()
+        }
+        else if phase == .active { camera.errorMessage = "The recording ended before review. Try the exercise again."; camera.start() }
     }
     private func discardRecording(_ result: TrainingResult) {
         history.discardUnsavedRecording(result)
@@ -217,22 +415,22 @@ struct ResultView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                HStack { Eyebrow(text: "Round complete"); Spacer(); CloseButton(action: onDone) }
-                Text("PROGRESS,\nONE REP AT A TIME.").font(CF.display(34)).tracking(-1.2)
+                HStack { Eyebrow(text: "Exercise complete"); Spacer(); CloseButton(action: onDone) }
+                Text("Progress at\nyour own pace.").font(CF.display(34)).tracking(-1.2)
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
                     Text(result.score.map(String.init) ?? "—").font(.system(size: 100, weight: .black, design: .rounded)).foregroundStyle(CF.yellow)
-                    if result.score != nil { Text("/100").font(.title2).foregroundStyle(CF.muted) }
+                    if result.score != nil { Text("%").font(.title2).foregroundStyle(CF.muted) }
                 }
-                Text(result.score == nil ? "Let's take another look." : "Visible guard score").font(.headline)
-                Text(result.analysisNote).font(.caption).foregroundStyle(CF.muted)
+                Text(result.score == nil ? "Let's take another look." : "Clear tracking").font(.headline)
+                Text(result.analysisNote).font(.subheadline).foregroundStyle(CF.muted)
                 Eyebrow(text: "Your next focus")
                 ForEach(Array(result.cues.enumerated()), id: \.offset) { index, cue in
                     Panel { HStack(alignment: .top, spacing: 16) { Text("0\(index + 1)").font(.system(.caption, design: .monospaced).bold()).foregroundStyle(CF.yellow); Text(cue).font(.body.weight(.medium)) } }
                 }
-                Text("\(technique.title) · \(result.date.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(CF.muted)
+                Text("\(technique.title) · \(result.date.formatted(date: .abbreviated, time: .shortened))").font(.subheadline).foregroundStyle(CF.muted)
                 PrimaryButton(title: saved ? "Saved to your log" : "Save to my log", icon: saved ? "checkmark" : "bookmark") { onSave() }.disabled(saved)
-                Button("Train again", action: onRetry).font(.subheadline.bold()).frame(maxWidth: .infinity).padding(8)
-                Button("Back to technique", action: onDone).font(.caption).foregroundStyle(CF.muted).frame(maxWidth: .infinity)
+                Button("Try again", action: onRetry).font(.body.bold()).frame(maxWidth: .infinity, minHeight: 56).background(CF.surface, in: RoundedRectangle(cornerRadius: 16))
+                Button("Back to exercise", action: onDone).font(.body).foregroundStyle(CF.muted).frame(maxWidth: .infinity, minHeight: 52)
             }.padding(24)
         }.background(CF.background)
     }

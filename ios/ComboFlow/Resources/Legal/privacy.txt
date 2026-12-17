@@ -20,6 +20,10 @@ Sign in with Apple lets you create an account without giving Combo Flow a passwo
 
 If you enable Face ID or Touch ID, iOS authenticates you locally and reports whether authentication succeeded. Combo Flow does not receive or store your biometric template.
 
+Complimentary exercise
+
+To offer one complimentary exercise, the app keeps a separate usage record in the device-only Keychain. It contains guest-use and sign-in-transfer flags, hashes of Apple account identifiers for signed-in use on this iPhone, and identifiers of completed results so the same result is counted only once. It does not contain recordings, scores, or movement cues, and is not sent to our servers or synchronized to another device. A completed guest exercise is assigned to the first account signed in afterward; using a signed-in account's exercise also marks guest access used on that iPhone.
+
 Purchases and support
 
 Apple handles subscription payments and payment details. The app reads your verified subscription entitlement to unlock access. We do not receive your card number. If you contact support, we receive the information you send and use it to answer your request. Do not include passwords or sensitive recordings.
@@ -35,6 +39,8 @@ We use account and training data to provide features you request, keep accounts 
 Retention and deletion
 
 Saved local history and recordings you opted to keep remain until you delete them or remove the app. They use iOS file protection and are excluded from device backups. Unsaved recordings follow the shorter lifecycle described above. Cloud account and training records remain until you delete them. Account deletion is available inside the app and removes that account's active cloud records and local history/recordings and revokes Apple authorization. Separate guest history is not part of the account and can be deleted while using the app as a guest. Provider backups expire within {{BACKUP_RETENTION_DAYS}} days and operational logs within {{LOG_RETENTION_DAYS}} days. Support records are retained for {{SUPPORT_RETENTION_PERIOD}} unless a longer period is legally required. Any legally required retention must be limited and explained.
+
+The complimentary-exercise usage record is separate from training history. It remains after signing out, deleting history, or deleting an account, and may survive app reinstallation on the same iPhone. It does not migrate to another device. This local record does not enforce one exercise per person across devices. The operator must review this retention and the available deletion process before public release.
 
 Account deletion does not cancel an Apple subscription. Manage subscriptions separately in your Apple account. Records you previously exported may remain with their chosen destination.
 

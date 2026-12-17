@@ -30,17 +30,17 @@ struct PrivacyShield: UIViewRepresentable {
         init(account: AccountStore) {
             self.account = account
             super.init()
-            cover.backgroundColor = UIColor(red: 0.035, green: 0.04, blue: 0.035, alpha: 1)
+            cover.backgroundColor = UIColor(CF.background)
             cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             cover.accessibilityViewIsModal = true
             let title = UILabel()
             title.text = "COMBO FLOW"
             title.font = .systemFont(ofSize: 28, weight: .black)
-            title.textColor = UIColor(red: 1, green: 0.85, blue: 0.15, alpha: 1)
+            title.textColor = UIColor(CF.accent)
             title.textAlignment = .center
             detail.text = "YOUR SPACE."
             detail.font = .systemFont(ofSize: 15, weight: .semibold)
-            detail.textColor = .white
+            detail.textColor = UIColor(CF.ink)
             detail.textAlignment = .center
             button.setTitle("Unlock Combo Flow", for: .normal)
             button.setImage(UIImage(systemName: "faceid"), for: .normal)

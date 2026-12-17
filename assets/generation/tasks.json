@@ -332,6 +332,634 @@
       "sha256": "8cd2b23314ad6703e7b53b8db68f6d81aeab8b15e12fcaa99bb5ac7afbd534ec",
       "qaStatus": "rejected-for-instruction",
       "qaReason": "Representative frames show a nearly static pose rather than the requested technique. Excluded from shipped instructional playback."
+    },
+    "senior-neutral-poster-v1": {
+      "taskId": "bb54feda0181cbdb8eabaa70155d0239",
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "High-end 3D character animation reference frame for a gentle exercise app for older adults. One original gender-neutral adult faceless mannequin with realistic human proportions and continuous smooth anatomy, subtle sculpted muscles, smooth featureless warm ivory face and bare hands, sage-green fitted short-sleeve shirt, muted teal ankle-length flexible exercise pants and clean off-white low-profile athletic shoes. The figure is standing comfortably upright with feet hip-width apart and arms fully relaxed down beside the thighs. Straight-on full-body view with the camera at waist height, both hands and both feet fully visible. Entire figure centered and occupying 82 percent of image height. Seamless warm ivory studio floor and background with very soft natural contact shadow. Premium physically based soft clay render, beautiful broad softbox lighting, nuanced fabric materials, refined simple editorial health app aesthetic. Anatomically coherent elbows knees ankles fingers. No weights or exercise equipment. No facial features, no hair, no lettering, no logo, no watermark, no floating objects, no joint balls, no mechanical robot parts. Room on both sides for outstretched arms. Single subject. 4:3 landscape composition.",
+        "aspect_ratio": "4:3",
+        "resolution": "1K",
+        "output_format": "png",
+        "image_input": []
+      },
+      "destination": "assets/generation/senior/neutral-reference.png",
+      "state": "success",
+      "creditsConsumed": 8.0,
+      "costTime": 91,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/a2/bb54feda0181cbdb8eabaa70155d0239_1794545660875.png"
+      ],
+      "sha256": "e16e3e3410e338b3b0ccfcde3b438a0d1910b6b7358af050f2ec4e17eb4453c7"
+    },
+    "senior-arm-raise-video-v1": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting with both arms resting by the thighs, slowly raise BOTH arms sideways together to shoulder height with softly bent elbows. Hold briefly, then slowly lower BOTH arms to the original resting position. The arms move in a wide lateral arc, never above shoulder height. Feet stay planted; body stays upright. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.aiquickdraw.com/a2/bb54feda0181cbdb8eabaa70155d0239_1794545660875.png"
+        ],
+        "loop_url": "https://tempfile.aiquickdraw.com/a2/bb54feda0181cbdb8eabaa70155d0239_1794545660875.png",
+        "aspect_ratio": "4:3",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-arm-raise-video-v1.mp4",
+      "state": "rejected-no-task-created",
+      "qaStatus": "pending-review",
+      "submittedAt": "2026-11-13T04:54:43.967816+00:00",
+      "submissionError": "KIE code 500: aspect_ratio is not within the range of allowed options; 4:3 appears in docs but runtime rejects it."
+    },
+    "senior-arm-raise-video-v2": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting with both arms resting by the thighs, slowly raise BOTH arms sideways together to shoulder height with softly bent elbows. Hold briefly, then slowly lower BOTH arms to the original resting position. The arms move in a wide lateral arc, never above shoulder height. Feet stay planted; body stays upright. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.aiquickdraw.com/a2/bb54feda0181cbdb8eabaa70155d0239_1794545660875.png"
+        ],
+        "loop_url": "https://tempfile.aiquickdraw.com/a2/bb54feda0181cbdb8eabaa70155d0239_1794545660875.png",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-arm-raise-video-v2.mp4",
+      "state": "success",
+      "qaStatus": "superseded",
+      "submittedAt": "2026-11-13T04:54:57.264928+00:00",
+      "taskId": "d7d59daa80669137ac46b22494eb6d37",
+      "creditsConsumed": 45.0,
+      "costTime": 269,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/5ef5423f-cde9-4b45-952b-767eb23f3077/generated/ebc74d8d-75ca-4f2b-82c0-84fcea8d58f4/generated_video.mp4"
+      ],
+      "sha256": "2c4b54294a4537e7b687d4be7f23222b5b97f16c99b47030ee7275ca1b662275",
+      "qaReason": "Exact-time frame review and independent root review confirm one complete slow bilateral arm raise/lower with shoulders, elbows and hands visible throughout, no missing limbs, stable clothing and a coherent return to neutral. Accepted for development instructional arm-motion playback. Framing limitation: mild camera zoom, head tip and feet cropped near neutral endpoints; full body visible through central movement. Preserve full untrimmed cycle; revise framing before public release. Poster sampled at 2 seconds for full-body framing.",
+      "professionalReview": "Required before public release",
+      "shippedVideo": "ios/ComboFlow/Resources/Media/arm-raise.mp4",
+      "shippedPoster": "ios/ComboFlow/Resources/Media/arm-raise.png",
+      "shippedSHA256": "d6e51be2bdf2b6bb0ed22bbe36f24c35aec0d37249a428f23340782bf9c0d048",
+      "supersededBy": "senior-arm-raise-video-v3"
+    },
+    "senior-march-video-v2": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting upright, slowly lift the left knee a modest amount, gently replace the left foot on the same spot, then lift the right knee a modest amount and replace the right foot. Two clear alternating steps in place. Small controlled steps, no high knees, no hopping, no travel. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-march-video-v2.mp4",
+      "state": "success",
+      "qaStatus": "accepted-visual-review",
+      "submittedAt": "2026-11-13T05:04:49.493673+00:00",
+      "taskId": "cf6572042eab3072a42821257a65592a",
+      "creditsConsumed": 45.0,
+      "costTime": 75,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/6d54d9d6-457f-49a8-b2aa-ee7d65338771/generated/46d5e469-eada-4060-8838-dfc8be46ce2d/generated_video.mp4"
+      ],
+      "sha256": "c5b674a02d1f0b8ab683e97fd3e196cf298d5420002330d14bd479e4eaa50da5",
+      "qaReason": "Exact-time visual review confirms small alternating left and right foot/knee lifts in place, gentle returns to the floor, full-body framing and coherent anatomy throughout. No travel or hopping.",
+      "professionalReview": "Required before public release",
+      "shippedVideo": "ios/ComboFlow/Resources/Media/march.mp4",
+      "shippedPoster": "ios/ComboFlow/Resources/Media/march.png",
+      "shippedSHA256": "d138730ae067804a83b4d087a650bdc6403f01666213fd26b7348ca9f2f289bb",
+      "posterSHA256": "59a4922d491efff5d8ada0d4159ee0b3de605d844666d07ff8f0e92c142b2e6f",
+      "posterTimeSeconds": 2
+    },
+    "senior-weight-shift-video-v2": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting upright with both feet hip-width apart and flat on the ground, gently move the pelvis and body weight a small distance left, return to center, then shift a small distance right and return to center. BOTH FEET remain flat, still, and in contact with the floor throughout. No steps, lifting, crossing, or large leaning. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-weight-shift-video-v2.mp4",
+      "state": "success",
+      "qaStatus": "rejected-for-instruction",
+      "submittedAt": "2026-11-13T05:04:49.900824+00:00",
+      "taskId": "8d9ec33c0340ecc69e9c18694b6464e3",
+      "creditsConsumed": 45.0,
+      "costTime": 132,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/2608ee3a-03a5-44f6-8115-84897dce9c70/generated/ed7756ec-1259-4bd8-bae3-0ae75f9c0f67/generated_video.mp4"
+      ],
+      "sha256": "5ce9c7dd5e94c9ac73b2ede98835a003e73788dd348ec9c23100aa9c652a6327",
+      "qaReason": "Feet step apart and together instead of remaining planted during weight transfer."
+    },
+    "senior-side-step-video-v2": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting upright with feet hip-width apart, take one small step sideways to the left, bring the right foot toward it while maintaining a comfortable gap, then step to the right and bring the left foot back to its original position. Slow step-together-return sequence. Feet never cross. Small deliberate steps with softly flexed knees and level hips. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-side-step-video-v2.mp4",
+      "state": "success",
+      "qaStatus": "rejected-for-instruction",
+      "submittedAt": "2026-11-13T05:04:50.405888+00:00",
+      "taskId": "39a97a0f5e962f1f29fe5f866f99bc78",
+      "creditsConsumed": 45.0,
+      "costTime": 68,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/348c47ad-bc76-4425-99bd-66a52805ddde/generated/2310e348-6f4c-4076-92e6-32802d72b4a4/generated_video.mp4"
+      ],
+      "sha256": "208d0ab67031a3b32c7cf7b1ca8ed95cd8249b5a444ffde02eb93c388a2fc335",
+      "qaReason": "Legs visibly cross mid-cycle, conflicting with no-cross side-step instruction."
+    },
+    "senior-mini-squat-video-v2": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting upright with feet hip-width apart, slowly bend the knees and hips just a little into a SHALLOW MINI SQUAT, pause, then slowly return to the original standing position. Knee bend stays small, about 20 degrees. Both heels stay on the ground; knees point forward; chest stays lifted. No deep squat, bouncing, or jumping. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-mini-squat-video-v2.mp4",
+      "state": "success",
+      "qaStatus": "rejected-for-instruction",
+      "submittedAt": "2026-11-13T05:04:51.069212+00:00",
+      "taskId": "eb58fe1adbb3a879fa3a6979a08b14c1",
+      "creditsConsumed": 45.0,
+      "costTime": 68,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/d8333ad6-a44f-42d5-b616-0a5b82ee9231/generated/a818f03a-5501-4c96-96a2-2ce71d4b481b/generated_video.mp4"
+      ],
+      "sha256": "d456a8293888b5a39e7df572a1f7dd5836ca36ddc8c0f6294f7f5b581d9d3a63",
+      "qaReason": "Bends to a deep squat rather than the requested shallow comfortable mini squat."
+    },
+    "senior-heel-raise-video-v2": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting upright with feet hip-width apart, slowly lift BOTH heels a small distance off the floor while the balls of both feet and all toes remain firmly on the ground. Pause, then slowly lower BOTH heels to the floor. Knees remain softly straight and body upright. One gentle calf raise, no hopping, no toe lifting, no walking. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-heel-raise-video-v2.mp4",
+      "state": "success",
+      "qaStatus": "accepted-visual-review",
+      "submittedAt": "2026-11-13T05:04:51.448804+00:00",
+      "taskId": "e95a66cf8d46cb9af6ea85ba7e68392d",
+      "creditsConsumed": 45.0,
+      "costTime": 70,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/b2ee9c1b-5b79-48b1-8805-b4944f9b7bf4/generated/3e3c877f-ae0a-44fc-a051-12341693f4d6/generated_video.mp4"
+      ],
+      "sha256": "9a50521388060521dddcc0a11b98aaf1550476b6c25aa008ee3080cb3629b412",
+      "qaReason": "Exact-time visual review and independent foot closeups confirm both heels rising together with forefeet remaining on the floor, then returning flat; full-body framing and coherent anatomy. No gross sliding or crossing.",
+      "professionalReview": "Required before public release",
+      "shippedVideo": "ios/ComboFlow/Resources/Media/heel-raise.mp4",
+      "shippedPoster": "ios/ComboFlow/Resources/Media/heel-raise.png",
+      "shippedSHA256": "abdc76c601b53f412563f96313f98e10ac13a4197d15a8ac5911138235fcfe40",
+      "posterSHA256": "fd27f015c791ee6205c880c9459bea559210fdf52afbb6ef5d8e6fc7b8850328",
+      "posterTimeSeconds": 2
+    },
+    "senior-arm-raise-video-v3": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the original adult 3D character from @image1 in a calm, clear exercise demonstration. Starting with both arms resting by the thighs, slowly raise BOTH arms sideways together to shoulder height with softly bent elbows. Hold briefly, then slowly lower BOTH arms to the original resting position. The arms move in a wide lateral arc, never above shoulder height. Feet stay planted; body stays upright. Complete exactly one slow controlled cycle over 10 seconds, starting and ending in the same comfortable neutral standing pose. Natural continuous human movement with smooth ease in and ease out; no sudden jerks or mechanical joint snapping. Preserve the same character, clothing, full-body proportions, lighting, warm ivory seamless studio, and soft grounded contact shadow. Camera remains perfectly locked at waist height; full body including head, hands, and shoes stays in frame. No camera movement, scene cuts, text, objects, logos, change of clothing, extra limbs, or talking. Silent educational 3D character animation.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-arm-raise-video-v3.mp4",
+      "state": "success",
+      "qaStatus": "accepted-visual-review",
+      "submittedAt": "2026-11-13T05:05:02.077612+00:00",
+      "taskId": "718d41c6613aa7f246db4f14743448dc",
+      "creditsConsumed": 45.0,
+      "costTime": 66,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/13c1c560-9d9a-40a8-b643-067fb3e927b4/generated/c66caae9-af6d-4106-a786-789b80e4d13b/generated_video.mp4"
+      ],
+      "sha256": "34b065f0af44319c3eaf9c23b4f780a7b30c497c0cea156bc45d82e7c299b1bb",
+      "qaReason": "Exact-time visual review and independent reviewer confirm full-body framing, a complete slow bilateral lateral arm raise to shoulder height with soft elbows, then return to neutral. Stable clothing and anatomy. Padded reference resolves previous endpoint crop.",
+      "professionalReview": "Required before public release",
+      "shippedVideo": "ios/ComboFlow/Resources/Media/arm-raise.mp4",
+      "shippedPoster": "ios/ComboFlow/Resources/Media/arm-raise.png",
+      "shippedSHA256": "2cdc4fa1f540ab5812c4386467cdd5fcb8112c19721d51c14ba1b530f7284584",
+      "posterSHA256": "d9f73c5af06824cbe534270a906c9c924766da277e7db6266c65547e41092c1e",
+      "posterTimeSeconds": 2
+    },
+    "senior-weight-shift-video-v3": {
+      "model": "kling-2.6/motion-control",
+      "input": {
+        "prompt": "Use the original clothed character and warm ivory studio in the reference image. Transfer the exact gentle full-body movement, planted foot locations, joint timing, and comfortable range from the motion reference video. Starting upright with both feet hip-width apart and flat on the ground, gently move the pelvis and body weight a small distance left, return to center, then shift a small distance right and return to center. BOTH FEET remain flat, still, and in contact with the floor throughout. No steps, lifting, crossing, or large leaning. Preserve the fixed camera, full-body framing, proportions and soft studio light. Smooth natural movement. No camera movement, scene cuts, additional steps, extra limbs, objects, text or logos.",
+        "input_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "video_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-aae4baeb44f8.mp4"
+        ],
+        "mode": "1080p",
+        "character_orientation": "video"
+      },
+      "destination": "assets/generation/senior/senior-weight-shift-video-v3.mp4",
+      "state": "fail",
+      "qaStatus": "pending-review",
+      "submittedAt": "2026-11-13T05:11:51.184294+00:00",
+      "taskId": "7a38ca8c06eb1c8d35228ccd3e0f4ef3",
+      "motionSource": {
+        "localPath": "assets/rigged/weight-shift.mp4",
+        "sha256": "aae4baeb44f8dbc0bf6995761004c522181b4875bd59bd3140ce0ca4e599ea20",
+        "durationSeconds": 8,
+        "downloadUrl": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-aae4baeb44f8.mp4"
+      },
+      "creditsConsumed": 0.0,
+      "costTime": 173,
+      "failCode": "400",
+      "failMsg": "No valid characters detected in the video"
+    },
+    "senior-side-step-video-v3": {
+      "model": "kling-2.6/motion-control",
+      "input": {
+        "prompt": "Use the original clothed character and warm ivory studio in the reference image. Transfer the exact gentle full-body movement, planted foot locations, joint timing, and comfortable range from the motion reference video. Starting upright with feet hip-width apart, take one small step sideways to the left, bring the right foot toward it while maintaining a comfortable gap, then step to the right and bring the left foot back to its original position. Slow step-together-return sequence. Feet never cross. Small deliberate steps with softly flexed knees and level hips. Preserve the fixed camera, full-body framing, proportions and soft studio light. Smooth natural movement. No camera movement, scene cuts, additional steps, extra limbs, objects, text or logos.",
+        "input_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "video_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-7a6684064cda.mp4"
+        ],
+        "mode": "1080p",
+        "character_orientation": "video"
+      },
+      "destination": "assets/generation/senior/senior-side-step-video-v3.mp4",
+      "state": "fail",
+      "qaStatus": "pending-review",
+      "submittedAt": "2026-11-13T05:11:54.302568+00:00",
+      "taskId": "a53301eb01b8b34f0e1b7c1ed30ee771",
+      "motionSource": {
+        "localPath": "assets/rigged/side-step.mp4",
+        "sha256": "7a6684064cdac32eaad73bb8ccec36a464d8361bab56e30aacc2cb9f5278640b",
+        "durationSeconds": 8,
+        "downloadUrl": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-7a6684064cda.mp4"
+      },
+      "creditsConsumed": 0.0,
+      "costTime": 188,
+      "failCode": "400",
+      "failMsg": "No valid characters detected in the video"
+    },
+    "senior-mini-squat-video-v3": {
+      "model": "kling-2.6/motion-control",
+      "input": {
+        "prompt": "Use the original clothed character and warm ivory studio in the reference image. Transfer the exact gentle full-body movement, planted foot locations, joint timing, and comfortable range from the motion reference video. Starting upright with feet hip-width apart, slowly bend the knees and hips just a little into a SHALLOW MINI SQUAT, pause, then slowly return to the original standing position. Knee bend stays small, about 20 degrees. Both heels stay on the ground; knees point forward; chest stays lifted. No deep squat, bouncing, or jumping. Preserve the fixed camera, full-body framing, proportions and soft studio light. Smooth natural movement. No camera movement, scene cuts, additional steps, extra limbs, objects, text or logos.",
+        "input_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "video_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/mini-squat-16d330df48c6.mp4"
+        ],
+        "mode": "1080p",
+        "character_orientation": "video"
+      },
+      "destination": "assets/generation/senior/senior-mini-squat-video-v3.mp4",
+      "state": "fail",
+      "qaStatus": "pending-review",
+      "submittedAt": "2026-11-13T05:11:56.929113+00:00",
+      "taskId": "7fe4c8058d8a599ebbd7f5d2a3926469",
+      "motionSource": {
+        "localPath": "assets/rigged/mini-squat.mp4",
+        "sha256": "16d330df48c66bab8a9b29adcca078264d8d6f369a5875d49275317343e47df4",
+        "durationSeconds": 6,
+        "downloadUrl": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/mini-squat-16d330df48c6.mp4"
+      },
+      "creditsConsumed": 0.0,
+      "costTime": 185,
+      "failCode": "400",
+      "failMsg": "No valid characters detected in the video"
+    },
+    "senior-weight-left-pose-v1": {
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Edit the supplied image into a precise animation keyframe. Preserve the identical faceless adult character, sage shirt, teal trousers, shoes, warm ivory studio, lighting, camera position, figure scale, and complete full-body framing. No camera zoom. Do not redesign the person. Keep the entire head and feet well inside the frame. Arms relaxed at the sides, upright chest, facing exactly forward. Keep BOTH shoes at EXACTLY the same pixel locations on the floor as in the reference, same stance width, both soles flat. Shift only the pelvis and torso gently 8 centimeters toward the LEFT SIDE OF THE IMAGE, transferring body weight onto the left-image leg. A small lateral weight shift. The shoes MUST NOT move, lift, slide, pivot, widen, or step. Knees stay softly straight. This is a subtle hip shift, not a side step. Make the hip shift visible while preserving the exact two original shoe positions.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "png",
+        "image_input": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ]
+      },
+      "destination": "assets/generation/senior/senior-weight-left-pose-v1.png",
+      "state": "success",
+      "qaStatus": "rejected-for-conditioning",
+      "submittedAt": "2026-11-13T05:19:11.817577+00:00",
+      "taskId": "e738a6f9b8cfd30494ad85a3865b184a",
+      "creditsConsumed": 8.0,
+      "costTime": 149,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/a2/e738a6f9b8cfd30494ad85a3865b184a_1794547300627.png"
+      ],
+      "sha256": "a7073e5eb3e3dd0edce347784c2ef2615bf30762f0257ea09244a0d367b5faf6",
+      "qaReason": "Hip displacement was insufficient and shoe positions drifted; replaced with small native poseconditioning that preserves shoe/ground pixels exactly."
+    },
+    "senior-weight-right-pose-v1": {
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Edit the supplied image into a precise animation keyframe. Preserve the identical faceless adult character, sage shirt, teal trousers, shoes, warm ivory studio, lighting, camera position, figure scale, and complete full-body framing. No camera zoom. Do not redesign the person. Keep the entire head and feet well inside the frame. Arms relaxed at the sides, upright chest, facing exactly forward. Keep BOTH shoes at EXACTLY the same pixel locations on the floor as in the reference, same stance width, both soles flat. Shift only the pelvis and torso gently 8 centimeters toward the RIGHT SIDE OF THE IMAGE, transferring body weight onto the right-image leg. A small lateral weight shift. The shoes MUST NOT move, lift, slide, pivot, widen, or step. Knees stay softly straight. This is a subtle hip shift, not a side step. Make the hip shift visible while preserving the exact two original shoe positions.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "png",
+        "image_input": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ]
+      },
+      "destination": "assets/generation/senior/senior-weight-right-pose-v1.png",
+      "state": "success",
+      "qaStatus": "rejected-for-conditioning",
+      "submittedAt": "2026-11-13T05:19:12.274505+00:00",
+      "taskId": "4a2e53fff63815e500a7b0cb92a406bb",
+      "creditsConsumed": 8.0,
+      "costTime": 20,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/a2/4a2e53fff63815e500a7b0cb92a406bb_1794547172561.png"
+      ],
+      "sha256": "627f8fef351c5f3b95acbbafd4c6aab436f1e36a2be477c06c7054ecee05c674",
+      "qaReason": "Hip displacement was insufficient and shoe positions drifted; replaced with small native poseconditioning that preserves shoe/ground pixels exactly."
+    },
+    "senior-side-wide-pose-v1": {
+      "model": "nano-banana-2",
+      "input": {
+        "prompt": "Edit the supplied image into a precise animation keyframe. Preserve the identical faceless adult character, sage shirt, teal trousers, shoes, warm ivory studio, lighting, camera position, figure scale, and complete full-body framing. No camera zoom. Do not redesign the person. Keep the entire head and feet well inside the frame. Arms relaxed at the sides, upright chest, facing exactly forward. Create the wide-stance moment immediately after one small sideways step: move only the shoe on the LEFT SIDE OF THE IMAGE about one shoe-length farther to the LEFT. The shoe on the RIGHT SIDE OF THE IMAGE stays at exactly its original position. Both shoes face forward, both soles flat. Legs remain separated by a clear gap and NEVER cross. The pelvis is above the midpoint between the two feet. Shoulders stay level and body faces straight forward. This is a standing wide step stance, not walking, not a lunge, not crossed legs. Keep the feet on the same horizontal floor line.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "output_format": "png",
+        "image_input": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ]
+      },
+      "destination": "assets/generation/senior/senior-side-wide-pose-v1.png",
+      "state": "success",
+      "qaStatus": "accepted-pose-review",
+      "submittedAt": "2026-11-13T05:19:12.673967+00:00",
+      "taskId": "11f1794b4da16331a878b0d511419120",
+      "creditsConsumed": 8.0,
+      "costTime": 82,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/a2/11f1794b4da16331a878b0d511419120_1794547235100.png"
+      ],
+      "sha256": "70325e2f35250a8255de753c42fdd151d903567dbbad74cd16e462545f7fc372",
+      "qaReason": "Correct separated wide stance; natively translated to align supporting rightshoe withneutral before use as a step keyframe."
+    },
+    "senior-mini-squat-video-v4": {
+      "model": "native-retime-of-KIE-grok-imagine-video-1-5-preview",
+      "state": "success",
+      "destination": "assets/generation/senior/senior-mini-squat-video-v4.mp4",
+      "sha256": "6503bea534c0513ae10d47824f11361544c23e61752b8f303ae7b67d147d3033",
+      "derivedFrom": "senior-mini-squat-video-v2",
+      "recipePath": "assets/generation/senior/senior-mini-squat-video-v4-recipe.json",
+      "creditsConsumed": 0,
+      "qaStatus": "accepted-visual-review",
+      "qaReason": "Root and independent assetreview approved the complete shallow bend,hold,and rise loop,fullbody visibility and planted feet. Uses only source1.3333\u20132.5s with quintic easing,adjacentframe temporal blend and reversed return; no deeper frames. Matching poster at2.17s shows shallow peak. Professional review remains required.",
+      "professionalReview": "Required before public release",
+      "shippedVideo": "ios/ComboFlow/Resources/Media/mini-squat.mp4",
+      "shippedPoster": "ios/ComboFlow/Resources/Media/mini-squat.png",
+      "shippedSHA256": "509fef09f15cdb134f2c8000dad2235340ef65e10de3dabd9db7154e72ab744a",
+      "posterSHA256": "ff1a14bb184125f1661b8716a0e1f0e81a38ad02fed0ec1ed67b5a67dcfab093",
+      "posterTimeSeconds": 2.17
+    },
+    "senior-side-step-video-v4": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the identical character in the exact warm ivory studio. Follow the supplied time-stamped pose keyframes accurately with natural continuous motion between them. 0\u20132 seconds: move only the image-left foot sideways left into the wide stance; the image-right foot stays planted. 2\u20134 seconds: move only the image-right foot left until the two feet are hip-width apart in the left-shifted neutral pose; the image-left foot stays planted. 4\u20136 seconds: move only the image-right foot back to the right, returning to the wide stance; the image-left foot stays planted. 6\u20138 seconds: move only the image-left foot back right to the original neutral stance. 8\u201310 seconds: stay relaxed in the original neutral stance. A clear step-together, step-back-together sequence. Preserve the reference camera position and full-body framing, exact clothing and proportions. Feet are always separated and never cross. Keep the supporting shoe at its fixed floor location during every step. No camera movement, extra movements, body morphing, jumps, text, objects, scene cuts, or speech. Start and finish in the neutral standing pose. Calm smooth movement with gentle easing.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "keyframes": [
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-wide-keyframe-5f1e2ea1f18b.png",
+            "timestamp_s": 2
+          },
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-together-keyframe-df34ca9fc3c4.png",
+            "timestamp_s": 4
+          },
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-wide-keyframe-5f1e2ea1f18b.png",
+            "timestamp_s": 6
+          },
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+            "timestamp_s": 8
+          }
+        ],
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-side-step-video-v4.mp4",
+      "state": "success",
+      "qaStatus": "accepted-visual-review",
+      "submittedAt": "2026-11-13T05:26:15.362315+00:00",
+      "taskId": "68270ddcf7ec41faf282ca3fa309de76",
+      "creditsConsumed": 45.0,
+      "costTime": 162,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/7e5d8ad5-2b51-4313-b90b-48c1ff899e23/generated/d79a8c50-b68d-419c-8bbe-e3a2701b6018/generated_video.mp4"
+      ],
+      "sha256": "2b8a85e12750ca4679887ce3ab9be11bc201e36db9cfaf3a0679fb68d2f2a5e1",
+      "qaReason": "Root and independent visual reviewers accepted the full lateral step sequence. Dense40 exact-time frames at0.25second intervals confirm leadfootout, trailingfootclose into shiftedstance, oppositefootout, and return without legcrossing or bodyclipping. Explicit keyframes preserve the supporting foot position and fullbody framing. Professional review remains required.",
+      "professionalReview": "Required before public release",
+      "shippedVideo": "ios/ComboFlow/Resources/Media/side-step.mp4",
+      "shippedPoster": "ios/ComboFlow/Resources/Media/side-step.png",
+      "shippedSHA256": "eed4875344862419f489686093779655f17bf6b2ff9460952edd0a94e567276f",
+      "posterSHA256": "29ef03bc4bb0a65724239a3491e9a499a3bd689664163bcc5ac86e2e78aef1e0",
+      "posterTimeSeconds": 2
+    },
+    "senior-weight-shift-video-v4": {
+      "model": "grok-imagine-video-1-5-preview",
+      "input": {
+        "prompt": "Animate the identical character in the exact warm ivory studio. Follow the supplied time-stamped pose keyframes accurately with natural continuous motion between them. Keep BOTH shoes completely motionless on their exact original floor locations throughout the entire video. BOTH soles remain fully flat on the floor. Follow the gentle left-hip shift pose at2seconds,neutralcenter at4seconds,right-hip shift at6seconds,and neutralcenter at8seconds. Only the pelvis,torso,and head sway a small amount left and right while knees stay soft and the fixed feet anchor the body. No stepping,foot lifting,pivoting,stance widening,walking,or crossing legs. 8\u201310seconds: pause in the original neutral stance. Preserve the reference camera position and full-body framing, exact clothing and proportions. Feet are always separated and never cross. Keep the supporting shoe at its fixed floor location during every step. No camera movement, extra movements, body morphing, jumps, text, objects, scene cuts, or speech. Start and finish in the neutral standing pose. Calm smooth movement with gentle easing.",
+        "image_urls": [
+          "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png"
+        ],
+        "loop_url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+        "keyframes": [
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-left-keyframe-3011f39e8a49.png",
+            "timestamp_s": 2
+          },
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+            "timestamp_s": 4
+          },
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-right-keyframe-0bbbabcb36f0.png",
+            "timestamp_s": 6
+          },
+          {
+            "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+            "timestamp_s": 8
+          }
+        ],
+        "aspect_ratio": "16:9",
+        "resolution": "720p",
+        "duration": 10,
+        "enable_audio": false
+      },
+      "destination": "assets/generation/senior/senior-weight-shift-video-v4.mp4",
+      "state": "success",
+      "qaStatus": "accepted-visual-review",
+      "submittedAt": "2026-11-13T05:26:39.933119+00:00",
+      "taskId": "d2df460ba978d49c6b94955ae8e3d37e",
+      "creditsConsumed": 45.0,
+      "costTime": 91,
+      "failCode": null,
+      "failMsg": null,
+      "resultUrls": [
+        "https://tempfile.aiquickdraw.com/ggg/users/49192c3e-8d8d-4223-829a-481441b6ca5a/generated/74d7bd28-d77f-47d1-a317-101976f69200/generated_video.mp4"
+      ],
+      "sha256": "6bc535ad52ed92b59a6d72776666afa2f2f949b9b7ece55d6df62fcaaeb94f87",
+      "qaReason": "Root and independent visual reviewers confirmed small opposite torso/hip shifts with both feet grounded and full body visible throughout. Exact-time sole-centroid checks vary by less than0.5pixel in640px review frames. KIE video follows explicit pose keyframes with fixed shoe/ground pixels; this is a stylized guide,not biomechanical validation.",
+      "professionalReview": "Required before public release",
+      "shippedVideo": "ios/ComboFlow/Resources/Media/weight-shift.mp4",
+      "shippedPoster": "ios/ComboFlow/Resources/Media/weight-shift.png",
+      "shippedSHA256": "1c5d6660f26f51a578ab11bae34d86db8341f11ae6ca37deed6ff91e70ac136e",
+      "posterSHA256": "9cebc63fbe1d7d57cb284bf99de81284592b85c5fa0ba037968e55fd733ea602",
+      "posterTimeSeconds": 2
+    }
+  },
+  "seniorPreparedReference": {
+    "localPath": "assets/generation/senior/neutral-reference-16x9.png",
+    "sha256": "aa1522ca42790e25f563b4c9bb33093ab62d9df4c9346e9101e68071228cb23c",
+    "downloadUrl": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+    "uploadedAt": "2026-11-13T05:03:48.759539+00:00",
+    "expiresAt": "2026-11-14T04:03:48.759549+00:00",
+    "preparation": "Native 16:9 padding; original figure preserved with head/foot safety margins"
+  },
+  "seniorKeyframes": {
+    "side-step": {
+      "qaStatus": "accepted-pose-review",
+      "preparation": "Wide generated pose translated -47.34px at1376px width to anchor rightshoe; neutralplate translated -115.1px at1600px width to anchor leftshoe after trailingfoot closes. Foot centroids checked.",
+      "sources": {
+        "wide": {
+          "localPath": "assets/generation/senior/side-step-wide-keyframe.png",
+          "sha256": "5f1e2ea1f18b879f1393ddad0f2c8d2f33657e0f9c3ef3f7185c662cb603c877",
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-wide-keyframe-5f1e2ea1f18b.png"
+        },
+        "together": {
+          "localPath": "assets/generation/senior/side-step-together-keyframe.png",
+          "sha256": "df34ca9fc3c4fd5a34b5a4c29bf05f2a8df7b5b611151c04fdce671e13564773",
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-together-keyframe-df34ca9fc3c4.png"
+        }
+      },
+      "motionPrompt": "0\u20132 seconds: move only the image-left foot sideways left into the wide stance; the image-right foot stays planted. 2\u20134 seconds: move only the image-right foot left until the two feet are hip-width apart in the left-shifted neutral pose; the image-left foot stays planted. 4\u20136 seconds: move only the image-right foot back to the right, returning to the wide stance; the image-left foot stays planted. 6\u20138 seconds: move only the image-left foot back right to the original neutral stance. 8\u201310 seconds: stay relaxed in the original neutral stance. A clear step-together, step-back-together sequence.",
+      "keyframes": [
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-wide-keyframe-5f1e2ea1f18b.png",
+          "timestamp_s": 2
+        },
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-together-keyframe-df34ca9fc3c4.png",
+          "timestamp_s": 4
+        },
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/side-step-wide-keyframe-5f1e2ea1f18b.png",
+          "timestamp_s": 6
+        },
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+          "timestamp_s": 8
+        }
+      ],
+      "expiresAt": "2026-11-14T04:27:55.684275+00:00"
+    },
+    "weight-shift": {
+      "qaStatus": "accepted-pose-review",
+      "preparation": "Native slight lateral pose conditioning fromKIE neutralreference: torso/head shift\u00b124px,quintic leg taper, shoe/ground pixels y>=735 unchanged exactly. This is poseconditioning,not a biomechanicalsimulation.",
+      "recipePath": "assets/generation/senior/weight-shift-keyframes-recipe.json",
+      "sources": {
+        "left": {
+          "localPath": "assets/generation/senior/weight-shift-left-keyframe.png",
+          "sha256": "3011f39e8a491d91c2d1311012ee46f0aca9b86a3e7b6dde847be3e27be1aefb",
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-left-keyframe-3011f39e8a49.png"
+        },
+        "right": {
+          "localPath": "assets/generation/senior/weight-shift-right-keyframe.png",
+          "sha256": "0bbbabcb36f09c02b78c54869459f1f6e15e6270bf9a54c3fa0605db35e647b2",
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-right-keyframe-0bbbabcb36f0.png"
+        }
+      },
+      "motionPrompt": "Keep BOTH shoes completely motionless on their exact original floor locations throughout the entire video. BOTH soles remain fully flat on the floor. Follow the gentle left-hip shift pose at2seconds,neutralcenter at4seconds,right-hip shift at6seconds,and neutralcenter at8seconds. Only the pelvis,torso,and head sway a small amount left and right while knees stay soft and the fixed feet anchor the body. No stepping,foot lifting,pivoting,stance widening,walking,or crossing legs. 8\u201310seconds: pause in the original neutral stance.",
+      "keyframes": [
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-left-keyframe-3011f39e8a49.png",
+          "timestamp_s": 2
+        },
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+          "timestamp_s": 4
+        },
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/weight-shift-right-keyframe-0bbbabcb36f0.png",
+          "timestamp_s": 6
+        },
+        {
+          "url": "https://tempfile.redpandaai.co/kieai/655448/comboflow/exercise-references/neutral-16x9-aa1522ca4279.png",
+          "timestamp_s": 8
+        }
+      ],
+      "expiresAt": "2026-11-14T04:27:55.684474+00:00"
     }
   }
 }

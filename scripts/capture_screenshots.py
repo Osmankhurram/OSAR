@@ -19,6 +19,6 @@ for name, argument in screens:
     if argument:
         command.append(argument)
     subprocess.run(command, check=True)
-    time.sleep(3)
+    time.sleep(6)
     subprocess.run(["xcrun", "simctl", "io", args.device, "screenshot", str(destination / (name + ".png"))], check=True)
 print("Inspect every capture before publishing. The unconfigured paywall is a development preview.")

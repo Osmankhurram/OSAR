@@ -2,124 +2,170 @@ import SwiftUI
 
 struct HomeView: View {
     @Binding var showPaywall: Bool
-    @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var subscriptions: SubscriptionStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var browse = false
+    @State private var selectedCategory = "All"
+
     var body: some View {
-        GeometryReader { geo in
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 24) {
-                    HStack {
-                        FlowMark()
-                        Text("COMBO FLOW").font(.system(size: 15, weight: .black)).tracking(2)
-                        Spacer()
-                        Button { showPaywall = true } label: { Text(subscriptions.hasPro ? "PRO" : "GO PRO ↗").font(.system(size: 10, weight: .heavy)).tracking(1).foregroundStyle(CF.yellow).padding(.horizontal, 13).padding(.vertical, 10).overlay(Capsule().stroke(CF.yellow.opacity(0.4))) }
-                    }.padding(.top, 16)
-                    VStack(alignment: .leading, spacing: 7) {
-                        Eyebrow(text: "Your next level starts here")
-                        Text("ONE MORE.\nONE BETTER.").font(CF.display(45)).lineSpacing(-4).tracking(-2)
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 20) {
+                header.padding(.bottom, 8)
+
+                Button { openProgram("All") } label: {
+                    HStack(spacing: 16) {
+                        Text("Train Now").font(.largeTitle.bold())
+                        if !dynamicTypeSize.isAccessibilitySize {
+                            Spacer(minLength: 0)
+                            Image(systemName: "arrow.right").font(.title.bold()).accessibilityHidden(true)
+                        }
                     }
-                    ZStack(alignment: .bottomLeading) {
-                        TechniquePoster(id: "one-two")
-                        LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
-                        VStack(alignment: .leading, spacing: 9) {
-                            HStack(spacing: 6) { Circle().fill(CF.yellow).frame(width: 5, height: 5); Text("FOCUS. FORM. FLOW.").tracking(2) }.font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundStyle(CF.yellow)
-                            Text("Small moves.\nReal progress.").font(.system(size: 27, weight: .bold)).tracking(-0.8)
-                        }.padding(24)
-                    }.frame(height: max(240, min(geo.size.height * 0.41, 340))).clipShape(RoundedRectangle(cornerRadius: 28))
-                    HStack(alignment: .top, spacing: 0) {
-                        homeStat("01", "Choose a move")
-                        homeStat("02", "Train with focus")
-                        homeStat("03", "Find your edge")
-                    }
-                    PrimaryButton(title: "Train") { browse = true }.accessibilityIdentifier("home.train")
-                    HStack(spacing: 6) {
-                        Image(systemName: "lock.shield")
-                        Text("Your camera. Your space. Video stays on device.")
-                    }.font(.system(size: 10)).foregroundStyle(CF.muted).frame(maxWidth: .infinity)
-                    if !history.results.isEmpty {
-                        Text("\(history.results.count) sessions in your corner.").font(.footnote).foregroundStyle(CF.muted)
-                    }
-                }.padding(.horizontal, 24).padding(.bottom, 24)
-            }.background(CF.background)
-        }.toolbar(.hidden, for: .navigationBar)
-        .navigationDestination(isPresented: $browse) {
-            #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--screen-detail") { TechniqueDetailView(technique: Technique.find("cross")) }
-            else { TechniqueLibraryView() }
-            #else
-            TechniqueLibraryView()
-            #endif
-        }
-        .onAppear {
-            #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--screen-library") || ProcessInfo.processInfo.arguments.contains("--screen-detail") { browse = true }
-            #endif
+                    .padding(24)
+                    .frame(maxWidth: .infinity, minHeight: 96, alignment: .leading)
+                    .foregroundStyle(CF.onAccent)
+                    .background(CF.accent, in: RoundedRectangle(cornerRadius: 22))
+                }.buttonStyle(FlowButtonStyle()).accessibilityIdentifier("home.train")
+
+                programShortcut("Balance", icon: "figure.stand")
+                programShortcut("Strength", icon: "figure.strengthtraining.functional")
+                programShortcut("Mobility", icon: "figure.walk")
+            }.padding(24)
+        }.background(CF.background)
+        .toolbar(.hidden, for: .navigationBar)
+        .navigationDestination(isPresented: $browse) { TechniqueLibraryView(initialCategory: selectedCategory) }
+    }
+
+    @ViewBuilder private var header: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 12) {
+                brand
+                plansButton
+            }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    brand
+                    Spacer(minLength: 12)
+                    plansButton
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    brand
+                    plansButton
+                }
+            }
         }
     }
-    private func homeStat(_ number: String, _ title: String) -> some View {
-        VStack(alignment: .leading, spacing: 7) {
-            Text(number).font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(CF.yellow)
-            Text(title).font(.system(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.75))
-        }.frame(maxWidth: .infinity, alignment: .leading)
+
+    private var brand: some View {
+        HStack(spacing: 10) {
+            if !dynamicTypeSize.isAccessibilitySize { FlowMark(size: 32) }
+            Text("Combo Flow").font(.title2.bold())
+                .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
+        }
+    }
+
+    private var plansButton: some View {
+        Button { showPaywall = true } label: {
+            Text(subscriptions.hasPro ? "Pro active" : "View plans")
+                .font(.title3.weight(.semibold)).foregroundStyle(CF.accent)
+                .padding(.horizontal, 16).padding(.vertical, 12)
+                .frame(minHeight: 52)
+                .background(CF.surface, in: Capsule())
+        }.accessibilityIdentifier("home.plans")
+    }
+
+    private func programShortcut(_ title: String, icon: String) -> some View {
+        Button { openProgram(title) } label: {
+            HStack(spacing: 20) {
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Image(systemName: icon).font(.title).frame(width: 36).accessibilityHidden(true)
+                }
+                Text(title).font(.title.bold())
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.title3.bold()).accessibilityHidden(true)
+                }
+            }
+            .foregroundStyle(CF.accent)
+            .padding(22)
+            .frame(maxWidth: .infinity, minHeight: 88, alignment: .leading)
+            .background(CF.surface, in: RoundedRectangle(cornerRadius: 22))
+        }.buttonStyle(FlowButtonStyle())
+            .accessibilityIdentifier("home.program.\(title.lowercased())")
+            .accessibilityHint("Shows \(title.lowercased()) exercises")
+    }
+
+    private func openProgram(_ category: String) {
+        selectedCategory = category
+        browse = true
     }
 }
 
 struct TechniqueLibraryView: View {
-    @State private var category = "All"
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var category: String
     @State private var selected: Technique?
-    private var filtered: [Technique] { Technique.catalog.filter { category == "All" || (category == "Singles" ? $0.punches.count == 1 : $0.punches.count > 1) } }
+    private let categories = ["All", "Balance", "Strength", "Mobility"]
+    private var filtered: [Technique] { Technique.catalog.filter { category == "All" || $0.category.localizedCaseInsensitiveCompare(category) == .orderedSame } }
+
+    init(initialCategory: String = "All") {
+        _category = State(initialValue: initialCategory)
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 6) {
-                Eyebrow(text: "The training floor / 06 techniques")
-                Text("FIND YOUR\nFLOW.").font(CF.display(38)).tracking(-1.5).lineSpacing(-3)
-            }.padding(.horizontal, 24)
-            HStack(spacing: 10) {
-                ForEach(["All", "Singles", "Combos"], id: \.self) { item in
-                    Button { category = item } label: {
-                        Text(item).font(.system(size: 12, weight: .semibold)).padding(.horizontal, 20).padding(.vertical, 11)
-                            .foregroundStyle(category == item ? CF.background : .white)
-                            .background(category == item ? CF.yellow : CF.surface, in: Capsule())
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2), spacing: 10) {
+                    ForEach(categories, id: \.self) { item in
+                        Button { category = item } label: {
+                            Text(item).font(.title3.weight(.semibold))
+                                .padding(.horizontal, 16).padding(.vertical, 12)
+                                .frame(maxWidth: .infinity, minHeight: 56)
+                                .foregroundStyle(category == item ? CF.onAccent : CF.ink)
+                                .background(category == item ? CF.accent : CF.surface, in: RoundedRectangle(cornerRadius: 16))
+                                .contentShape(RoundedRectangle(cornerRadius: 16))
+                        }.buttonStyle(.plain).accessibilityIdentifier("program.\(item.lowercased())")
+                            .accessibilityAddTraits(category == item ? .isSelected : [])
                     }
                 }
-            }.padding(.horizontal, 24)
-            GeometryReader { geo in
-                ScrollView(showsIndicators: false) {
-                    LazyVStack(spacing: 14) {
-                        ForEach(filtered) { technique in
-                            Button { selected = technique } label: { TechniqueCard(technique: technique).frame(height: max(200, (geo.size.height - 14) / 2)) }
-                                .buttonStyle(.plain).accessibilityIdentifier("technique.\(technique.id)")
-                        }
-                    }.scrollTargetLayout().padding(.horizontal, 24)
-                }.scrollTargetBehavior(.viewAligned)
-            }
-            HStack { Image(systemName: "arrow.down"); Text("Scroll to discover your next move") }.font(.system(size: 10)).foregroundStyle(CF.muted).frame(maxWidth: .infinity).padding(.bottom, 8)
-        }.background(CF.background).navigationTitle("Train").navigationBarTitleDisplayMode(.inline)
+                LazyVStack(spacing: 20) {
+                    ForEach(filtered) { technique in
+                        Button { selected = technique } label: { TechniqueCard(technique: technique) }
+                            .buttonStyle(FlowButtonStyle()).accessibilityIdentifier("technique.\(technique.id)")
+                    }
+                }
+            }.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 24)
+        }.background(CF.background).navigationTitle("Exercises").navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $selected) { TechniqueDetailView(technique: $0) }
     }
 }
 
 struct TechniqueCard: View {
     let technique: Technique
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            TechniqueSimulationView(techniqueID: technique.id, animated: false)
-            LinearGradient(colors: [.black.opacity(0.03), .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
-            VStack(alignment: .leading, spacing: 8) {
-                Spacer()
-                Text(technique.punches.joined(separator: " → ").uppercased()).font(.system(size: 9, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(CF.yellow)
-                HStack(alignment: .bottom) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(technique.title.uppercased()).font(CF.display(27)).tracking(-0.5)
-                        Text(technique.subtitle).font(.system(size: 11)).foregroundStyle(.white.opacity(0.65))
-                    }
-                    Spacer()
-                    Image(systemName: "arrow.up.right").font(.body.bold()).foregroundStyle(CF.background).frame(width: 42, height: 42).background(CF.yellow, in: Circle())
+        VStack(alignment: .leading, spacing: 0) {
+            TechniquePoster(id: technique.id)
+                .aspectRatio(4.0 / 3.0, contentMode: .fit)
+            HStack(alignment: .center, spacing: 16) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(technique.title).font(.title2.bold()).foregroundStyle(CF.ink)
+                    Text(technique.subtitle).font(.body).foregroundStyle(CF.muted)
+                    Label("\(technique.durationSeconds) seconds", systemImage: "clock")
+                        .font(.subheadline).foregroundStyle(CF.muted)
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Image(systemName: "arrow.right").font(.body.bold())
+                        .foregroundStyle(CF.accent).frame(width: 44, height: 44)
+                        .background(CF.surfaceTint, in: Circle()).accessibilityHidden(true)
                 }
             }.padding(20)
-            VStack { HStack { Text(technique.punches.count > 1 ? "COMBINATION" : "FUNDAMENTAL").font(.system(size: 8, weight: .bold)).tracking(1.5).padding(9).background(.black.opacity(0.5), in: Capsule()); Spacer(); Image(systemName: "play.fill").font(.system(size: 10)).padding(10).background(.black.opacity(0.5), in: Circle()) }; Spacer() }.padding(16)
-        }.clipShape(RoundedRectangle(cornerRadius: 24)).overlay(RoundedRectangle(cornerRadius: 24).stroke(CF.line))
-        .accessibilityElement(children: .ignore).accessibilityLabel("\(technique.title). \(technique.subtitle). Preview and train.")
+        }.background(CF.surface).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(technique.title). \(technique.category.capitalized). \(technique.subtitle). \(technique.durationSeconds) seconds. Watch and exercise.")
     }
 }

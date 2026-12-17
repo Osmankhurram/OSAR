@@ -1,5 +1,55 @@
 # Validation and remaining release gates
 
+## Full-frame photos and category taps — 13 November 2026
+
+- Reproduced the reported bug with a screen-coordinate tap on Mobility: it opened the first exercise (`output/test-results/FilterHitAreaBefore.xcresult`). The scaled photo's touch area extended beyond its visible frame.
+- Cards now define their touch shape explicitly, decorative posters do not handle touches, and category buttons include their padded area. The final regression checks center and interior-edge taps on all four filters, repeated selections, and opening an exercise by tapping its photo. It passes with no failures (`output/test-results/CategoryFilterTapsFinal.xcresult`).
+- The six existing UI flows also passed on the final app implementation in `output/test-results/EdgeToEdgePhotosAndFilters.xcresult`. These cover Home shortcuts, playback, preparation, free camera access, largest-text navigation, and paywall disclosures.
+- All six supplied 1448×1086 photos replace the earlier portrait previews and fill the matching 4:3 panels edge to edge. Source, repository, and built-app file hashes match. Reviewed simulator captures are in `output/screenshots/edge-to-edge-cards/`.
+
+## Polished exercise cards and minimal training flow — 13 November 2026
+
+- Ad-hoc signed Debug build and all **6 UI tests passed**, with no failures or skips, on iPhone 17 Pro / iOS 26.5 (`output/test-results/PolishedExerciseUI.xcresult`).
+- Exercise cards preserve complete poses in consistent 4:3 panels, with rounded photographs, softly blurred backdrops, and quieter metadata. Reviewed captures of all three categories are in `output/screenshots/polished-ui/`.
+- The final preparation step has concise copy, an immediately available Open camera action, and Review steps. The acknowledgement switch and repeated explanatory paragraphs are removed. Tests cover forward/back navigation, complimentary camera access, playback controls, and largest-text navigation.
+- The camera removes the dashed framing outline, framing caption, and repeated instructions. It keeps the exercise title, close control, Save video preference, countdown/timer, Start/Finish, analysis progress, and actionable error states.
+- Simulator captures verify the preparation screen and camera-unavailable recovery. Physical-device camera preview and recording remain unverified by this UI pass.
+
+## Simplified home and exercise playback — 13 November 2026
+
+- Ad-hoc signed Debug build passed on iPhone 17 Pro / iOS 26.5.
+- All **6 UI tests passed**, with no failures or skips (`output/test-results/SimplifiedUIFinal.xcresult`). Coverage includes the three Home shortcuts and selected filters, training-focus text, video above instructions and visible on entry, Pause/Play, removal of Mirror, all six playback speeds, speed selection, Previous/Next, readiness consent, the complimentary camera path, full-width playback controls and navigation at the largest text size, and subscription disclosures.
+- Refreshed real screenshots in `output/screenshots/` show the simplified Home, library, borderless demonstration, and larger accessibility text. The home illustration and marketing text, extra exercise heading, demonstration mirror setting, and green media padding have been removed.
+- This UI pass uses the existing bundled media and does not validate physical-device recording or live billing.
+
+## Step-by-step light interface and complimentary exercise — 13 November 2026
+
+- Final ad-hoc signed iPhone simulator build passes; all six video and six poster hashes match the bundled app. Refreshed real screenshots, including the arm-raise page and largest accessibility text size, are in `output/screenshots/`.
+- Debug iPhone simulator build passes with the one-instruction-per-screen flow, light palette, 30pt scaled instruction text, Previous/Next controls, and a separate readiness step. Large accessibility text uses vertically stacked navigation controls.
+- Unit suite: 31 executed, 30 passed, 1 existing StoreKitTest runtime skip, 0 failures (`output/test-results/step-flow-unit-summary.txt`). Seven new tests cover complimentary-session completion, relaunch, ungraded retries, subscriber exemption, guest-to-account transfer, separate account eligibility, and protected-storage failure/recovery.
+- UI suite: 3 tests passed, 0 failures (`build/Logs/Test/Test-ComboFlow-2026.11.13_00-58-43--0400.xcresult`). Covers Next/Previous text progression, disabled initial Previous, required readiness consent, accessibility-size navigation, and retained subscription disclosures. An initial run exposed an inherited accessibility identifier; the final run verifies the corrected identifier.
+- A separate, ad-hoc signed simulator test passed a real Keychain write/read/delete roundtrip using a disposable key (`build/Logs/Test/Test-ComboFlow-2026.11.13_01-07-18--0400.xcresult`). The genuine new-user free-exercise banner is visible with signing enabled. Simulator build/test commands and CI now use ad-hoc signing; unsigned hosts lack the application entitlement needed for Keychain access. No existing trial ledger was reset.
+- A signed UI test also passed the complete instruction/readiness flow for **arm raises**, entering the camera without a purchase screen (`build/Logs/Test/Test-ComboFlow-2026.11.13_01-25-03--0400.xcresult`). The free path now opens independently of StoreKit product loading. No recording or invented feedback was used.
+- Six fallback posters and motion previews were re-rendered in the light studio. Preview videos are 1376×768 at 60 fps, with continuous-acceleration easing. Contact sheet: `output/rig-light-contact-sheet.jpg`.
+- All six accepted KIE-derived videos and matching posters are bundled. Current outputs were reviewed with exact-time frame extraction; side steps additionally passed a 40-frame check for leg crossing, weight shifts keep shoes planted, and the derived mini-squat is limited to its approved shallow segment. Rejected motions are excluded. See `docs/ASSET_PROVENANCE.md` and `assets/generation/tasks.json` for exact models, prompts, edits, review limits, and costs. These visual checks do not constitute exercise-professional validation.
+- Free exercise means one usable feedback result, not payment enrollment. Guest status is local to an iPhone; signed-in status is scoped by Apple identity on that iPhone. Cross-device enforcement is not implemented. No camera results were fabricated for screenshots or tests.
+- Camera recording/feedback still requires a physical iPhone; this simulator run does not validate real-camera performance. The existing live StoreKit purchase/expiry test remains skipped on iOS 26.5.
+
+
+## Senior exercise scope change — 13 November 2026
+
+The app now targets seniors with Balance, Strength, and Mobility exercises. Renewal prices in the local StoreKit catalog are $15/week, $30/month, and $252/year, with one seven-day introductory trial per eligible subscription group. StoreKit purchase/entitlement and account/history infrastructure remain unchanged. The current build and checks must be recorded separately from the historical results below. Those older results do not validate the new exercise motions, feedback rules, pricing, screenshots, or release archive. Live App Store Connect price/offer configuration and physical-device exercise validation remain required. The new `202611130001_senior_exercise_catalog.sql` migration must also be deployed before cloud sync can store the new exercise IDs; legacy history remains supported.
+
+Current checks completed on 13 November 2026:
+
+- Unsigned Debug simulator build passed, including the final bundled exercise artwork.
+- **25 app tests passed, 1 skipped** on iPhone 17 Pro / iOS 26.5: 15 exercise-feedback checks, 4 history tests, 4 billing-policy/configuration checks, and 2 interface flows. Result: `output/test-results/SeniorScope.xcresult` (excluded from Git). The existing StoreKit transaction test remains skipped on this affected runtime; live trial, charge, cancellation, and expiry acceptance are not established by the passing configuration tests.
+- **17 database behavior checks passed** using PGlite, including all six new exercise IDs, retained legacy rows, unsupported-ID rejection, account isolation, and deletion behavior. The new 9-assertion `supabase/tests/exercise_catalog.sql` is included for the real Supabase CI suite; it has not been run locally against Docker.
+- The exact SceneKit rig's projected joint movements matched all six exercise evidence checks in a standalone probe. Six full-body posters, six MP4s, six GIFs, and the new app icon were exported and visually reviewed. Asset hashes and bundled poster consistency passed. These checks do not validate real-camera recognition accuracy or exercise suitability.
+- Current screenshots are captured from the real Debug app without seeded results in `output/screenshots/`. The paywall capture uses unavailable-store preview prices, not evidence of a working checkout. The exercise demonstration was also inspected at accessibility-medium text size; full-body motion and playback controls remain visible. Four store compositions were refreshed from the actual current screenshots.
+
+## Historical checks before the senior exercise scope change
+
 Seven-day trial update checked 13 November 2026, Xcode 27.2 / iOS 26.5 simulator:
 
 - Unsigned simulator build and **20 tests passed**. Four new billing checks cover the requested prices and one-week offers on all three plans in one group, eligible versus ineligible customers, rejecting paid or differently sized offers, and refusing to promise a trial or unlock access without loaded products. The paywall UI check verifies trial billing and cancellation disclosures alongside restore and policy links.

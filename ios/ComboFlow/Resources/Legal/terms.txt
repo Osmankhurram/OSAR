@@ -6,27 +6,31 @@ These service terms describe Combo Flow, operated by {{LEGAL_OPERATOR_NAME}}, {{
 
 The service
 
-Combo Flow provides boxing movement demonstrations, camera practice, movement estimates, and a training log. Demonstrations and feedback are educational fitness aids. Camera analysis may be incomplete or inaccurate and does not measure muscle activation, punch force, injury risk, or medical conditions. A qualified coach can assess technique and your circumstances in ways the app cannot.
+Combo Flow provides gentle balance, strength, and mobility exercise demonstrations for seniors, camera practice, movement estimates, and a training log. Demonstrations and feedback are educational fitness aids. Camera analysis may be incomplete or inaccurate and does not measure muscle activation, strength, fall risk, injury risk, or medical conditions. A qualified exercise professional can assess movement and your circumstances in ways the app cannot.
 
 Training responsibly
 
-Use adequate clear space, stable footing, and controlled movement. Do not strike a person, the camera, or a hard surface during shadowboxing. Stop if you feel pain, dizziness, or unusual symptoms. Seek appropriate professional advice if you are unsure whether training is suitable for you. Read Training safely.
+Use adequate clear space, stable footing, and controlled movement. Choose a comfortable range and pace. Keep a stable support within reach if needed. Stop if you feel pain, dizziness, or unusual symptoms. Seek appropriate professional advice if you are unsure whether training is suitable for you. Read Training safely.
 
 Accounts and privacy
 
 You may use local features without an account. Optional account features require accurate information and a supported Apple sign-in. Protect access to your device and Apple account. You control whether to export your own data; do not upload or share another person's recording without appropriate permission. Our Privacy Policy explains how personal data is handled.
 
+Your complimentary exercise
+
+You can choose any exercise for one complete session with usable movement feedback without payment or a subscription. Poor tracking or an interrupted recording does not use the complimentary exercise. Further completed exercises require Pro access. This exercise does not start an automatically renewing subscription and requires no cancellation. Eligibility is stored locally on the iPhone: guest use is device-local, and signed-in use is associated with an Apple account identifier hash on that device. The current implementation does not enforce eligibility across devices. Separate subscription introductory offers are described below.
+
 Subscriptions
 
 Plan | Intended US price | Billing |
 
-1 week cap | $10 | Every week, auto-renewing |
+Weekly | $15 | Every week, auto-renewing |
 
-Monthly | $15 | Every month, auto-renewing |
+Monthly | $30 | Every month, auto-renewing |
 
-Annual | $126 | Every year, auto-renewing |
+Annual | $252 | Every year, auto-renewing |
 
-The annual target price saves 30% compared with twelve monthly payments of $15. Final local price and billing period are displayed by the App Store before purchase. Eligible subscribers can start any plan with a 7-day free introductory trial when the App Store confirms the offer. Apple permits one introductory offer per Apple Account in the Combo Flow Pro subscription group; changing plans or reinstalling the app does not reset eligibility. After the trial, the selected plan automatically renews at its regular price. The 1 week cap continues renewing weekly until canceled. Before release, the operator must configure the trial offers and replace intended prices with the actual configured prices.
+The annual target price saves 30% compared with twelve monthly payments of $30 ($360 total, saving $108 annually). Final local price and billing period are displayed by the App Store before purchase. Eligible subscribers can start any plan with a 7-day free introductory trial when the App Store confirms the offer. Apple permits one introductory offer per Apple Account in the Combo Flow Pro subscription group; changing plans or reinstalling the app does not reset eligibility. After the trial, the selected plan automatically renews at its regular price. The Weekly plan continues renewing weekly until canceled. Before release, the operator must configure the trial offers and replace intended prices with the actual configured prices.
 
 An eligible free trial has no subscription charge during its seven days. Unless you cancel, Apple charges the selected subscription price when the trial ends. Without an eligible trial, payment is charged to your Apple account when you confirm purchase. You can cancel anytime through iPhone Settings → your name → Subscriptions or the app's Manage subscription option. To avoid the next charge, cancel at least 24 hours before the trial or current billing period ends. Subscriptions renew automatically, and renewal charges may occur within the 24 hours before the current period ends. Deleting the app or account does not cancel billing. Apple displays the effective end date when you cancel; access follows your verified Apple entitlement. Applicable refund and consumer rights remain available.
 

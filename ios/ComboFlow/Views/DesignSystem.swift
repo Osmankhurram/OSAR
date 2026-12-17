@@ -2,45 +2,63 @@ import SwiftUI
 import AVKit
 
 enum CF {
-    static let yellow = Color(red: 0.98, green: 0.85, blue: 0.19)
-    static let background = Color(red: 0.045, green: 0.048, blue: 0.045)
-    static let surface = Color(red: 0.095, green: 0.10, blue: 0.09)
-    static let muted = Color(red: 0.58, green: 0.60, blue: 0.55)
-    static let line = Color.white.opacity(0.12)
-    static func display(_ size: CGFloat) -> Font { .system(size: size, weight: .black, design: .rounded) }
+    static let accent = Color(red: 0.15, green: 0.36, blue: 0.30)
+    // Retained for existing callers; all accents now share the light-theme palette.
+    static let yellow = accent
+    static let background = Color(red: 0.97, green: 0.97, blue: 0.94)
+    static let surface = Color.white
+    static let surfaceTint = Color(red: 0.89, green: 0.94, blue: 0.89)
+    static let ink = Color(red: 0.13, green: 0.20, blue: 0.17)
+    static let muted = Color(red: 0.35, green: 0.41, blue: 0.37)
+    static let line = Color(red: 0.81, green: 0.85, blue: 0.80)
+    static let onAccent = Color.white
+    static func display(_ size: CGFloat) -> Font { .custom("AvenirNext-Bold", size: size, relativeTo: .largeTitle) }
 }
 
 struct PrimaryButton: View {
     let title: String
-    var icon = "arrow.up.right"
+    var icon = "arrow.right"
     var action: () -> Void
     var body: some View {
         Button(action: action) {
             HStack { Text(title); Spacer(); Image(systemName: icon) }
-                .font(.system(size: 17, weight: .bold)).padding(.horizontal, 22)
-                .frame(maxWidth: .infinity).frame(height: 60)
-                .foregroundStyle(CF.background).background(CF.yellow, in: RoundedRectangle(cornerRadius: 18))
-        }.buttonStyle(.plain)
+                .font(.title3.bold()).padding(.horizontal, 22).padding(.vertical, 18)
+                .frame(maxWidth: .infinity).frame(minHeight: 64)
+                .foregroundStyle(CF.onAccent).background(CF.accent, in: RoundedRectangle(cornerRadius: 18))
+        }.buttonStyle(FlowButtonStyle())
+    }
+}
+
+struct FlowButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.86 : 1)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: configuration.isPressed)
     }
 }
 
 struct Eyebrow: View {
     let text: String
-    var body: some View { Text(text.uppercased()).font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(CF.muted) }
+    var body: some View { Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(CF.muted) }
 }
 
 struct FlowMark: View {
     var size: CGFloat = 28
     var body: some View {
-        Image(systemName: "arrow.triangle.branch").font(.system(size: size, weight: .black))
-            .rotationEffect(.degrees(90)).foregroundStyle(CF.yellow)
+        Image(systemName: "figure.walk.circle.fill").font(.system(size: size, weight: .bold)).foregroundStyle(CF.yellow)
             .accessibilityHidden(true)
     }
 }
 
 struct Panel<Content: View>: View {
     @ViewBuilder var content: Content
-    var body: some View { content.padding(20).frame(maxWidth: .infinity, alignment: .leading).background(CF.surface, in: RoundedRectangle(cornerRadius: 22)) }
+    var body: some View {
+        content.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+            .background(CF.surface, in: RoundedRectangle(cornerRadius: 22))
+            .overlay(RoundedRectangle(cornerRadius: 22).stroke(CF.line.opacity(0.7), lineWidth: 1))
+    }
 }
 
 enum Media {
@@ -48,7 +66,8 @@ enum Media {
         Bundle.main.url(forResource: name, withExtension: ext, subdirectory: "Media") ?? Bundle.main.url(forResource: name, withExtension: ext)
     }
     static func poster(_ name: String) -> UIImage? {
-        guard let url = url(name, ext: "jpg") ?? url(name, ext: "png") else { return nil }
+        // Keep supplied card previews separate from posters exported with demonstration videos.
+        guard let url = url("\(name)-preview", ext: "png") ?? url(name, ext: "jpg") ?? url(name, ext: "png") else { return nil }
         return UIImage(contentsOfFile: url.path)
     }
 }
@@ -58,14 +77,20 @@ struct TechniquePoster: View {
     var body: some View {
         GeometryReader { geo in
             if let image = Media.poster(id) {
-                Image(uiImage: image).resizable().scaledToFill().frame(width: geo.size.width, height: geo.size.height).clipped()
+                Image(uiImage: image).resizable().scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
             } else {
                 ZStack {
-                    CF.surface
-                    Image(systemName: "figure.boxing").font(.system(size: 110, weight: .ultraLight)).foregroundStyle(CF.yellow)
+                    CF.surfaceTint
+                    Image(systemName: "figure.walk").font(.system(size: 110, weight: .ultraLight)).foregroundStyle(CF.yellow)
                 }.frame(width: geo.size.width, height: geo.size.height)
             }
-        }.accessibilityHidden(true)
+        }
+        // The enclosing card owns taps. Clipping an image alone does not
+        // constrain its hit area when its scaled content extends past its frame.
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -93,7 +118,7 @@ struct LoopingTechniqueVideo: View {
                 Button { playing.toggle(); updatePlayback() } label: { Label(playing ? "Pause" : "Play", systemImage: playing ? "pause.fill" : "play.fill") }
                 Spacer()
                 Button { slow.toggle(); updatePlayback() } label: { Text(slow ? "0.5×" : "1×").monospacedDigit() }
-            }.font(.footnote.bold()).padding(14).background(.black.opacity(0.75))
+            }.font(.body.bold()).foregroundStyle(.white).padding(14).background(.black.opacity(0.75))
         }
         .onAppear { playing = !reduceMotion; updatePlayback() }
         .onDisappear { playback.player.pause() }
@@ -105,7 +130,7 @@ struct LoopingTechniqueVideo: View {
 struct CloseButton: View {
     let action: () -> Void
     var body: some View {
-        Button(action: action) { Image(systemName: "xmark").font(.body.bold()).frame(width: 44, height: 44).background(CF.surface, in: Circle()) }
+        Button(action: action) { Image(systemName: "xmark").font(.body.bold()).foregroundStyle(CF.ink).frame(width: 52, height: 52).background(CF.surface, in: Circle()).overlay(Circle().stroke(CF.line, lineWidth: 1)) }
             .accessibilityLabel("Close")
     }
 }

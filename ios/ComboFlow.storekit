@@ -13,7 +13,7 @@
       "id": "COMBOFLOWPRO",
       "localizations": [
         {
-          "description": "Full technique library and unlimited local training",
+          "description": "Balance, strength and mobility exercises with movement feedback",
           "displayName": "Combo Flow Pro",
           "locale": "en_US"
         }
@@ -23,7 +23,7 @@
         {
           "adHocOffers": [],
           "codeOffers": [],
-          "displayPrice": "10.00",
+          "displayPrice": "15.00",
           "familyShareable": false,
           "groupNumber": 1,
           "internalID": "CFWEEKLY",
@@ -36,21 +36,21 @@
           },
           "localizations": [
             {
-              "description": "1 week cap access to all techniques, training and progress history. Automatically renews. Eligible subscribers start with 7 days free.",
-              "displayName": "1 week cap",
+              "description": "Weekly access to all balance, strength and mobility exercises, movement feedback and progress history. Automatically renews. Eligible subscribers start with 7 days free.",
+              "displayName": "Weekly",
               "locale": "en_US"
             }
           ],
           "productID": "combo.flow.weekly",
           "recurringSubscriptionPeriod": "P1W",
-          "referenceName": "1 week cap",
+          "referenceName": "Weekly",
           "subscriptionGroupID": "COMBOFLOWPRO",
           "type": "RecurringSubscription"
         },
         {
           "adHocOffers": [],
           "codeOffers": [],
-          "displayPrice": "15.00",
+          "displayPrice": "30.00",
           "familyShareable": false,
           "groupNumber": 1,
           "internalID": "CFMONTHLY",
@@ -63,7 +63,7 @@
           },
           "localizations": [
             {
-              "description": "Monthly access to all techniques, training and progress history. Automatically renews. Eligible subscribers start with 7 days free.",
+              "description": "Monthly access to all balance, strength and mobility exercises, movement feedback and progress history. Automatically renews. Eligible subscribers start with 7 days free.",
               "displayName": "Monthly",
               "locale": "en_US"
             }
@@ -77,7 +77,7 @@
         {
           "adHocOffers": [],
           "codeOffers": [],
-          "displayPrice": "126.00",
+          "displayPrice": "252.00",
           "familyShareable": false,
           "groupNumber": 1,
           "internalID": "CFANNUAL",
@@ -90,7 +90,7 @@
           },
           "localizations": [
             {
-              "description": "Annual access to all techniques, training and progress history. Automatically renews. Eligible subscribers start with 7 days free.",
+              "description": "Annual access to all balance, strength and mobility exercises, movement feedback and progress history. Automatically renews. Eligible subscribers start with 7 days free.",
               "displayName": "Annual",
               "locale": "en_US"
             }

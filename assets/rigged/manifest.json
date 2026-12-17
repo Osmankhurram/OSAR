@@ -1,62 +1,87 @@
 {
   "generator": "Native SceneKit + AVAssetWriter; no generative video service",
   "rigSource": "ios/ComboFlow/Views/TechniqueSimulationView.swift",
-  "rigSHA256": "739e3ae9fb28e741d6c0bd8bb384e94edfb7b152f4e126139580ce36c89b8edb",
-  "renderedAt": "2026-11-13T03:53:14.394559+00:00",
+  "rigSHA256": "8661a4f3aaccd0ae0fa13d9f0ead9b4b4aaacd447803dbc2c78a6744f7bcbb0f",
+  "renderedAt": "2026-11-13T04:56:24.027079+00:00",
   "dimensions": [
     1376,
     768
   ],
-  "framesPerSecond": 30,
-  "coachReview": "Required before public release",
+  "framesPerSecond": 60,
+  "gifFramesPerSecond": 10,
+  "exerciseProfessionalReview": "Required before public release",
   "assets": {
-    "cross.mp4": {
-      "sha256": "e47f2ed62c0bfca312929b7c20fe85f27e28d061747a2bd46d02b82ce08cb77c",
-      "bytes": 266784
+    "arm-raise.gif": {
+      "sha256": "e9dabb83768259ca01f8177f3ef93c2fe87912ea81f13abde62f3edb1da04e7e",
+      "bytes": 140479
     },
-    "cross.png": {
-      "sha256": "eb8a8fdf91db8f2944f24d20fae67923357811cccfc47ed784aeff7940d354d5",
-      "bytes": 156776
+    "arm-raise.mp4": {
+      "sha256": "5b2170e135affa3c53561ebcd2315068709b4c4a6822b1be615fadba84099516",
+      "bytes": 848285
     },
-    "hook.mp4": {
-      "sha256": "5678a6b02b85e1693d7a2faf2e98b43545387e4413faec0732dff3ff606718a1",
-      "bytes": 250793
+    "arm-raise.png": {
+      "sha256": "27a67e425c52bb2177e3d9bb7c9698cb46dc934dc54e6a5a9750dd096ae5577f",
+      "bytes": 203227
     },
-    "hook.png": {
-      "sha256": "f767e8147df4145072034d7543a5435187502990ebccbcad4d71cedb400aa5ee",
-      "bytes": 149131
+    "heel-raise.gif": {
+      "sha256": "859c96848816b1ef6a131f557cb84b34a269aa2b768633887afad52152a7d021",
+      "bytes": 273442
     },
-    "jab.mp4": {
-      "sha256": "369ba919b98a00c9dfeba5b94d20137cb212d27425681125598a033d05c2aab8",
-      "bytes": 189731
+    "heel-raise.mp4": {
+      "sha256": "542f18ba389e957a59ba2444a45313fba7d51758c1ba88ef30efed7072778413",
+      "bytes": 995656
     },
-    "jab.png": {
-      "sha256": "41c9df7cc64372c0756ef1891ca6e87ad989c37d803633778892edb1cb7586b8",
-      "bytes": 151435
+    "heel-raise.png": {
+      "sha256": "7f042a26cad59912a0ffe8db3c2ac855203ffecac0d2a774746ed02631b10794",
+      "bytes": 205074
     },
-    "one-two-hook.mp4": {
-      "sha256": "4efcd7047e78e848e675d54a49d3394b642da554767b53e26e610376969c4762",
-      "bytes": 608941
+    "march.gif": {
+      "sha256": "c8a089cb21d59186f117bc235443f3b4e299a07b0393f1e7abede4c9e48051b2",
+      "bytes": 371205
     },
-    "one-two-hook.png": {
-      "sha256": "f767e8147df4145072034d7543a5435187502990ebccbcad4d71cedb400aa5ee",
-      "bytes": 149131
+    "march.mp4": {
+      "sha256": "50bf02e5d1484eddefc51d2f370b58222e93eab69d6462561c305d10efff97a7",
+      "bytes": 1108850
     },
-    "one-two.mp4": {
-      "sha256": "e45f6d004e985a73eb893205f077aebf7a4ce44d2bff7f53dd20850bccdfd468",
-      "bytes": 398150
+    "march.png": {
+      "sha256": "cfe2880cc6176f482e6e2aff936c14a414fc67cdfaba01d878b8ef2029a3fcd8",
+      "bytes": 205092
     },
-    "one-two.png": {
-      "sha256": "eb8a8fdf91db8f2944f24d20fae67923357811cccfc47ed784aeff7940d354d5",
-      "bytes": 156776
+    "mini-squat.gif": {
+      "sha256": "239f673c4184d93a241e9fa0999bebed29dc8315f6dc067b2c708ac0412f1261",
+      "bytes": 332603
     },
-    "slip-cross.mp4": {
-      "sha256": "23551700cedf60474c8de12c317f546e270c7e7e65d31bf7726a1effe9f12983",
-      "bytes": 453049
+    "mini-squat.mp4": {
+      "sha256": "16d330df48c66bab8a9b29adcca078264d8d6f369a5875d49275317343e47df4",
+      "bytes": 1083252
     },
-    "slip-cross.png": {
-      "sha256": "6a408a6a2b05d35620094dce61530de686d4e8e05beb6f75f67f5d2fcaf16c37",
-      "bytes": 153803
+    "mini-squat.png": {
+      "sha256": "d77e78346efbf714485f0c0234a8567c4086b9426161a686e734288273c930ae",
+      "bytes": 197768
+    },
+    "side-step.gif": {
+      "sha256": "8f2e0e2e2f25ad46fdff14ba7b44f4c230e5cedd85d599b4a868c604cd0bc128",
+      "bytes": 797522
+    },
+    "side-step.mp4": {
+      "sha256": "7a6684064cdac32eaad73bb8ccec36a464d8361bab56e30aacc2cb9f5278640b",
+      "bytes": 1947499
+    },
+    "side-step.png": {
+      "sha256": "a069f275ab6c251beffd9d70364909dee4427010e57c72d3674405c7671a0c39",
+      "bytes": 209189
+    },
+    "weight-shift.gif": {
+      "sha256": "520884f30899438b9a5cf7c837b0cfd1428f44d0bf3b7356b3299b0a4f9f912f",
+      "bytes": 770823
+    },
+    "weight-shift.mp4": {
+      "sha256": "aae4baeb44f8dbc0bf6995761004c522181b4875bd59bd3140ce0ca4e599ea20",
+      "bytes": 1877936
+    },
+    "weight-shift.png": {
+      "sha256": "34c596037e0fa0caacb91c639dc2c4ada2e14931b62c3ffad19131bf673135b6",
+      "bytes": 204835
     }
   }
 }

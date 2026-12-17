@@ -33,7 +33,7 @@ import StoreKitTest
         let group = try XCTUnwrap(groups.first)
         let products = try XCTUnwrap(group["subscriptions"] as? [[String: Any]])
         XCTAssertEqual(Set(products.compactMap { $0["productID"] as? String }), Set(SubscriptionStore.productIDs))
-        let prices = ["combo.flow.weekly": "10.00", "combo.flow.monthly": "15.00", "combo.flow.annual": "126.00"]
+        let prices = ["combo.flow.weekly": "15.00", "combo.flow.monthly": "30.00", "combo.flow.annual": "252.00"]
         let periods = ["combo.flow.weekly": "P1W", "combo.flow.monthly": "P1M", "combo.flow.annual": "P1Y"]
         for product in products {
             let id = try XCTUnwrap(product["productID"] as? String)
@@ -75,8 +75,11 @@ import StoreKitTest
         XCTAssertEqual(Set(store.products.map(\.id)), Set(SubscriptionStore.productIDs))
         let annual = try XCTUnwrap(store.product("combo.flow.annual"))
         let monthly = try XCTUnwrap(store.product("combo.flow.monthly"))
-        XCTAssertEqual(annual.price, Decimal(126))
-        XCTAssertEqual(monthly.price, Decimal(15))
+        XCTAssertEqual(annual.price, Decimal(252))
+        XCTAssertEqual(monthly.price, Decimal(30))
+        let weekly = try XCTUnwrap(store.product("combo.flow.weekly"))
+        XCTAssertEqual(weekly.price, Decimal(15))
+        XCTAssertEqual(annual.price, monthly.price * 12 * Decimal(string: "0.7")!)
         XCTAssertFalse(store.hasPro)
         XCTAssertEqual(store.freeTrialProductIDs, Set(SubscriptionStore.productIDs))
         await store.purchase(annual, expectingFreeTrial: true)

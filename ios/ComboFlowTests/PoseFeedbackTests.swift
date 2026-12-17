@@ -2,96 +2,197 @@ import XCTest
 @testable import ComboFlow
 
 final class PoseFeedbackTests: XCTestCase {
-    func testNoPoseNeverInventsGrade() {
-        let result = PoseFeedback.evaluate(frames: [], sampledFrames: 60, techniqueID: "jab")
-        XCTAssertNil(result.score)
-        XCTAssertFalse(result.cues.isEmpty)
+    private let exercises = ["weight-shift", "side-step", "mini-squat", "heel-raise", "march", "arm-raise"]
+
+    func testCatalogContainsOnlyEquipmentFreeSeniorPrograms() {
+        XCTAssertEqual(Set(Technique.catalog.map(\.id)), Set(exercises))
+        XCTAssertEqual(Set(Technique.catalog.map(\.category)), ["Balance", "Strength", "Mobility"])
+        XCTAssertTrue(Technique.catalog.allSatisfy { (20...30).contains($0.durationSeconds) && $0.instructions.count == 3 })
     }
-    func testLowConfidenceTrackingNeverGrades() {
-        let frames = (0..<30).map { frame(index: $0, confidence: 0.2, moving: true) }
-        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "cross").score)
-    }
-    func testStandingStillNeverGrades() {
-        let frames = (0..<30).map { frame(index: $0, confidence: 0.9, moving: false) }
-        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "jab").score)
-    }
-    func testInsufficientCoverageNeverGrades() {
-        let frames = (0..<20).map { frame(index: $0, confidence: 0.9, moving: true) }
-        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 100, techniqueID: "hook").score)
-    }
-    func testClearMovementReportsObservableGuardOnly() {
-        let frames = (0..<30).map { frame(index: $0, confidence: 0.9, moving: true) }
-        let result = PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "one-two")
-        XCTAssertNotNil(result.score)
-        XCTAssertTrue((0...100).contains(result.score ?? -1))
-        XCTAssertEqual(result.metrics.first?.id, "guard")
-        XCTAssertTrue(result.analysisNote.contains("does not measure power"))
-        XCTAssertFalse(result.cues.joined().contains("activation"))
-    }
-    func testUncertainResultRoundTripsWithoutScore() throws {
-        let source = PoseFeedback.evaluate(frames: [], sampledFrames: 0, techniqueID: "jab")
-        let decoded = try JSONDecoder().decode(TrainingResult.self, from: JSONEncoder().encode(source))
-        XCTAssertEqual(source, decoded)
-        XCTAssertNil(decoded.score)
-    }
-    func testOverheadMovementIsNotScoredAsJab() {
-        let frames = (0..<30).map { index -> PoseFrame in
-            let base = frame(index: index, confidence: 0.9, moving: false)
-            var joints = base.joints
-            let reach = (sin(Double(index) * 0.5) + 1) * 0.16
-            joints["leftWrist"] = .init(x: 0.4, y: 0.72 + reach, confidence: 0.9)
-            joints["leftElbow"] = .init(x: 0.4, y: 0.7 + reach / 2, confidence: 0.9)
-            return PoseFrame(time: base.time, joints: joints)
+
+    func testClearExerciseMovementReturnsTrackingCoverageNotAccuracyGrade() {
+        for id in exercises {
+            let frames = samples(for: id)
+            let result = PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id)
+            XCTAssertEqual(result.score, 100, "Expected observable movement for \(id): \(result.cues)")
+            XCTAssertEqual(result.metrics.first?.id, "coverage")
+            XCTAssertTrue(result.analysisNote.contains("not exercise accuracy"))
+            XCTAssertFalse(result.cues.joined().contains("guard"))
         }
-        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "jab").score)
     }
-    func testOneMovingArmDoesNotCountAsOneTwo() {
-        let frames = (0..<30).map { index -> PoseFrame in
-            let base = frame(index: index, confidence: 0.9, moving: true)
-            var joints = base.joints
-            joints["rightWrist"] = .init(x: 0.64, y: 0.72, confidence: 0.9)
-            joints["rightElbow"] = .init(x: 0.6, y: 0.58, confidence: 0.9)
-            return PoseFrame(time: base.time, joints: joints)
+
+    func testNoPoseAndStaticPosesNeverInventGrades() {
+        for id in exercises {
+            XCTAssertNil(PoseFeedback.evaluate(frames: [], sampledFrames: 60, techniqueID: id).score)
+            let frames = (0..<61).map { baseFrame(index: $0) }
+            XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id).score, id)
         }
-        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "one-two").score)
-        XCTAssertNotNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "jab").score)
     }
-    func testDroppedFreeHandLowersGuardScore() {
-        func frames(guardUp: Bool) -> [PoseFrame] {
-            (0..<30).map { index in
-                let base = frame(index: index, confidence: 0.9, moving: true)
-                var joints = base.joints
-                joints["rightWrist"] = .init(x: 0.64, y: guardUp ? 0.72 : 0.42, confidence: 0.9)
-                joints["rightElbow"] = .init(x: 0.6, y: 0.58, confidence: 0.9)
-                return PoseFrame(time: base.time, joints: joints)
+
+    func testLowConfidenceAndIncompleteCoverageNeverGrade() {
+        for id in exercises {
+            let frames = samples(for: id)
+            let lowConfidence = frames.map { frame in
+                PoseFrame(time: frame.time, joints: frame.joints.mapValues { .init(x: $0.x, y: $0.y, confidence: 0.2) })
+            }
+            XCTAssertNil(PoseFeedback.evaluate(frames: lowConfidence, sampledFrames: frames.count, techniqueID: id).score, id)
+            XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 160, techniqueID: id).score, id)
+        }
+    }
+
+    func testEveryRequiredJointIsNecessaryForFeedback() {
+        for id in exercises {
+            for missing in TechniqueEvidence.requiredJoints(for: id) {
+                let frames = samples(for: id).map { frame -> PoseFrame in
+                    var joints = frame.joints
+                    joints.removeValue(forKey: missing)
+                    return .init(time: frame.time, joints: joints)
+                }
+                XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id).score, "\(id) without \(missing)")
             }
         }
-        let good = PoseFeedback.evaluate(frames: frames(guardUp: true), sampledFrames: 30, techniqueID: "jab")
-        let dropped = PoseFeedback.evaluate(frames: frames(guardUp: false), sampledFrames: 30, techniqueID: "jab")
-        XCTAssertEqual(good.score, 100)
-        XCTAssertNotNil(dropped.score)
-        XCTAssertLessThan(dropped.score ?? 100, good.score ?? 0)
     }
-    func testJabUsesLeadArmForSelectedStance() {
-        let frames = (0..<30).map { index -> PoseFrame in
-            let base = frame(index: index, confidence: 0.9, moving: true)
-            var joints = base.joints
-            joints["rightWrist"] = .init(x: 0.64, y: 0.72, confidence: 0.9)
-            joints["rightElbow"] = .init(x: 0.6, y: 0.58, confidence: 0.9)
-            return PoseFrame(time: base.time, joints: joints)
+
+    func testDifferentExercisePatternsAreNotGradedAsSelectedExercise() {
+        for performed in exercises {
+            let frames = samples(for: performed)
+            for selected in exercises where selected != performed {
+                XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: selected).score,
+                    "\(performed) must not match \(selected)")
+            }
         }
-        XCTAssertNotNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "jab", stance: "Orthodox").score)
-        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: 30, techniqueID: "jab", stance: "Southpaw").score)
     }
-    private func frame(index: Int, confidence: Double, moving: Bool) -> PoseFrame {
-        func p(_ x: Double, _ y: Double) -> PosePoint { .init(x: x, y: y, confidence: confidence) }
-        let progress = moving ? (sin(Double(index) * 0.5) + 1) / 2 : 0
-        let reach = 0.04 + progress * 0.3
-        return PoseFrame(time: Double(index) * 0.2, joints: [
-            "leftShoulder": p(0.4,0.7), "rightShoulder": p(0.6,0.7),
-            "leftHip": p(0.42,0.4), "rightHip": p(0.58,0.4),
-            "leftWrist": p(0.4 - reach,0.72), "rightWrist": p(0.6 + reach,0.72),
-            "leftElbow": p(0.4 - progress * 0.17,0.58 + progress * 0.12), "rightElbow": p(0.6 + progress * 0.17,0.58 + progress * 0.12)
+
+    func testOneArmRaiseAndOneLegMarchDoNotMatchBilateralMovement() {
+        for id in ["arm-raise", "march"] {
+            let frames = samples(for: id).map { frame -> PoseFrame in
+                var joints = frame.joints
+                let neutral = baseFrame(index: 0)
+                for key in neutral.joints.keys where key.hasPrefix("right") { joints[key] = neutral.joints[key] }
+                return .init(time: frame.time, joints: joints)
+            }
+            XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id).score, id)
+        }
+    }
+
+    func testUnchangedRelativeBodyPoseDoesNotCountAsWeightShift() {
+        let frames = (0..<61).map { index -> PoseFrame in
+            let base = baseFrame(index: index)
+            let shift = 0.06 * sin(Double(index) * .pi / 15)
+            return .init(time: base.time, joints: base.joints.mapValues { .init(x: $0.x + shift, y: $0.y, confidence: $0.confidence) })
+        }
+        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: "weight-shift").score)
+    }
+
+    func testTooShortAndOneWayMovementDoNotGrade() {
+        let short = Array(samples(for: "arm-raise").prefix(6))
+        XCTAssertNil(PoseFeedback.evaluate(frames: short, sampledFrames: short.count, techniqueID: "arm-raise").score)
+        // The first half of a raise contains movement, but no return.
+        let oneWay = Array(samples(for: "arm-raise").prefix(16))
+        XCTAssertNil(PoseFeedback.evaluate(frames: oneWay, sampledFrames: oneWay.count, techniqueID: "arm-raise").score)
+    }
+
+    func testExerciseEvidenceIsIndependentOfBoxingStanceAndMirror() {
+        for id in exercises {
+            let frames = samples(for: id).map { frame in
+                PoseFrame(time: frame.time, joints: frame.joints.mapValues { .init(x: 1 - $0.x, y: $0.y, confidence: $0.confidence) })
+            }
+            XCTAssertNotNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id, stance: "Southpaw").score, id)
+        }
+    }
+
+    func testHeelRaiseFeedbackAcknowledgesUnavailableFootContact() {
+        let frames = samples(for: "heel-raise")
+        let result = PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: "heel-raise")
+        XCTAssertTrue(result.cues.joined().contains("cannot confirm heel or toe contact"))
+    }
+
+    func testTrackingPercentageReflectsMissingFrames() {
+        let frames = samples(for: "march")
+        let result = PoseFeedback.evaluate(frames: frames, sampledFrames: 80, techniqueID: "march")
+        XCTAssertEqual(result.score, 76)
+    }
+
+    func testNonFiniteJointCoordinatesAreRejected() {
+        let frames = samples(for: "march").map { frame -> PoseFrame in
+            var joints = frame.joints
+            joints["leftKnee"] = .init(x: .nan, y: .infinity, confidence: 0.99)
+            return .init(time: frame.time, joints: joints)
+        }
+        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: "march").score)
+    }
+
+    func testLegacyHistoryKeepsItsOriginalIdentityAndUnknownHistoryIsNotRelabeled() throws {
+        let original = TrainingResult(techniqueID: "jab", score: 85, cues: ["Original cue"], metrics: [], analysisNote: "Original analysis")
+        let decoded = try JSONDecoder().decode(TrainingResult.self, from: JSONEncoder().encode(original))
+        XCTAssertEqual(decoded, original)
+        XCTAssertEqual(decoded.technique.title, "The jab")
+        XCTAssertEqual(Technique.find("cross").id, "cross")
+        XCTAssertEqual(Technique.find("removed-exercise").id, "removed-exercise")
+        XCTAssertEqual(Technique.find("removed-exercise").title, "Previous exercise")
+        XCTAssertFalse(Technique.catalog.contains { $0.id == "jab" })
+    }
+
+    func testUncertainResultRoundTripsWithoutScore() throws {
+        let original = PoseFeedback.evaluate(frames: [], sampledFrames: 0, techniqueID: "march")
+        let decoded = try JSONDecoder().decode(TrainingResult.self, from: JSONEncoder().encode(original))
+        XCTAssertEqual(decoded, original)
+        XCTAssertNil(decoded.score)
+    }
+
+    private func baseFrame(index: Int) -> PoseFrame {
+        func p(_ x: Double, _ y: Double) -> PosePoint { .init(x: x, y: y, confidence: 0.95) }
+        return .init(time: Double(index) * 0.2, joints: [
+            "leftShoulder": p(0.4, 0.78), "rightShoulder": p(0.6, 0.78),
+            "leftHip": p(0.4, 0.48), "rightHip": p(0.6, 0.48),
+            "leftKnee": p(0.4, 0.28), "rightKnee": p(0.6, 0.28),
+            "leftAnkle": p(0.4, 0.08), "rightAnkle": p(0.6, 0.08),
+            "leftElbow": p(0.4, 0.64), "rightElbow": p(0.6, 0.64),
+            "leftWrist": p(0.4, 0.50), "rightWrist": p(0.6, 0.50)
         ])
+    }
+
+    private func samples(for id: String) -> [PoseFrame] {
+        (0..<61).map { index in
+            var frame = baseFrame(index: index)
+            var joints = frame.joints
+            let phase = Double(index) * .pi / 15
+            let progress = (1 - cos(phase)) / 2
+            func move(_ key: String, x: Double = 0, y: Double = 0) {
+                let p = joints[key]!
+                joints[key] = .init(x: p.x + x, y: p.y + y, confidence: p.confidence)
+            }
+            switch id {
+            case "weight-shift":
+                for key in joints.keys where !key.contains("Ankle") { move(key, x: 0.055 * sin(phase) * (key.contains("Knee") ? 0.5 : 1)) }
+            case "side-step":
+                let left = 0.10 * sin(phase), right = 0.10 * sin(phase - 0.8)
+                for key in joints.keys {
+                    let shift = key.contains("Ankle") || key.contains("Knee") ? (key.hasPrefix("left") ? left : right) : (left + right) / 2
+                    move(key, x: shift)
+                }
+            case "mini-squat":
+                for key in joints.keys where !key.contains("Ankle") {
+                    if key.contains("Knee") { move(key, x: (key.hasPrefix("left") ? -1 : 1) * 0.045 * progress, y: -0.02 * progress) }
+                    else { move(key, y: -0.06 * progress) }
+                }
+            case "heel-raise":
+                for key in joints.keys { move(key, y: 0.025 * progress) }
+            case "march":
+                for (side, lift) in [("left", max(0, sin(phase))), ("right", max(0, -sin(phase)))] {
+                    move(side + "Knee", y: 0.075 * lift)
+                    move(side + "Ankle", y: 0.06 * lift)
+                }
+            case "arm-raise":
+                let angle = progress * 70 * .pi / 180
+                for (side, sign) in [("left", -1.0), ("right", 1.0)] {
+                    move(side + "Elbow", x: sign * 0.14 * sin(angle), y: 0.14 * (1 - cos(angle)))
+                    move(side + "Wrist", x: sign * 0.28 * sin(angle), y: 0.28 * (1 - cos(angle)))
+                }
+            default: break
+            }
+            frame = .init(time: frame.time, joints: joints)
+            return frame
+        }
     }
 }

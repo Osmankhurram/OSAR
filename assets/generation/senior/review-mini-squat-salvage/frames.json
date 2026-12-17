@@ -1,0 +1,36 @@
+{
+  "durationSeconds" : 10.041666666666666,
+  "frames" : [
+    {
+      "actualSeconds" : 0,
+      "file" : "00.png",
+      "requestedSeconds" : 0
+    },
+    {
+      "actualSeconds" : 1.5,
+      "file" : "01.png",
+      "requestedSeconds" : 1.5
+    },
+    {
+      "actualSeconds" : 2,
+      "file" : "02.png",
+      "requestedSeconds" : 2
+    },
+    {
+      "actualSeconds" : 2.5,
+      "file" : "03.png",
+      "requestedSeconds" : 2.5
+    },
+    {
+      "actualSeconds" : 3,
+      "file" : "04.png",
+      "requestedSeconds" : 3
+    },
+    {
+      "actualSeconds" : 3.5,
+      "file" : "05.png",
+      "requestedSeconds" : 3.5
+    }
+  ],
+  "source" : "senior-mini-squat-video-v2.mp4"
+}

@@ -1,0 +1,28 @@
+{
+  "coordinates" : "Pixels from top-left of source image",
+  "fixedOuterBackground" : "x <= 600 or x >= 1000; transition occurs in empty side margins",
+  "fixedShoeAndGroundRegion" : "Every pixel at y >= 735 is identical in the decoded RGBA working buffer",
+  "geometry" : "No vertical displacement or scaling. Small horizontal leg shear connects the translated pelvis to fixed ankles; this is 2D pose conditioning, not an anatomical reconstruction.",
+  "height" : 900,
+  "method" : "CoreGraphics decode; same-row inverse sampling with linear horizontal interpolation",
+  "purpose" : "Conditioning pose for subsequent KIE motion generation; not a validated biomechanical model",
+  "quinticTaperEndsAtY" : 735,
+  "rigidUpperBodyThroughY" : 430,
+  "source" : "neutral-reference-16x9.png",
+  "sourceSHA256" : "aa1522ca42790e25f563b4c9bb33093ab62d9df4c9346e9101e68071228cb23c",
+  "variants" : [
+    {
+      "file" : "weight-shift-left-keyframe.png",
+      "screenDirection" : "left",
+      "shoeRegionUnchanged" : true,
+      "upperBodyTranslationPixels" : -24
+    },
+    {
+      "file" : "weight-shift-right-keyframe.png",
+      "screenDirection" : "right",
+      "shoeRegionUnchanged" : true,
+      "upperBodyTranslationPixels" : 24
+    }
+  ],
+  "width" : 1600
+}
