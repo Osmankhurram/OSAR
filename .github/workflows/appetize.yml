@@ -1,0 +1,77 @@
+name: Appetize iPhone preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appetize-main
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Osmankhurram/OSAR'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Package isolated simulator build
+        run: |
+          set -eu
+          xcodebuild -quiet -project ios/ComboFlow.xcodeproj -scheme ComboFlow \
+            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/Derived" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- \
+            PRODUCT_BUNDLE_IDENTIFIER=io.github.osmankhurram.osar.preview \
+            SUPABASE_URL= SUPABASE_ANON_KEY= build
+          app="$RUNNER_TEMP/Derived/Build/Products/Debug-iphonesimulator/ComboFlow.app"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = io.github.osmankhurram.osar.preview
+          for key in SUPABASE_URL SUPABASE_ANON_KEY; do
+            test -z "$(plutil -extract "$key" raw "$app/Info.plist")"
+          done
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/ComboFlow.zip"
+          unzip -tq "$RUNNER_TEMP/ComboFlow.zip"
+
+      - name: Keep simulator package for manual testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: ComboFlow-simulator
+          path: ${{ runner.temp }}/ComboFlow.zip
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Publish latest main build to Appetize
+        env:
+          TOKEN: ${{ secrets.APPETIZE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$TOKEN" ]]; then
+            echo "::error::Package ready. Set APPETIZE_API_TOKEN in Actions secrets and rerun."
+            exit 1
+          fi
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded commit."
+            exit 0
+          fi
+          api=https://api.appetize.io/v1/apps
+          auth="X-API-KEY: $TOKEN"
+          matches=$(curl -fsS --retry 2 -H "$auth" "$api/all" | jq -ce '
+            if (.data | type) != "array" then error("Unexpected app list") else
+            [.data[] | select(.platform=="ios" and .bundle=="io.github.osmankhurram.osar.preview")] end')
+          case $(jq length <<< "$matches") in
+            0) target="$api" ;;
+            1) key=$(jq -er '.[0].publicKey | select(test("^[a-zA-Z0-9_-]+$"))' <<< "$matches")
+               target="$api/$key" ;;
+            *) echo "::error::Multiple OSAR preview apps found. Resolve duplicates in Appetize."; exit 1 ;;
+          esac
+          curl -fsS --max-time 300 -H "$auth" -F "file=@$RUNNER_TEMP/ComboFlow.zip" \
+            -F platform=ios -F appPermissions.run=authenticated \
+            -F "note=OSAR main $GITHUB_SHA" "$target" |
+            jq -e '.publicKey | strings | length > 0' >/dev/null
+          echo "Open the OSAR preview in your Appetize dashboard." >> "$GITHUB_STEP_SUMMARY"
