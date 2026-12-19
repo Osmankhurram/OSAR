@@ -1,12 +1,26 @@
 # Combo Flow art and animation provenance
 
-## Current senior exercise artwork — 13 November 2026
+## Flo and the 20 native demonstrations — 19 December 2026
+
+The app renders Flo in `ios/ComboFlow/Views/TechniqueSimulationView.swift`. SceneKit builds the face, hair, glasses, clothes, shoes, chair and rail from original geometry. A small procedural knit texture follows the sleeves and trousers as they bend around the elbows and knees. The studio uses a curved backdrop, directional lighting and contact shadows that follow the feet. No camera input, paid generation or remote inference is used to draw the coach.
+
+All 20 demonstrations and the home greeting share one skeleton. The rig times the weight shift, lift, hold and return separately, using two-segment inverse kinematics for planted feet and fixed handholds. Each exercise has a suggested view and a pose for paused playback. Dragging horizontally turns the SceneKit camera 360° around Flo during playback or pause. The View menu offers front, either side, back and the suggested angle. Presets switch immediately when paused or when Reduce Motion is on.
+
+Flo’s facial animation combines shaped cheek, mouth and eyelid meshes with moving brows and gaze. Each expression follows the effort and recovery in the exercise. The camera stays fixed over a repetition. Each suggested close-up keeps the moving joints and relevant handholds visible. Sit-to-stand and mini squats keep the entire figure in frame.
+
+The exporter writes 1024×768 posters to `assets/flo/{id}.png` and `ios/ComboFlow/Resources/Media/{id}-preview.png`. Each matching `{id}-preview.mp4` in Media is a silent 720×540 H.264 loop at 30 fps. It begins at the poster pose and includes one complete cycle at 1×. The manifest includes the hashes of all 20 clips. The original six photos are archived in [card-photos](../assets/generation/senior/card-photos/) outside the app bundle.
+
+`scripts/assets_render_rig.py --overview` creates `assets/flo/overview.mp4` and the associated posters and manifest. Each of the five ten-second pages shows four movements repeating at their in-app 1× pace. Marching takes 0.8 seconds per step, arm raises take three seconds per lift and return, and supported knee lifts include a pause of just over a second on each side. Individual loops can also be exported with `--videos`.
+
+The old media and reviews below describe an earlier release. No earlier review establishes the suitability of the new motions. Review with an exercise professional before distribution.
+
+## Historical senior exercise artwork — 13 November 2026
 
 All six exercises now ship with reviewed **KIE-derived MP4 demonstrations** and retained video-frame posters in `ios/ComboFlow/Resources/Media/`. The demonstrations use the same proportioned faceless adult, sage shirt, teal trousers, and warm ivory studio. Exercise cards use the separate user-supplied photos listed below. Runtime playback is offline: no KIE key, customer recording, or identity is included in the app or sent to the provider. The native SceneKit rig remains a fallback when a bundled video is unavailable.
 
 ### User-supplied movement previews — 13 November 2026
 
-The six revised landscape PNGs (1448×1086, exactly 4:3) are copied unchanged into app Media as `{id}-preview.png`, replacing the earlier portrait previews. `Media.poster` prefers these photos for exercise cards and retains the previous generated-poster fallback. Their full poses fill the matching 4:3 card panels without cropping or padding. Existing MP4s, generated frame posters, SceneKit animations, and playback controls are unchanged. Separate preview filenames prevent video-generation exports from overwriting the supplied photos. These photos were supplied by the user; they were not produced by this repository's KIE generation tasks.
+The November release used six user-supplied landscape PNGs (1448×1086) in place of earlier portrait previews. The archived files retain their original `{id}-preview.png` names. The table lists the source filenames.
 
 | Movement ID | Supplied source file |
 | --- | --- |

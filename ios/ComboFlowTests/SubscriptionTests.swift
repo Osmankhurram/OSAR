@@ -82,9 +82,13 @@ import StoreKitTest
         XCTAssertEqual(annual.price, monthly.price * 12 * Decimal(string: "0.7")!)
         XCTAssertFalse(store.hasPro)
         XCTAssertEqual(store.freeTrialProductIDs, Set(SubscriptionStore.productIDs))
-        await store.purchase(annual, expectingFreeTrial: true)
+        let purchaser = UUID()
+        await store.purchase(annual, expectingFreeTrial: true, accountID: purchaser)
         print("StoreKit acceptance: purchase completed")
-        XCTAssertTrue(store.hasPro, "Only a verified transaction should unlock training")
+        XCTAssertEqual(store.entitlement?.appAccountToken, purchaser)
+        XCTAssertEqual(CameraCoachAccess(entitlement: store.entitlement, cloudAvailable: true, accountID: UUID()),
+                       .accountMismatch)
+        XCTAssertTrue(store.hasPro, "A verified purchase still removes ads across account changes")
         XCTAssertTrue(store.freeTrialProductIDs.isEmpty, "Active members must not be offered another trial")
         let latest = await Transaction.latest(for: annual.id)
         guard case .verified(let transaction) = latest else { return XCTFail("Expected a verified trial transaction") }
@@ -98,6 +102,7 @@ import StoreKitTest
         try session.expireSubscription(productIdentifier: annual.id)
         await store.refreshEntitlements()
         XCTAssertFalse(store.hasPro, "Expired access must not remain unlocked")
+        XCTAssertNil(store.entitlement)
         XCTAssertTrue(store.freeTrialProductIDs.isEmpty, "Switching plans must not reset the group's used trial")
     }
 }

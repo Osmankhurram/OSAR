@@ -1,0 +1,207 @@
+{
+  "generator": "Native SceneKit + AVAssetWriter; no generative video service",
+  "rigSource": "ios/ComboFlow/Views/TechniqueSimulationView.swift",
+  "rigSHA256": "55c77fa86a4b6f5c1fe90f2fa65d8337cf7307ecc9eb3994b3cf01b4e65cfba4",
+  "renderedAt": "2026-12-19T06:30:39.012722+00:00",
+  "videoDimensions": [
+    1376,
+    768
+  ],
+  "posterDimensions": [
+    1024,
+    768
+  ],
+  "welcomeDimensions": [
+    768,
+    768
+  ],
+  "framesPerSecond": 60,
+  "cardLoops": {
+    "dimensions": [
+      720,
+      540
+    ],
+    "framesPerSecond": 30,
+    "assets": {
+      "arm-raise-preview.mp4": {
+        "sha256": "f8670385e4dd85995927ffa73e9a303923af7b2ee9a8a0ce4179506e83f336ef",
+        "bytes": 409946
+      },
+      "bicep-curl-preview.mp4": {
+        "sha256": "db8ac2ff9c377ddad182a3efc3210699be938182ff967b945bccf74bc9d1cfca",
+        "bytes": 395477
+      },
+      "forward-tap-preview.mp4": {
+        "sha256": "21710dd11eddce2f888d9d311679eeba2b7828ff221f576d6743c47ed044deff",
+        "bytes": 367341
+      },
+      "front-raise-preview.mp4": {
+        "sha256": "ea6dbec677f79a49d4fd3aa13ee7a97b3f4c35a147c645b0f5e6c7aae5da170c",
+        "bytes": 403842
+      },
+      "hamstring-curl-preview.mp4": {
+        "sha256": "a3a8c0d793041db2f31c9962c4a2c0166e5e1f2a1c802118aebc1dae2db7ddba",
+        "bytes": 514659
+      },
+      "heel-raise-preview.mp4": {
+        "sha256": "9a28e428055ccedb8921a32d1c08f559de537945dfe043a3bb0c6fa60c2b833b",
+        "bytes": 334293
+      },
+      "knee-extension-preview.mp4": {
+        "sha256": "8fc38bb9ef9a6fef11da82a488fd6902899136a7e4d038cb20faae3ca4daf7f8",
+        "bytes": 503558
+      },
+      "march-preview.mp4": {
+        "sha256": "0c869ddfb0b7c1ec5fb06859403ecc34b10031b0288866a14a3d2e0125a10c71",
+        "bytes": 230985
+      },
+      "mini-squat-preview.mp4": {
+        "sha256": "b9052f21fc08d95e9e5add57047d829b49b787a9e6da5527ee00bf5a2a7e3406",
+        "bytes": 398072
+      },
+      "seated-march-preview.mp4": {
+        "sha256": "f8ddcb213cf8a856b6cb5989ff4d68407bd54bb87335591d7abb75145e27178f",
+        "bytes": 233642
+      },
+      "seated-reach-preview.mp4": {
+        "sha256": "617549723ce5801012f1556fc015fae33536f4210c16431746f6be3ba92fe275",
+        "bytes": 578834
+      },
+      "seated-row-preview.mp4": {
+        "sha256": "0c34e79c4bfdae4e62785488f42a72915a5d3d501f78690e495ea78c63e17c70",
+        "bytes": 456547
+      },
+      "seated-side-bend-preview.mp4": {
+        "sha256": "8b6b2c40a7cc3022bbc10cea7d5e0f9169c56efa044ebe93085ae98a78b06ce0",
+        "bytes": 722853
+      },
+      "shoulder-shrug-preview.mp4": {
+        "sha256": "a08fde77f05c6bc7cf2be94ec09e16463ec0c8db5b2dc9ffc087637eafe46451",
+        "bytes": 212825
+      },
+      "side-leg-raise-preview.mp4": {
+        "sha256": "6e372cf5d8c6d273dcd3e25280b2ca926a2be8b2d9a54850c40d7a5061892388",
+        "bytes": 572502
+      },
+      "side-step-preview.mp4": {
+        "sha256": "93d7560cfb48b8248fc1138612862cb74193bd15aae0009064396a33f3100844",
+        "bytes": 463851
+      },
+      "side-tap-preview.mp4": {
+        "sha256": "43787a74715a4e47cd73e60e710c96371cf58c1469698afad2918f3166ee7e33",
+        "bytes": 399646
+      },
+      "sit-to-stand-preview.mp4": {
+        "sha256": "45d89dad75c5c2d30868f8cafd2e3bc668e0667afb29d5083f1dfc2b2ad83ae2",
+        "bytes": 557404
+      },
+      "supported-knee-lift-preview.mp4": {
+        "sha256": "99f0f12f1fd1ac489821c6ecadbda4f251ba117f091189fa2bb794f742af61c9",
+        "bytes": 771233
+      },
+      "weight-shift-preview.mp4": {
+        "sha256": "ba8fa338f443efb76ee827bcb1be5e5d47a7d199829c6a5dda59f78b5e3fce63",
+        "bytes": 486575
+      }
+    }
+  },
+  "overview": {
+    "dimensions": [
+      1200,
+      1200
+    ],
+    "framesPerSecond": 30
+  },
+  "gifFramesPerSecond": 10,
+  "exerciseProfessionalReview": "Required before public release",
+  "assets": {
+    "arm-raise.png": {
+      "sha256": "e9541d8bfa56f1791f269aa0d8b2af151f840cced4993bb6d53badbd8f858b95",
+      "bytes": 431473
+    },
+    "bicep-curl.png": {
+      "sha256": "783f800b7249506dbac81db562ca73f769a088f52233c2df72f8c759a537d507",
+      "bytes": 421967
+    },
+    "forward-tap.png": {
+      "sha256": "aa76a288f8e90e3dd4743f369c23b589c5e8a6ad3fd058e6120128405a6a5f3e",
+      "bytes": 446518
+    },
+    "front-raise.png": {
+      "sha256": "c7800ca0a8348e4a6c40930590628d7a690e7474956d81b170865afaa37906c1",
+      "bytes": 403772
+    },
+    "hamstring-curl.png": {
+      "sha256": "2e887f2ad4d74c9f5a98481002a969b259f102aebd0f35be4096c82508b8310c",
+      "bytes": 456101
+    },
+    "heel-raise.png": {
+      "sha256": "010c18d1349fbb4228926a47093908ce727e34bf17e130d795631069ee9ecb92",
+      "bytes": 432460
+    },
+    "knee-extension.png": {
+      "sha256": "821e9d4181ea9cffbccea8ee7e867d77ce4ad52178042c4d6b55ba52800c09c5",
+      "bytes": 514589
+    },
+    "march.png": {
+      "sha256": "1eb568ba71e6e8b13c817a729dd26411127bed7b142d3cc1bc63749cd86b4f26",
+      "bytes": 474638
+    },
+    "mini-squat.png": {
+      "sha256": "c1e60390c8a934e8ddf9e9834779d35ba56877849da6c919320a06f7d24dc9b4",
+      "bytes": 419890
+    },
+    "overview.mp4": {
+      "sha256": "0f57d7671fe3c37c6655d4b4b82892fc7475f7884723dff04b0e081d411210db",
+      "bytes": 18718381
+    },
+    "seated-march.png": {
+      "sha256": "33037e0300439b96cd51dc0146f61cb7eefbde8dff3ac93302279274e8ea680b",
+      "bytes": 587182
+    },
+    "seated-reach.png": {
+      "sha256": "e7f2be59cccf58f32934a4a44ded648a3cf095e25503f856eb371bbe0036d2ee",
+      "bytes": 486526
+    },
+    "seated-row.png": {
+      "sha256": "001233cd31d5d0fca524a581762ff5d9e38d6e7397934588be1c9de83f999c32",
+      "bytes": 467747
+    },
+    "seated-side-bend.png": {
+      "sha256": "a4cd17dc64b110c0fae6fe2edc8d9d378c77a94143c816094b3f6f9f4143aaef",
+      "bytes": 479061
+    },
+    "shoulder-shrug.png": {
+      "sha256": "4b75c2ea497698ea03d32892692a9df9443cb90ecd0f5bf3e6e4c506c07ba6de",
+      "bytes": 490888
+    },
+    "side-leg-raise.png": {
+      "sha256": "2b6f9b9b1cf73857c47f6b9cd1f5198c03f51cc088d42a2c5d2b9879aa7d3771",
+      "bytes": 501630
+    },
+    "side-step.png": {
+      "sha256": "73d05b7b94c726aa4a4721f7b4a7248fb91e0790e937ba0d272999c8e1931530",
+      "bytes": 488537
+    },
+    "side-tap.png": {
+      "sha256": "7e16bb2b4619cb935a853f868318c4807bc336475504d1cd7f174e62db788cd2",
+      "bytes": 513723
+    },
+    "sit-to-stand.png": {
+      "sha256": "c5267326cee6d88782d0ee7a237217b7bd5f3400d184bffcbb489a304a6ade40",
+      "bytes": 437728
+    },
+    "supported-knee-lift.png": {
+      "sha256": "c3e83b48c15e22691f417dec4cdcd23f4fac09276d7e0ded88f6f7a59a464e66",
+      "bytes": 481855
+    },
+    "weight-shift.png": {
+      "sha256": "de5a019ca79cf786ea0b7f064ff6886d1786423ae467dec71d7b54b01fac5ee9",
+      "bytes": 477926
+    },
+    "welcome.png": {
+      "sha256": "d9c80700405c48297f456ec61a495a667c4c92ef78802c6ec2c98753fec8795c",
+      "bytes": 402476
+    }
+  }
+}

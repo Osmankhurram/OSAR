@@ -24,7 +24,7 @@ export function failure(error: unknown): Response {
   return response(500, { error: "request_failed" });
 }
 
-export async function jsonBody(req: Request): Promise<Record<string, unknown>> {
+export async function jsonBody(req: Request, byteLimit = 8192): Promise<Record<string, unknown>> {
   if (req.method !== "POST") throw new RequestError(405, "method_not_allowed");
   if (!(req.headers.get("Content-Type") ?? "").startsWith("application/json")) {
     throw new RequestError(415, "json_required");
@@ -37,7 +37,7 @@ export async function jsonBody(req: Request): Promise<Record<string, unknown>> {
     const { done, value } = await reader.read();
     if (done) break;
     count += value.length;
-    if (count > 8192) { await reader.cancel(); throw new RequestError(413, "request_too_large"); }
+    if (count > byteLimit) { await reader.cancel(); throw new RequestError(413, "request_too_large"); }
     chunks.push(value);
   }
   const bytes = new Uint8Array(count);
@@ -114,7 +114,7 @@ function bytesToBase64(bytes: Uint8Array): string {
   return btoa(String.fromCharCode(...bytes));
 }
 
-async function encryptionKey(): Promise<CryptoKey> {
+function encryptionKey(): Promise<CryptoKey> {
   let decoded: Uint8Array<ArrayBuffer>;
   try { decoded = Uint8Array.from(atob(required("APPLE_TOKEN_ENCRYPTION_KEY")), (c) => c.charCodeAt(0)); }
   catch { throw new RequestError(503, "service_not_configured"); }

@@ -1,5 +1,27 @@
 # Validation and remaining release gates
 
+## Flo’s expressions and exercise previews — 19 December 2026
+
+- Reviewed the [new portrait](../output/flo-seated-portrait.png) and [motion sample](../output/flo-motion-preview.mp4). The [Home greeting](../output/screenshots/flo/expressive-greeting.png), [exercise library](../output/screenshots/flo/movement-library.png) and [guided close-up](../output/screenshots/flo/guided-march-preview.png) were captured on an iPhone 17 Pro simulator.
+- Checked the moving joints through a full repetition of each exercise at the card, player and reel aspect ratios. Verified the blink and smile cycle and open eyes at all 60 tutorial preview poses. Sampled seven frames per clip, checked each loop duration and matched all 20 movies and posters in the simulator and unsigned iOS Release builds to the exported files.
+- Across the simulator suite and focused rerun, 61 unit tests and 16 interface tests passed. One existing StoreKitTest case skipped on this runtime. The first interface run flagged a stale label on the preview button. After adding visible Play and Pause text, the control test and all 21 simulation tests passed in the rerun. Physical-device performance and feedback from older adults remain unverified for this revision.
+
+## Step-by-step tutorials — 19 December 2026
+
+- Checked all 60 tutorial steps across 20 exercises against Flo’s rig, including starting posture, joint positions in paused previews, and the stopping point of each action. Checked Replay, changes of speed, and camera angle retention.
+- The [arm raise recording](../output/flo-step-by-step.mp4) shows the highlighted instruction, the end pose, Replay and the transition to lowering. The [full movement view](../output/screenshots/flo/tutorial-full.png) uses a single cue for the whole exercise.
+- The simulator passed 57 unit tests and 10 focused interface tests. The existing StoreKitTest case was skipped. The signed development build was installed on the connected iPhone. The interaction checks ran on the simulator.
+
+## Flo, 20 movements, Camera Coach and free practice — 19 December 2026
+
+- Built for iPhone 17 Pro on the iOS 26.5 simulator with Xcode 27.2. The unsigned Release build for generic iOS also passed. Verified that WebRTC, Google Mobile Ads and User Messaging Platform are packaged with their privacy manifests.
+- 51 unit tests passed. One existing StoreKitTest case skipped on this simulator runtime. Tests cover ad eligibility, account mismatches, subscription errors and per-set consent. Animation checks cover all 20 exercises at 1×, elapsed time across dropped frames and speed changes, pause and resume, Reduce Motion, angle changes, joint movement and support contact. A projection test supplies the rig's own 3D landmarks to the 2D rules at six samples per second, repeating short loops to cover the two-second minimum. These idealized inputs cannot establish performance with real people, occlusion or different camera positions.
+- All 11 UI tests passed. They cover dragging from front to back while paused and to a side while playing, the angle menu, program filters, playback, multiple local camera attempts without purchase, large text and paywall disclosures. A free user can open the Pro offer without starting the camera or microphone. The separate consent test checks that sharing starts off, names OpenAI and GPT-Live-1.2 and stays off after a decline.
+- Saw Google native test ads beside Flo on [Home](../output/screenshots/flo/home-test-ad.png) and beside exercise cards on the simulator. The AdMob native validator reported no implementation issues on Home. The diagnostic popup was then switched off so it would not cover Train Now. Paid ad delivery and regional consent flows are unverified.
+- Generated a local WebRTC offer with audio, H.264 video and a data channel. It fits the broker request limit with a maximum-length StoreKit proof. Deno type checking, lint and all 18 backend tests passed, including rejection of unpaid sessions and refusal to switch models on quota failure. All 46 PGlite checks passed, including account isolation, subscription binding, quotas and deletion. These tests use local data and mocked services.
+- The [motion reel](../assets/flo/overview.mp4) contains five pages of four animations over 50 seconds at the same 1× speed used in the app. Verified frames from each page, including opposite marching steps at 0.4 and 1.2 seconds. The generated hashes match the rig, assets and all 20 posters bundled in both builds. [Simulator captures](../output/screenshots/flo/) show the home, chair program, side angle and unconfigured preparation screen.
+- Live testing remains blocked. The OpenAI project exposed the requested model but returned `429 credit_balance_exhausted` to a signaling-only request. No camera or microphone data was sent. The local Supabase host did not resolve and the app has no local backend configuration. Deploy the [backend](BACKEND_SETUP.md#optional-live-coaching) with Apple verification and working API credits before testing real subscriptions, spoken feedback, media interruptions and consent reset on a physical iPhone. Exercise review by a qualified professional and user testing with older adults are outstanding.
+
 ## Full-frame photos and category taps — 13 November 2026
 
 - Reproduced the reported bug with a screen-coordinate tap on Mobility: it opened the first exercise (`output/test-results/FilterHitAreaBefore.xcresult`). The scaled photo's touch area extended beyond its visible frame.

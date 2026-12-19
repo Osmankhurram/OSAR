@@ -5,10 +5,26 @@ require 'fileutils'
 root = File.expand_path('..', __dir__)
 ios = File.join(root, 'ios')
 project_path = File.join(ios, 'ComboFlow.xcodeproj')
-FileUtils.rm_rf(project_path) if File.exist?(project_path)
+# Preserve the checked-in Swift package lock and Xcode workspace settings.
 project = Xcodeproj::Project.new(project_path)
 project.root_object.attributes['LastUpgradeCheck'] = '2700'
 app = project.new_target(:application, 'ComboFlow', :ios, '17.0')
+[
+  ['WebRTC', 'stasel/WebRTC', '159.0.0'],
+  ['GoogleMobileAds', 'googleads/swift-package-manager-google-mobile-ads', '13.13.0']
+].each do |name, repo, version|
+  package = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+  package.repositoryURL = "https://github.com/#{repo}.git"
+  package.requirement = { 'kind' => 'exactVersion', 'version' => version }
+  project.root_object.package_references << package
+  product = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+  product.package = package
+  product.product_name = name
+  app.package_product_dependencies << product
+  framework = project.new(Xcodeproj::Project::Object::PBXBuildFile)
+  framework.product_ref = product
+  app.frameworks_build_phase.files << framework
+end
 tests = project.new_target(:unit_test_bundle, 'ComboFlowTests', :ios, '17.0')
 tests.add_dependency(app)
 ui_tests = project.new_target(:ui_test_bundle, 'ComboFlowUITests', :ios, '17.0')

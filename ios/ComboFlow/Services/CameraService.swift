@@ -3,17 +3,24 @@ import Combine
 import UIKit
 import Vision
 
-final class CameraService: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate {
+/// Capture configuration, movie state and continuations are serialized on sessionQueue.
+/// AVFoundation callbacks hop to that queue or the main actor before mutating state.
+final class CameraService: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate, @unchecked Sendable {
     enum Permission { case unknown, authorized, denied, unavailable }
     let session = AVCaptureSession()
-    @Published private(set) var permission: Permission = .unknown
-    @Published private(set) var isReady = false
-    @Published private(set) var isRecording = false
-    @Published private(set) var isAnalyzing = false
-    @Published private(set) var statusText = "Allow camera access to begin."
-    @Published var errorMessage: String?
+    @MainActor @Published private(set) var permission: Permission = .unknown
+    @MainActor @Published private(set) var isReady = false
+    @MainActor @Published private(set) var isRecording = false
+    // startRecording() requests capture. Only AVFoundation can confirm it has begun.
+    @MainActor @Published private(set) var movieStarted = false
+    @MainActor @Published private(set) var isAnalyzing = false
+    @MainActor @Published private(set) var statusText = "Allow camera access to begin."
+    @MainActor @Published var errorMessage: String?
     private let sessionQueue = DispatchQueue(label: "com.comboflow.camera")
     private let movieOutput = AVCaptureMovieFileOutput()
+    private var coachOutput: AVCaptureVideoDataOutput? {
+        session.outputs.first { $0 is AVCaptureVideoDataOutput } as? AVCaptureVideoDataOutput
+    }
     private var configured = false
     private var shouldDiscard = false
     private var pendingTechnique: Technique?
@@ -37,8 +44,7 @@ final class CameraService: NSObject, ObservableObject, AVCaptureFileOutputRecord
         default: granted = false
         }
         permission = granted ? .authorized : .denied
-        statusText = granted ? "Position your hands and hips in frame." : "Camera access is off. Enable it in Settings."
-        if granted { start() }
+        statusText = granted ? "Keep your whole body in view." : "Camera access is off. Enable it in Settings."
     }
     func start() {
         sessionQueue.async { [weak self] in
@@ -58,18 +64,56 @@ final class CameraService: NSObject, ObservableObject, AVCaptureFileOutputRecord
         session.beginConfiguration()
         defer { session.commitConfiguration() }
         session.sessionPreset = .high
-        guard session.canAddInput(input), session.canAddOutput(movieOutput) else { throw CameraError.configuration }
+        guard session.canAddInput(input) else { throw CameraError.configuration }
         session.addInput(input)
+        guard session.canAddOutput(movieOutput) else {
+            session.removeInput(input)
+            throw CameraError.configuration
+        }
         session.addOutput(movieOutput)
         movieOutput.maxRecordedDuration = CMTime(seconds: 60, preferredTimescale: 600)
         if let connection = movieOutput.connection(with: .video) {
             if connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
-            if connection.isVideoMirroringSupported { connection.isVideoMirrored = false }
+            if connection.isVideoMirroringSupported {
+                connection.automaticallyAdjustsVideoMirroring = false
+                connection.isVideoMirrored = false
+            }
         }
         configured = true
     }
-    func startRecording() {
+    // Keep the movie silent. WebRTC owns the microphone only during a live set.
+    // Reuse the front camera, preserving local recording if a second output isn't supported.
+    private func configureCoachOutput() {
+        let output = AVCaptureVideoDataOutput()
+        guard session.canAddOutput(output) else { return }
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        session.automaticallyConfiguresApplicationAudioSession = false
+        output.alwaysDiscardsLateVideoFrames = true
+        session.addOutput(output)
+        let formats = [kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
+                       kCVPixelFormatType_420YpCbCr8BiPlanarFullRange, kCVPixelFormatType_32BGRA]
+        guard let video = output.connection(with: .video), video.isVideoRotationAngleSupported(90),
+              let format = formats.first(where: output.availableVideoPixelFormatTypes.contains) else {
+            session.removeOutput(output)
+            return
+        }
+        video.videoRotationAngle = 90
+        if video.isVideoMirroringSupported {
+            video.automaticallyAdjustsVideoMirroring = false
+            video.isVideoMirrored = false
+        }
+        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: format]
+        if session.hardwareCost > 1 { session.removeOutput(output) }
+    }
+    @MainActor var recordingVideoOutput: AVCaptureVideoDataOutput? {
+        guard isRecording, movieStarted, let coachOutput,
+              coachOutput.connection(with: .video)?.isEnabled == true else { return nil }
+        return coachOutput
+    }
+    @MainActor func startRecording(liveCoaching: Bool) {
         guard isReady, !isRecording, !isAnalyzing else { return }
+        movieStarted = false
         isRecording = true
         statusText = "Recording · move slowly and stay in frame."
         errorMessage = nil
@@ -78,11 +122,19 @@ final class CameraService: NSObject, ObservableObject, AVCaptureFileOutputRecord
             do {
                 let directory = try HistoryStore.recordingsDirectory()
                 let url = directory.appendingPathComponent(UUID().uuidString + ".mov")
+                // Consent may change in the preview or between retries. Attach this output only for a live set.
+                if liveCoaching { self.configureCoachOutput() }
                 self.shouldDiscard = false
                 self.movieOutput.startRecording(to: url, recordingDelegate: self)
             } catch {
                 DispatchQueue.main.async { self.isRecording = false; self.errorMessage = error.localizedDescription }
             }
+        }
+    }
+    func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo fileURL: URL, from connections: [AVCaptureConnection]) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.isRecording else { return }
+            self.movieStarted = true
         }
     }
     @MainActor func finishRecording(technique: Technique, keepVideo: Bool, stance: String = "Orthodox") async -> TrainingResult? {
@@ -120,6 +172,7 @@ final class CameraService: NSObject, ObservableObject, AVCaptureFileOutputRecord
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {
         sessionQueue.async { [weak self] in
             guard let self else { return }
+            if let coachOutput = self.coachOutput { self.session.removeOutput(coachOutput) }
             let continuation = self.completion
             self.completion = nil
             let technique = self.pendingTechnique

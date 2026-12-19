@@ -1,6 +1,6 @@
 # Combo Flow release checklist
 
-Research checked 12 November 2026; introductory offers and cancellation guidance checked 13 November 2026. This is a release worklist, not Apple approval or a claim that every jurisdiction's legal obligations are satisfied. The operator must select launch countries and complete the items below against the actual signed build.
+Live coaching and privacy notes updated 19 December 2026. General submission requirements and subscription details were last checked in November 2026. This is a release worklist, not Apple approval or a claim that every jurisdiction's legal obligations are satisfied. The operator must select launch countries and complete the items below against the actual signed build.
 
 ## Launch blockers requiring the owner
 
@@ -9,18 +9,25 @@ Research checked 12 November 2026; introductory offers and cancellation guidance
 - [ ] Create the new support mailbox and provide the operator's legal name, contact address, privacy contact, and launch jurisdictions. Replace `{{...}}` placeholders in `legal/`, publish the pages over HTTPS, then set the app's URLs and support email. Do not silently reuse the old support address.
 - [ ] The existing public `arturR18/Combo-Flow-Support` pages describe a previous offline version. Publish version-appropriate replacement policies only when the new data practices and release timing are settled; old statements must not describe the cloud-enabled build.
 - [ ] Provision and test Supabase and Apple token revocation using [BACKEND_SETUP.md](BACKEND_SETUP.md). Approve processing region, provider agreements, cloud backup retention, access controls, and deletion procedures.
-- [ ] Review original/generated animation provenance and have a qualified professional familiar with older-adult exercise verify every motion and cue. Generative clips can contain incorrect mechanics. Replace inaccurate examples before sale.
+- [ ] Review the 3D rig and artwork provenance. Have a qualified professional familiar with older-adult exercise check the 20 motions, chair and support placement, instructions, local cues and representative spoken feedback. Correct inaccurate examples before release.
 - [ ] Validate the on-device movement estimates on real people/devices, lighting, clothing, body proportions, mobility, support needs, and camera angles. Do not market clinical accuracy, muscle activation, measured force, injury prevention, or a validated movement-accuracy grade without evidence.
+- [ ] Apply `202611130001_senior_exercise_catalog.sql` and `202612190001_expanded_exercise_catalog.sql` in order. Verify sync accepts all 20 current IDs and preserves existing account history. See [BACKEND_SETUP.md](BACKEND_SETUP.md).
 
-- [ ] Apply `202611130001_senior_exercise_catalog.sql` before releasing the senior exercise build; otherwise cloud sync will reject the six new exercise IDs. Retain the legacy IDs and verify existing account history still syncs. See [BACKEND_SETUP.md](BACKEND_SETUP.md).
+## Live coaching acceptance
 
-## Complimentary exercise acceptance
+- [ ] Apply `202612190002_live_coach_limits.sql` and `202612190003_live_coach_subscriptions.sql`. Configure the [App Store and OpenAI secrets](BACKEND_SETUP.md#optional-live-coaching), deploy `live-coach`, confirm GPT-Live-1.2 access and check project spending limits. Verify account linkage, subscription rejection before session creation, rate limits, failure handling and deletion. Evaluate call length limits before rollout.
+- [ ] Review [OpenAI retention](https://developers.openai.com/api/docs/guides/your-data), billing and processing locations for the actual project. Confirm that session storage and optional data sharing are off. Exclude audio, video, transcripts, connection offers and credentials from logs and crash reports.
+- [ ] Obtain explicit consent before sharing with OpenAI. Verify a clear active sharing indicator and an accessible way to stop each set. Confirm that signing in, saving a video or turning on sync alone cannot start sharing. Review [Apple's privacy rules](https://developer.apple.com/app-store/review/guidelines/#privacy) with the operator.
+- [ ] On a physical iPhone, verify spoken cues and captions, silent exercise, an unclear view, denied microphone access, no network, dropped media and an exhausted quota. Test stopping, backgrounding, interruptions, account changes and retries. Verify local practice and review still work independently. Confirm local recordings contain no sound or coach transcript.
+- [ ] Inspect network traffic. Only an opted-in set should send live media to OpenAI. Ensure no camera or microphone data reaches Supabase or KIE. Confirm local preview, countdown and on-device review do not stream media.
 
-- [ ] Choose any of the six exercises without payment or a subscription; one successful graded session includes movement feedback. Verify no subscription or renewal is started by using it.
-- [ ] Confirm denied camera access, interrupted recordings, and ungraded feedback preserve the free exercise. After a graded completion, retry and starting another exercise require Pro access; the earned feedback remains available to save. Verify replaying the same result does not consume additional access.
-- [ ] Verify the device-only Keychain ledger across relaunch, sign-out, history deletion, account deletion, and switching between distinct signed-in people. Guest usage transfers once to the first signed-in Apple-subject hash. Signed-in completion also marks guest access used. Check locked/corrupt storage and write-failure recovery without a silent access reset.
-- [ ] Review retention and disclosure of guest flags, hashed Apple subjects, and completed result UUIDs. This local ledger remains after history/account deletion and may survive reinstall; it does not sync to the backend or another device. Do not claim global one-person eligibility enforcement. Add a verified server ledger before making that claim.
-- [ ] Keep the complimentary exercise distinct from optional seven-day StoreKit subscription introductory offers in the app, support pages, and review instructions. Existing offers and their Apple eligibility rules remain unchanged.
+## Free practice and ads
+
+- [ ] Verify unlimited local practice, retries, feedback and saved progress before and after subscription expiry. Test dragging a playing and paused exercise from front to both sides and back, vertical scrolling, large text and the View menu.
+- [ ] Check that Camera Coach opens the Pro offer for free users without requesting microphone access. Verify active and restored Pro removes ads immediately. Test a different signed-in account and account recreation after deletion. Signing in alone must never start a Live session.
+- [ ] Debug uses [AdMob test IDs](https://developers.google.com/admob/ios/test-ads) and earns no revenue. Use the [native validator](https://developers.google.com/admob/ios/native/validator) when checking layouts by temporarily setting `GADNativeAdValidatorEnabled` to true. Confirm clear labels, AdChoices reporting, spacing and no accidental taps. Check offline, no-fill, accessibility sizes and switching to Pro. Keep the demonstration and practice screens free of ads.
+- [ ] To enable revenue later, register and verify the app in AdMob, create a native ad unit and configure [privacy messages](https://developers.google.com/admob/ios/privacy). Set `ADMOB_APP_ID` and `ADMOB_NATIVE_UNIT_ID` for Release in the local configuration or CI. Release skips requests with the demo configuration. Keep Google test IDs for development and never test against paid inventory.
+- [ ] Inspect the signed build's privacy report, consent and privacy options, advertising network traffic, age rating and [Apple ad rules](https://developer.apple.com/app-store/review/guidelines/#advertising). Confirm the SDK receives no health or exercise context and makes no ad requests while a Pro entitlement is active. Review [Google’s disclosures](https://developers.google.com/admob/ios/privacy/data-disclosure) and update published policies before enabling paid ads.
 
 ## App Store configuration
 
@@ -37,14 +44,14 @@ Research checked 12 November 2026; introductory offers and cancellation guidance
 
 ## Privacy, security, and product readiness
 
-- [ ] Reconcile [PRIVACY_INVENTORY.md](PRIVACY_INVENTORY.md), in-app consent, the hosted policy, and App Store privacy labels with the shipped configuration. Cloud history is account-linked fitness data; local-only camera processing is a different disclosure boundary.
-- [ ] Bundle a valid `PrivacyInfo.xcprivacy`; audit every required-reason API and included SDK, then inspect Xcode's combined privacy report. UserDefaults for app-owned preferences uses `CA92.1`; add other reasons only where the code actually calls covered APIs. [Apple required-reason API guidance](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), [Apple manifest troubleshooting](https://developer.apple.com/documentation/technotes/tn3183-adding-required-reason-api-entries-to-your-privacy-manifest)
-- [ ] Camera permission explains recording and local feedback. Face ID purpose text explains the optional app lock. No microphone, Photos, tracking, HealthKit, or location permission is needed by the present scope. Ask only when the feature is used.
+- [ ] Reconcile [PRIVACY_INVENTORY.md](PRIVACY_INVENTORY.md), in-app consent, the hosted policy, and App Store privacy labels with the shipped configuration. Account-linked fitness data, live audio, video and the coaching usage counter need separate review.
+- [ ] Bundle a valid `PrivacyInfo.xcprivacy`. Audit every required-reason API and SDK, including the WebRTC binary, then inspect Xcode's combined privacy report. UserDefaults for app-owned preferences uses `CA92.1`; add other reasons only where the code actually calls covered APIs. [Apple required-reason API guidance](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), [Apple manifest troubleshooting](https://developer.apple.com/documentation/technotes/tn3183-adding-required-reason-api-entries-to-your-privacy-manifest)
+- [ ] Camera permission explains local recording and optional live sharing. Request microphone permission only when choosing live coaching. Explain the optional app lock in the Face ID purpose text. Local recording must work without microphone access.
 - [ ] In-app account deletion, local history deletion, video deletion, sign-out, export, restore purchases, and manage-subscription links must work with real accounts. Apple account creation requires in-app deletion, including Apple token revocation where relevant. [Apple deletion guidance](https://developer.apple.com/support/offering-account-deletion-in-your-app/)
 - [ ] Physical-device tests: denied/restricted camera, backgrounding/locking during capture, interrupted sessions, short clips, no/multiple bodies, poor visibility, full storage, thermal pressure, airplane mode, lost network, VoiceOver, Dynamic Type, Reduce Motion, camera orientation/mirroring, and Face ID failure/passcode fallback.
 - [ ] No static/demo result may be presented as analysis of a real user. Low confidence returns an ungraded result. A progress graph must not imply improvement from incompatible measurements.
 - [ ] Review camera-space instructions and physical-safety copy with a qualified professional. Add support processes for billing, deletion, accessibility, and harmful/incorrect feedback.
-- [ ] Scan the repository, Git history, app bundle, archives, and screenshots for secrets or personal videos. Keep KIE and all server secrets out of source control and shipped assets.
+- [ ] Scan the repository, Git history, app bundle, archives, and screenshots for secrets or personal videos. Keep OpenAI, KIE and all server secrets out of source control and shipped assets.
 
 ## Store listing and delivery
 

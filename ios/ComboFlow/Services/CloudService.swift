@@ -54,6 +54,20 @@ actor CloudService {
         let body = try JSONSerialization.data(withJSONObject: ["authorization_code": authorizationCode])
         _ = try await send(path: "functions/v1/register-apple-revocation", method: "POST", body: body)
     }
+    // The account service verifies StoreKit and exchanges signaling. Media stays on WebRTC.
+    func liveCoachAnswer(techniqueID: String, offer: String, storeTransaction: String, accountID: UUID) async throws -> String {
+        struct Answer: Decodable { let sdp: String }
+        try await refreshIfNeeded()
+        try Task.checkCancellation()
+        guard session?.user.id == accountID else { throw CloudError.signedOut }
+        let body = try JSONEncoder().encode(["technique_id": techniqueID, "sdp": offer,
+                                             "store_transaction": storeTransaction])
+        guard body.count <= 65536 else { throw CloudError.requestFailed }
+        let data = try await send(path: "functions/v1/live-coach", method: "POST", body: body)
+        let answer = try JSONDecoder().decode(Answer.self, from: data)
+        guard !answer.sdp.isEmpty else { throw CloudError.badResponse }
+        return answer.sdp
+    }
     func refreshIfNeeded() async throws {
         restore()
         guard let current = session else { throw CloudError.signedOut }
@@ -173,10 +187,7 @@ actor CloudService {
         if authenticated, requestGeneration != generation { throw CloudError.signedOut }
         guard let http = response as? HTTPURLResponse else { throw CloudError.badResponse }
         guard (200...299).contains(http.statusCode) else {
-            if http.statusCode == 401 { throw CloudError.signedOut }
-            if http.statusCode == 409 { throw CloudError.reauthenticationRequired }
-            if http.statusCode == 503 { throw CloudError.notConfigured }
-            throw CloudError.requestFailed
+            throw CloudError.responseError(path: path, status: http.statusCode, data: data)
         }
         return data
     }
@@ -196,11 +207,24 @@ actor CloudService {
         var result: TrainingResult { .init(id: id, date: created_at, techniqueID: technique_id, score: score, cues: cues, metrics: metrics, analysisNote: analysis_note) }
     }
     enum CloudError: LocalizedError {
-        case notConfigured, signedOut, badResponse, requestFailed, reauthenticationRequired
+        case notConfigured, signedOut, badResponse, requestFailed, reauthenticationRequired, subscriptionRequired
+        static func responseError(path: String, status: Int, data: Data) -> Self {
+            if status == 401 { return .signedOut }
+            if status == 409 { return .reauthenticationRequired }
+            if status == 503 { return .notConfigured }
+            if status == 403, path == "functions/v1/live-coach" {
+                struct Denial: Decodable { let error: String }
+                if (try? JSONDecoder().decode(Denial.self, from: data))?.error == "subscription_required" {
+                    return .subscriptionRequired
+                }
+            }
+            return .requestFailed
+        }
         var errorDescription: String? {
             switch self {
             case .notConfigured: return "Account services aren't configured yet. Your training stays on this device."
             case .signedOut: return "Please sign in with Apple again to reconnect your account."
+            case .subscriptionRequired: return "Your iPhone will review this set. For Camera Coach, use the account linked to Pro or contact support."
             case .badResponse, .requestFailed: return "The account service couldn't complete this request. Please try again."
             case .reauthenticationRequired: return "Sign in with Apple again, then retry account deletion to revoke your Apple connection."
             }

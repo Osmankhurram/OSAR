@@ -16,11 +16,13 @@
 		2A04A792F887CC85962B9FF6 /* AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1895933B5C4F071C7F3A46 /* AccountStore.swift */; };
 		357836B7DE8B7CD65DEF9507 /* TrainingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 731AF4F5DA8CB89FF1C2E93D /* TrainingViews.swift */; };
 		3CA2FDB0C8CB9063CC0A72B9 /* SubscriptionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287E9B0E41735C14060817DD /* SubscriptionStore.swift */; };
+		4C3E3DB2CA4EFAA95B034012 /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 6BBBA040833BB7F237467F16 /* WebRTC */; };
 		557861674D71C7C945BA1211 /* SecureStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916239E161007DF3DB6C58C2 /* SecureStore.swift */; };
 		570D39451D31818122A9E711 /* Legal in Resources */ = {isa = PBXBuildFile; fileRef = EA460E8DE9A88D2243C38C1D /* Legal */; };
 		5A5C397206CA819D274E21A3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A5EADAA3D3E6989289C10B0 /* HomeView.swift */; };
 		5C14917510FEBCC70DE1BCE3 /* ComboFlow.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1538959D9C7187ABE9A98AF /* ComboFlow.storekit */; };
 		63F708552184B78212462417 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FC1048063CAC21E1D9F5B6D8 /* Foundation.framework */; };
+		679F4E1000456AC731777BD9 /* SimulationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CAD9EF55DD7BF55DCB005D3 /* SimulationTests.swift */; };
 		686D1105A5EBDF75DEF6873F /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE38F13FB86C344BD2580635 /* HistoryStore.swift */; };
 		73FF18DAEE8022800A1E8AAB /* CloudService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F346AA1C34E272BFF9A8389 /* CloudService.swift */; };
 		8C32C10EB1BC9785358DE9BE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDAF51AE97F09CA2D4F330ED /* SettingsView.swift */; };
@@ -36,9 +38,14 @@
 		CB7402AEED930BAEBF6238DA /* PracticeAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 578AF4FE769FB491F2CDB2C8 /* PracticeAccessStore.swift */; };
 		CDBA92A8CDF3C9E219DC7238 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9105D25FA910B0C17208849 /* Models.swift */; };
 		D969256431FB1C7F64AA9040 /* TechniqueEvidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5204DEE699B9EE33F076E1A /* TechniqueEvidence.swift */; };
+		DC0079BAD45B0B38F0750804 /* SideAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = E876577901CA9ECACCF2260C /* SideAd.swift */; };
+		DC7A11F35FE66B29BACCEB13 /* LiveCoachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A0424DEA1B169B568C1F8D /* LiveCoachTests.swift */; };
 		E1436F71E14F5ACB007513A8 /* Media in Resources */ = {isa = PBXBuildFile; fileRef = F1C2FB7E991414F275E324FC /* Media */; };
+		EED0A6F61E0074819E52D6F6 /* AdvertisingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0195B599266C876DD33F859 /* AdvertisingTests.swift */; };
 		EF7CA84F0DE845008E206991 /* HistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B52B681CF48BBC7EB79009 /* HistoryStoreTests.swift */; };
 		F5692B1CAEAC3AAC24ED7DEB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FC1048063CAC21E1D9F5B6D8 /* Foundation.framework */; };
+		F8EB51E2FE332152BD6745A9 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = F1C476B06C97C6408123EE8E /* GoogleMobileAds */; };
+		F8F84B5349DA9CDED4C8087B /* LiveCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049A886F62D5F8AEC865567C /* LiveCoach.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,6 +66,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		049A886F62D5F8AEC865567C /* LiveCoach.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LiveCoach.swift; path = Services/LiveCoach.swift; sourceTree = "<group>"; };
 		0B36BB1549F86919F4A2D912 /* ComboFlowApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComboFlowApp.swift; sourceTree = "<group>"; };
 		15C3F82FAB7CB19AD3862D09 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1701D4D351A22316896432EF /* DesignSystem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DesignSystem.swift; path = Views/DesignSystem.swift; sourceTree = "<group>"; };
@@ -74,9 +82,11 @@
 		578AF4FE769FB491F2CDB2C8 /* PracticeAccessStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PracticeAccessStore.swift; path = Services/PracticeAccessStore.swift; sourceTree = "<group>"; };
 		5DBA39D7A09315A0B505F901 /* SubscriptionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SubscriptionTests.swift; sourceTree = "<group>"; };
 		674AC842E0C4774E3F18176F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6CAD9EF55DD7BF55DCB005D3 /* SimulationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SimulationTests.swift; sourceTree = "<group>"; };
 		731AF4F5DA8CB89FF1C2E93D /* TrainingViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TrainingViews.swift; path = Views/TrainingViews.swift; sourceTree = "<group>"; };
 		7A4EA15AAEC6FC57B3C83A4C /* PaywallView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PaywallView.swift; path = Views/PaywallView.swift; sourceTree = "<group>"; };
 		7A5EADAA3D3E6989289C10B0 /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HomeView.swift; path = Views/HomeView.swift; sourceTree = "<group>"; };
+		89A0424DEA1B169B568C1F8D /* LiveCoachTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveCoachTests.swift; sourceTree = "<group>"; };
 		9041D1CA4477BF72CCF69CC9 /* PracticeAccessTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PracticeAccessTests.swift; sourceTree = "<group>"; };
 		916239E161007DF3DB6C58C2 /* SecureStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SecureStore.swift; path = Services/SecureStore.swift; sourceTree = "<group>"; };
 		A0B52B681CF48BBC7EB79009 /* HistoryStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryStoreTests.swift; sourceTree = "<group>"; };
@@ -87,9 +97,11 @@
 		CE38F13FB86C344BD2580635 /* HistoryStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HistoryStore.swift; path = Services/HistoryStore.swift; sourceTree = "<group>"; };
 		D035F402CDD1CD8FD7754CFF /* ComboFlowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ComboFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9E1DCA34F3BC7A8994F263F /* HistoryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HistoryView.swift; path = Views/HistoryView.swift; sourceTree = "<group>"; };
+		E876577901CA9ECACCF2260C /* SideAd.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SideAd.swift; path = Views/SideAd.swift; sourceTree = "<group>"; };
 		EA460E8DE9A88D2243C38C1D /* Legal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Legal; sourceTree = "<group>"; };
 		EDAF51AE97F09CA2D4F330ED /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
 		EE0AF3B300D17707CDBB993B /* PoseFeedbackTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PoseFeedbackTests.swift; sourceTree = "<group>"; };
+		F0195B599266C876DD33F859 /* AdvertisingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AdvertisingTests.swift; sourceTree = "<group>"; };
 		F1C2FB7E991414F275E324FC /* Media */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Media; sourceTree = "<group>"; };
 		FA1895933B5C4F071C7F3A46 /* AccountStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AccountStore.swift; path = Services/AccountStore.swift; sourceTree = "<group>"; };
 		FC1048063CAC21E1D9F5B6D8 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -109,6 +121,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				F5692B1CAEAC3AAC24ED7DEB /* Foundation.framework in Frameworks */,
+				4C3E3DB2CA4EFAA95B034012 /* WebRTC in Frameworks */,
+				F8EB51E2FE332152BD6745A9 /* GoogleMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -146,6 +160,9 @@
 				EE0AF3B300D17707CDBB993B /* PoseFeedbackTests.swift */,
 				9041D1CA4477BF72CCF69CC9 /* PracticeAccessTests.swift */,
 				5DBA39D7A09315A0B505F901 /* SubscriptionTests.swift */,
+				89A0424DEA1B169B568C1F8D /* LiveCoachTests.swift */,
+				6CAD9EF55DD7BF55DCB005D3 /* SimulationTests.swift */,
+				F0195B599266C876DD33F859 /* AdvertisingTests.swift */,
 			);
 			path = ComboFlowTests;
 			sourceTree = "<group>";
@@ -173,6 +190,8 @@
 				468C8EF8393F798C16AB8BDC /* TechniqueSimulationView.swift */,
 				731AF4F5DA8CB89FF1C2E93D /* TrainingViews.swift */,
 				CCBCD1827F6E959B3023820A /* Resources */,
+				049A886F62D5F8AEC865567C /* LiveCoach.swift */,
+				E876577901CA9ECACCF2260C /* SideAd.swift */,
 			);
 			path = ComboFlow;
 			sourceTree = "<group>";
@@ -235,6 +254,10 @@
 			dependencies = (
 			);
 			name = ComboFlow;
+			packageProductDependencies = (
+				6BBBA040833BB7F237467F16 /* WebRTC */,
+				F1C476B06C97C6408123EE8E /* GoogleMobileAds */,
+			);
 			productName = ComboFlow;
 			productReference = 56D096E2EE9384C54950F137 /* ComboFlow.app */;
 			productType = "com.apple.product-type.application";
@@ -299,6 +322,10 @@
 				Base,
 			);
 			mainGroup = E055EE510428213A2B80C755;
+			packageReferences = (
+				7DD18FE73DC4583FAD248DC8 /* XCRemoteSwiftPackageReference "WebRTC" */,
+				E5FB8F9524247D2CF481C82E /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
 			productRefGroup = 9BB5248D0F6DF61FCB7D25B9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -348,6 +375,9 @@
 				11504E2C388CBC27CE09F6BA /* PoseFeedbackTests.swift in Sources */,
 				9AE0E1704E7CC8775EC3E915 /* PracticeAccessTests.swift in Sources */,
 				93D2C80A2FFB5DE88395BF0A /* SubscriptionTests.swift in Sources */,
+				DC7A11F35FE66B29BACCEB13 /* LiveCoachTests.swift in Sources */,
+				679F4E1000456AC731777BD9 /* SimulationTests.swift in Sources */,
+				EED0A6F61E0074819E52D6F6 /* AdvertisingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,6 +412,8 @@
 				8C32C10EB1BC9785358DE9BE /* SettingsView.swift in Sources */,
 				0DE07707BFC3F3C23D3C49F6 /* TechniqueSimulationView.swift in Sources */,
 				357836B7DE8B7CD65DEF9507 /* TrainingViews.swift in Sources */,
+				F8F84B5349DA9CDED4C8087B /* LiveCoach.swift in Sources */,
+				DC0079BAD45B0B38F0750804 /* SideAd.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -662,6 +694,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7DD18FE73DC4583FAD248DC8 /* XCRemoteSwiftPackageReference "WebRTC" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stasel/WebRTC.git";
+			requirement = {
+				kind = exactVersion;
+				version = 159.0.0;
+			};
+		};
+		E5FB8F9524247D2CF481C82E /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = exactVersion;
+				version = 13.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6BBBA040833BB7F237467F16 /* WebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DD18FE73DC4583FAD248DC8 /* XCRemoteSwiftPackageReference "WebRTC" */;
+			productName = WebRTC;
+		};
+		F1C476B06C97C6408123EE8E /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E5FB8F9524247D2CF481C82E /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 897C396C10594A93C6E91129 /* Project object */;
 }

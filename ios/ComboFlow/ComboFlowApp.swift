@@ -3,17 +3,17 @@ import SwiftUI
 @main
 struct ComboFlowApp: App {
     @StateObject private var history = HistoryStore()
+    @StateObject private var adConsent = AdConsent()
     @StateObject private var subscriptions = SubscriptionStore(observeTransactions: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil)
     @StateObject private var account = AccountStore()
-    @StateObject private var practiceAccess = PracticeAccessStore()
     var body: some Scene {
         WindowGroup {
             AppRootView()
-                .environmentObject(history).environmentObject(subscriptions).environmentObject(account).environmentObject(practiceAccess)
+                .environmentObject(history).environmentObject(subscriptions).environmentObject(account)
+                .environmentObject(adConsent)
                 .preferredColorScheme(.light).foregroundStyle(CF.ink).tint(CF.accent)
                 .task {
                     history.setAccount(account.account)
-                    practiceAccess.setAccount(account.account)
                     // Hosted unit tests install their own StoreKit environment.
                     guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
                     await subscriptions.load(); await account.restoreSession(); await account.sync(history)
@@ -26,8 +26,10 @@ struct AppRootView: View {
     @EnvironmentObject private var account: AccountStore
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var subscriptions: SubscriptionStore
-    @EnvironmentObject private var practiceAccess: PracticeAccessStore
     @Environment(\.scenePhase) private var phase
+    #if DEBUG
+    @State private var previewConsent = false
+    #endif
     @State private var tab = 0
     @State private var showPaywall = false
     var body: some View {
@@ -36,7 +38,10 @@ struct AppRootView: View {
             TabView(selection: $tab) {
                 NavigationStack {
                     #if DEBUG
-                    if ProcessInfo.processInfo.arguments.contains("--screen-arm-raise") { TechniqueDetailView(technique: Technique.find("arm-raise")) }
+                    if ProcessInfo.processInfo.arguments.contains("--screen-coach-consent") {
+                        LiveCoachChoice(enabled: $previewConsent).padding()
+                    }
+                    else if ProcessInfo.processInfo.arguments.contains("--screen-arm-raise") { TechniqueDetailView(technique: Technique.find("arm-raise")) }
                     else if ProcessInfo.processInfo.arguments.contains("--screen-library") { TechniqueLibraryView() }
                     else if ProcessInfo.processInfo.arguments.contains("--screen-detail") { TechniqueDetailView(technique: Technique.find("march")) }
                     else { HomeView(showPaywall: $showPaywall) }
@@ -65,10 +70,10 @@ struct AppRootView: View {
         .onChange(of: phase) { _, value in
             if value == .background { account.lockIfNeeded() }
             if value == .active && !account.isLocked && ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
-                Task { practiceAccess.refresh(); await subscriptions.refreshEntitlements(); await account.sync(history) }
+                Task { await subscriptions.refreshEntitlements(); await account.sync(history) }
             }
         }
-        .onChange(of: account.account) { _, value in history.setAccount(value); practiceAccess.setAccount(value); Task { await account.sync(history) } }
+        .onChange(of: account.account) { _, value in history.setAccount(value); Task { await account.sync(history) } }
         .onChange(of: account.isLocked) { _, value in if !value { history.setAccount(account.account) } }
         .onAppear {
             #if DEBUG

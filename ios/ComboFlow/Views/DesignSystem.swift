@@ -7,6 +7,7 @@ enum CF {
     static let yellow = accent
     static let background = Color(red: 0.97, green: 0.97, blue: 0.94)
     static let surface = Color.white
+    static let studio = Color(red: 0.90, green: 0.956, blue: 0.93)
     static let surfaceTint = Color(red: 0.89, green: 0.94, blue: 0.89)
     static let ink = Color(red: 0.13, green: 0.20, blue: 0.17)
     static let muted = Color(red: 0.35, green: 0.41, blue: 0.37)
@@ -66,8 +67,8 @@ enum Media {
         Bundle.main.url(forResource: name, withExtension: ext, subdirectory: "Media") ?? Bundle.main.url(forResource: name, withExtension: ext)
     }
     static func poster(_ name: String) -> UIImage? {
-        // Keep supplied card previews separate from posters exported with demonstration videos.
-        guard let url = url("\(name)-preview", ext: "png") ?? url(name, ext: "jpg") ?? url(name, ext: "png") else { return nil }
+        // Only the Flo renderer supplies card previews. Bare filenames belong to legacy videos.
+        guard let url = url("\(name)-preview", ext: "png") else { return nil }
         return UIImage(contentsOfFile: url.path)
     }
 }

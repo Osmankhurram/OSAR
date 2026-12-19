@@ -47,10 +47,10 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Type check account functions
-        run: deno check supabase/functions/register-apple-revocation/index.ts supabase/functions/delete-account/index.ts
+      - name: Type check account and live coaching functions
+        run: deno check supabase/functions/*/index.ts
       - name: Run request security tests
-        run: deno test supabase/functions/_shared/security_test.ts
+        run: deno test supabase/functions/
   database:
     runs-on: ubuntu-latest
     steps:

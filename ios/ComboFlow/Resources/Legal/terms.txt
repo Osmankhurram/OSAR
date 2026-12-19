@@ -6,19 +6,23 @@ These service terms describe Combo Flow, operated by {{LEGAL_OPERATOR_NAME}}, {{
 
 The service
 
-Combo Flow provides gentle balance, strength, and mobility exercise demonstrations for seniors, camera practice, movement estimates, and a training log. Demonstrations and feedback are educational fitness aids. Camera analysis may be incomplete or inaccurate and does not measure muscle activation, strength, fall risk, injury risk, or medical conditions. A qualified exercise professional can assess movement and your circumstances in ways the app cannot.
+Combo Flow provides gentle balance, strength, mobility and chair exercise demonstrations for seniors, camera practice, movement estimates, and a training log. Demonstrations and feedback are educational fitness aids. Camera analysis may be incomplete or inaccurate and does not measure muscle activation, strength, fall risk, injury risk, or medical conditions. A qualified exercise professional can assess movement and your circumstances in ways the app cannot.
+
+Camera Coach with Flo
+
+Flo is an AI coach. Live coaching requires an active Pro subscription, Apple sign-in, an internet connection and your permission to stream live video and microphone audio to OpenAI for that set. Usage limits apply. You can still use local practice if coaching is unavailable. Flo may miss a movement or give incorrect advice. Flo cannot confirm your safety, monitor for emergencies or call for help.
 
 Training responsibly
 
-Use adequate clear space, stable footing, and controlled movement. Choose a comfortable range and pace. Keep a stable support within reach if needed. Stop if you feel pain, dizziness, or unusual symptoms. Seek appropriate professional advice if you are unsure whether training is suitable for you. Read Training safely.
+Use adequate clear space, stable footing, and controlled movement. Choose a comfortable range and pace. Use a stable chair without wheels for chair exercises. Hold a sturdy support throughout movements that call for one. Stop if you feel pain, dizziness, or unusual symptoms. Seek appropriate professional advice if you are unsure whether training is suitable for you. Read Training safely.
 
 Accounts and privacy
 
 You may use local features without an account. Optional account features require accurate information and a supported Apple sign-in. Protect access to your device and Apple account. You control whether to export your own data; do not upload or share another person's recording without appropriate permission. Our Privacy Policy explains how personal data is handled.
 
-Your complimentary exercise
+Free practice and Combo Flow Pro
 
-You can choose any exercise for one complete session with usable movement feedback without payment or a subscription. Poor tracking or an interrupted recording does not use the complimentary exercise. Further completed exercises require Pro access. This exercise does not start an automatically renewing subscription and requires no cancellation. Eligibility is stored locally on the iPhone: guest use is device-local, and signed-in use is associated with an Apple account identifier hash on that device. The current implementation does not enforce eligibility across devices. Separate subscription introductory offers are described below.
+Watch every demonstration, practice as often as you like, review your movement on your iPhone and keep a local log for free. You can slow the demonstration down and drag left or right to see the front, sides and back. Local practice never starts a subscription. All Pro plans include Camera Coach and remove ads. This version only shows test ads in development builds.
 
 Subscriptions
 
@@ -34,7 +38,7 @@ The annual target price saves 30% compared with twelve monthly payments of $30 (
 
 An eligible free trial has no subscription charge during its seven days. Unless you cancel, Apple charges the selected subscription price when the trial ends. Without an eligible trial, payment is charged to your Apple account when you confirm purchase. You can cancel anytime through iPhone Settings → your name → Subscriptions or the app's Manage subscription option. To avoid the next charge, cancel at least 24 hours before the trial or current billing period ends. Subscriptions renew automatically, and renewal charges may occur within the 24 hours before the current period ends. Deleting the app or account does not cancel billing. Apple displays the effective end date when you cancel; access follows your verified Apple entitlement. Applicable refund and consumer rights remain available.
 
-Restore Purchases is available for the Apple account used to buy access. Apple handles billing and refund requests through Report a Problem. Applicable statutory refund and withdrawal rights remain available.
+Purchases made while signed in are linked to that account for Camera Coach. If you purchased as a guest, the first account approved for Camera Coach is linked to the purchase. Contact support before deleting an account if you plan to use the same purchase with another account. Restore Purchases is available for the Apple account used to buy access. Apple handles billing and refund requests through Report a Problem. Applicable statutory refund and withdrawal rights remain available.
 
 Acceptable use and content
 

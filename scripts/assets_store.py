@@ -13,7 +13,7 @@ SIZE = (1320, 2868)
 YELLOW = '#F7CA2B'
 COPY = {
     'home': ('MOVE WELL.', 'EVERY DAY.', 'Gentle exercise for seniors. At your pace.'),
-    'library': ('SMALL MOVES.', 'DAILY PROGRESS.', 'Balance. Strength. Mobility. No equipment.'),
+    'library': ('SMALL MOVES.', 'DAILY PROGRESS.', 'Choose a seated or standing exercise.'),
     'preview': ('SEE IT.', 'THEN DO IT.', 'Watch the movement. Find your rhythm.'),
     'camera': ('MOVE AT', 'YOUR PACE.', 'Practice with on-device movement feedback.'),
     'history': ('YOUR PRACTICE.', 'YOUR PROGRESS.', 'Keep the cues that move you forward.'),

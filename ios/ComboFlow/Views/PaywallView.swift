@@ -3,6 +3,7 @@ import StoreKit
 
 struct PaywallView: View {
     @EnvironmentObject private var store: SubscriptionStore
+    @EnvironmentObject private var account: AccountStore
     @Environment(\.dismiss) private var dismiss
     @State private var selected = "combo.flow.annual"
     @State private var legal: LegalPage?
@@ -12,6 +13,7 @@ struct PaywallView: View {
         ("combo.flow.weekly", "Weekly", "$15.00", "week")
     ]
     private var selectedProduct: Product? { store.products.first { $0.id == selected } }
+    private var canOfferPro: Bool { account.cloudAvailable || AdPolicy.unitID != nil }
     private var selectedHasFreeTrial: Bool { store.hasFreeTrial(for: selected) }
     private var selectedPlan: (id: String, title: String, fallback: String, period: String) { plans.first { $0.id == selected } ?? plans[0] }
     private var purchaseTitle: String {
@@ -32,14 +34,22 @@ struct PaywallView: View {
                     Spacer()
                     CloseButton { dismiss() }
                 }
-                Text("Move well.\nEvery day.").font(CF.display(38))
-                Text(selectedHasFreeTrial ? "Start with 7 days free. Find a comfortable routine at your own pace." : "Gentle exercise for seniors. A little movement, at your own pace.")
+                Text("Camera Coach with Flo").font(CF.display(36))
+                VStack(alignment: .leading, spacing: 12) {
+                    benefit("waveform", "Hear live AI tips as you move")
+                    benefit("checkmark.circle", "Remove ads throughout the app")
+                }
+                Text("Exercises, on-device camera review and your progress log stay free.")
                     .font(.body).foregroundStyle(CF.muted)
-                VStack(alignment: .leading, spacing: 16) {
-                    benefit("figure.walk", "Balance, strength & mobility")
-                    benefit("play.rectangle", "Clear animated demonstrations")
-                    benefit("viewfinder", "On-device movement feedback")
-                    benefit("chart.xyaxis.line", "Your personal progress log")
+                if account.cloudAvailable {
+                    Text("Camera Coach requires Sign in with Apple and internet access. You choose whether to share video and microphone audio with OpenAI for each set.")
+                        .font(.subheadline).foregroundStyle(CF.muted)
+                } else if canOfferPro {
+                    Text("Camera Coach is unavailable in this build. Pro can still remove ads.")
+                        .font(.headline).foregroundStyle(CF.accent)
+                } else {
+                    Text("Camera Coach and ads are off in this build. New subscriptions are unavailable.")
+                        .font(.headline).foregroundStyle(CF.accent)
                 }
                 VStack(spacing: 12) {
                     ForEach(plans, id: \.id) { plan in
@@ -70,7 +80,7 @@ struct PaywallView: View {
                             .accessibilityValue(selected == plan.id ? "Selected" : "Not selected")
                     }
                 }
-                if store.hasPro {
+                if store.hasPro || !canOfferPro {
                     PrimaryButton(title: "Continue exercising", icon: "checkmark") { dismiss() }
                 } else {
                     if let product = selectedProduct {
@@ -80,7 +90,10 @@ struct PaywallView: View {
                     PrimaryButton(title: purchaseTitle, icon: "arrow.right") {
                         if let product = selectedProduct {
                             let expectsTrial = selectedHasFreeTrial
-                            Task { await store.purchase(product, expectingFreeTrial: expectsTrial); if store.hasPro { dismiss() } }
+                            Task {
+                                await store.purchase(product, expectingFreeTrial: expectsTrial, accountID: account.account?.cloudUserID)
+                                if store.hasPro { dismiss() }
+                            }
                         }
                     }.disabled(selectedProduct == nil || store.isLoading).opacity(selectedProduct == nil ? 0.55 : 1).accessibilityIdentifier("paywall.subscribe")
                     Text("Cancel anytime in You → Manage subscription.").font(.body).foregroundStyle(CF.muted)
@@ -106,7 +119,7 @@ struct PaywallView: View {
                         Button("Terms") { legal = .terms }.frame(maxWidth: .infinity, minHeight: 48)
                         Button("Privacy") { legal = .privacy }.frame(maxWidth: .infinity, minHeight: 48)
                     }
-                    Button("Keep exploring") { dismiss() }.frame(maxWidth: .infinity, minHeight: 48)
+                    Button(store.hasPro ? "Done" : "Keep practicing for free") { dismiss() }.frame(maxWidth: .infinity, minHeight: 48)
                 }.font(.body).foregroundStyle(CF.muted)
             }.padding(24)
         }.background(CF.background).task { await store.load(); if !store.products.isEmpty && selectedProduct == nil { selected = store.products[0].id } }

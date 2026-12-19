@@ -2,12 +2,25 @@ import XCTest
 @testable import ComboFlow
 
 final class PoseFeedbackTests: XCTestCase {
-    private let exercises = ["weight-shift", "side-step", "mini-squat", "heel-raise", "march", "arm-raise"]
+    private let exercises = [
+        "weight-shift", "side-step", "mini-squat", "heel-raise", "march", "arm-raise",
+        "seated-march", "knee-extension", "sit-to-stand", "seated-side-bend", "seated-reach", "seated-row",
+        "bicep-curl", "front-raise", "shoulder-shrug", "side-leg-raise", "hamstring-curl",
+        "side-tap", "forward-tap", "supported-knee-lift"
+    ]
 
-    func testCatalogContainsOnlyEquipmentFreeSeniorPrograms() {
+    func testCatalogCoversEveryDemonstrationAndSetup() {
+        XCTAssertEqual(Technique.catalog.count, exercises.count)
         XCTAssertEqual(Set(Technique.catalog.map(\.id)), Set(exercises))
-        XCTAssertEqual(Set(Technique.catalog.map(\.category)), ["Balance", "Strength", "Mobility"])
-        XCTAssertTrue(Technique.catalog.allSatisfy { (20...30).contains($0.durationSeconds) && $0.instructions.count == 3 })
+        XCTAssertEqual(Set(Technique.catalog.map(\.category)), ["Balance", "Strength", "Mobility", "Chair"])
+        XCTAssertEqual(Set(Technique.catalog.filter(\.requiresChair).map(\.id)),
+                       ["seated-march", "knee-extension", "sit-to-stand", "seated-side-bend", "seated-reach", "seated-row"])
+        XCTAssertEqual(Set(Technique.catalog.filter(\.usesSupport).map(\.id)),
+                       ["side-leg-raise", "hamstring-curl", "side-tap", "forward-tap", "supported-knee-lift"])
+        XCTAssertTrue(Technique.catalog.allSatisfy {
+            (20...30).contains($0.durationSeconds) && $0.instructions.count == 3 && $0.assetName == $0.id
+            && !$0.cameraGuidance.isEmpty && !TechniqueEvidence.requiredJoints(for: $0.id).isEmpty
+        })
     }
 
     func testClearExerciseMovementReturnsTrackingCoverageNotAccuracyGrade() {
@@ -21,11 +34,64 @@ final class PoseFeedbackTests: XCTestCase {
         }
     }
 
+    /// Sample complete loops at the camera's review rate, covering at least two seconds of motion.
+    /// These ideal joint projections do not simulate Vision uncertainty or camera occlusion.
+    func testRigMovementMatchesOnlyTheDemonstratedExercise() {
+        let rig = ComboTechniqueRig()
+        for technique in Technique.catalog {
+            let cycle = rig.cycleDuration(for: technique.id)
+            let duration = cycle * ceil((2 + 1.0 / 6) / cycle)
+            let count = Int((duration * 6).rounded())
+            let yaw: Double = technique.prefersAngledCamera ? 0.60 : 0
+            let frames = (0..<count).map { i -> PoseFrame in
+                let time = (Double(i) + 0.5) * duration / Double(count)
+                rig.pose(techniqueID: technique.id, time: time)
+                let projected = rig.currentJoints.mapValues { point -> PosePoint in
+                    let horizontal = Double(point.x) * cos(yaw) - Double(point.z) * sin(yaw)
+                    return .init(x: 0.28 + horizontal * 0.30, y: 0.12 + Double(point.y) * 0.30, confidence: 1)
+                }
+                return .init(time: time, joints: projected)
+            }
+            let matches = exercises.filter {
+                PoseFeedback.evaluate(frames: frames, sampledFrames: count, techniqueID: $0).score != nil
+            }
+            XCTAssertEqual(matches, [technique.id], technique.title)
+        }
+    }
+
     func testNoPoseAndStaticPosesNeverInventGrades() {
         for id in exercises {
             XCTAssertNil(PoseFeedback.evaluate(frames: [], sampledFrames: 60, techniqueID: id).score)
-            let frames = (0..<61).map { baseFrame(index: $0) }
+            let neutral = samples(for: id)[0]
+            let frames = (0..<61).map { PoseFrame(time: Double($0) * 0.2, joints: neutral.joints) }
             XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id).score, id)
+        }
+    }
+
+    func testOneTrackingGlitchCannotCountAsARepetition() {
+        for id in exercises {
+            let sample = samples(for: id)
+            let frames = sample.enumerated().map { index, frame in
+                PoseFrame(time: frame.time, joints: index == 15 ? frame.joints : sample[0].joints)
+            }
+            XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id).score, id)
+        }
+    }
+
+    func testMissingFramesCannotCreateTheAppearanceOfAHeldKneeLift() {
+        let id = "supported-knee-lift"
+        let original = samples(for: id)
+        let sampled = original.enumerated().compactMap { index, frame in
+            (6...8).contains(index % 15) ? nil : frame
+        }
+        XCTAssertNil(PoseFeedback.evaluate(frames: sampled, sampledFrames: original.count, techniqueID: id).score)
+    }
+
+    func testAboveShoulderArmLiftReceivesLowerRangeCue() {
+        for id in ["front-raise", "arm-raise"] {
+            let frames = samples(for: id, raiseDegrees: 110)
+            let result = PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id)
+            XCTAssertTrue(result.cues.joined().contains("no higher than shoulder level"), id)
         }
     }
 
@@ -63,11 +129,13 @@ final class PoseFeedbackTests: XCTestCase {
         }
     }
 
-    func testOneArmRaiseAndOneLegMarchDoNotMatchBilateralMovement() {
-        for id in ["arm-raise", "march"] {
+    func testBothSidesAreRequiredForBilateralExercise() {
+        for id in ["arm-raise", "march", "seated-march", "knee-extension", "seated-reach", "seated-row",
+                   "bicep-curl", "front-raise", "shoulder-shrug", "side-leg-raise", "hamstring-curl",
+                   "side-tap", "forward-tap", "supported-knee-lift"] {
+            let neutral = samples(for: id)[0]
             let frames = samples(for: id).map { frame -> PoseFrame in
                 var joints = frame.joints
-                let neutral = baseFrame(index: 0)
                 for key in neutral.joints.keys where key.hasPrefix("right") { joints[key] = neutral.joints[key] }
                 return .init(time: frame.time, joints: joints)
             }
@@ -75,13 +143,15 @@ final class PoseFeedbackTests: XCTestCase {
         }
     }
 
-    func testUnchangedRelativeBodyPoseDoesNotCountAsWeightShift() {
+    func testUnchangedRelativeBodyPoseDoesNotCountAsMovement() {
         let frames = (0..<61).map { index -> PoseFrame in
             let base = baseFrame(index: index)
             let shift = 0.06 * sin(Double(index) * .pi / 15)
             return .init(time: base.time, joints: base.joints.mapValues { .init(x: $0.x + shift, y: $0.y, confidence: $0.confidence) })
         }
-        XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: "weight-shift").score)
+        for id in exercises {
+            XCTAssertNil(PoseFeedback.evaluate(frames: frames, sampledFrames: frames.count, techniqueID: id).score, id)
+        }
     }
 
     func testTooShortAndOneWayMovementDoNotGrade() {
@@ -152,7 +222,7 @@ final class PoseFeedbackTests: XCTestCase {
         ])
     }
 
-    private func samples(for id: String) -> [PoseFrame] {
+    private func samples(for id: String, raiseDegrees: Double = 70) -> [PoseFrame] {
         (0..<61).map { index in
             var frame = baseFrame(index: index)
             var joints = frame.joints
@@ -162,6 +232,15 @@ final class PoseFeedbackTests: XCTestCase {
                 let p = joints[key]!
                 joints[key] = .init(x: p.x + x, y: p.y + y, confidence: p.confidence)
             }
+            // Project a seated thigh at a slight angle to the camera. A stand starts and ends seated.
+            if Technique.find(id).requiresChair {
+                let seated = id == "sit-to-stand" ? 1 - progress : 1
+                for key in joints.keys where !key.contains("Ankle") && !key.contains("Knee") {
+                    move(key, x: -0.11 * seated, y: -0.20 * seated)
+                }
+            }
+            let sides = [("left", -1.0), ("right", 1.0)]
+            let alternating = [("left", max(0, sin(phase))), ("right", max(0, -sin(phase)))]
             switch id {
             case "weight-shift":
                 for key in joints.keys where !key.contains("Ankle") { move(key, x: 0.055 * sin(phase) * (key.contains("Knee") ? 0.5 : 1)) }
@@ -178,16 +257,57 @@ final class PoseFeedbackTests: XCTestCase {
                 }
             case "heel-raise":
                 for key in joints.keys { move(key, y: 0.025 * progress) }
-            case "march":
-                for (side, lift) in [("left", max(0, sin(phase))), ("right", max(0, -sin(phase)))] {
+            case "march", "seated-march", "supported-knee-lift":
+                for (side, motion) in alternating {
+                    let lift = id == "supported-knee-lift" ? min(1, motion * 1.6) : motion
                     move(side + "Knee", y: 0.075 * lift)
                     move(side + "Ankle", y: 0.06 * lift)
                 }
-            case "arm-raise":
-                let angle = progress * 70 * .pi / 180
-                for (side, sign) in [("left", -1.0), ("right", 1.0)] {
+            case "arm-raise", "front-raise":
+                let angle = progress * raiseDegrees * .pi / 180
+                for (side, direction) in sides {
+                    let sign = id == "front-raise" ? 0.65 : direction
                     move(side + "Elbow", x: sign * 0.14 * sin(angle), y: 0.14 * (1 - cos(angle)))
                     move(side + "Wrist", x: sign * 0.28 * sin(angle), y: 0.28 * (1 - cos(angle)))
+                }
+            case "knee-extension":
+                for (side, lift) in alternating {
+                    move(side + "Ankle", x: 0.11 * lift, y: 0.15 * lift)
+                }
+            case "seated-side-bend":
+                for (side, sign) in sides {
+                    move(side + "Shoulder", x: 0.06 * sin(phase), y: -sign * 0.02 * sin(phase))
+                }
+            case "seated-reach":
+                for (side, lift) in alternating {
+                    let sign = side == "left" ? -1.0 : 1.0
+                    move(side + "Elbow", x: sign * 0.08 * lift, y: 0.11 * lift)
+                    move(side + "Wrist", x: sign * 0.16 * lift, y: 0.22 * lift)
+                }
+            case "seated-row":
+                for (side, _) in sides {
+                    move(side + "Elbow", x: 0.10 * progress, y: 0.12 * progress)
+                    move(side + "Wrist", x: 0.09 + 0.11 * progress, y: 0.14 + 0.10 * progress)
+                }
+            case "bicep-curl":
+                let bend = progress * 130 * .pi / 180
+                for (side, _) in sides {
+                    move(side + "Wrist", x: 0.09 * sin(bend), y: 0.14 * (1 - cos(bend)))
+                }
+            case "shoulder-shrug":
+                for (side, _) in sides {
+                    for part in ["Shoulder", "Elbow", "Wrist"] { move(side + part, y: 0.024 * progress) }
+                }
+            case "side-leg-raise", "side-tap", "forward-tap":
+                for (side, lift) in alternating {
+                    let direction = side == "left" && id != "forward-tap" ? -1.0 : 1.0
+                    let height = id == "side-leg-raise" ? 0.04 * lift : 0.012 * sin(lift * .pi)
+                    move(side + "Knee", x: direction * 0.07 * lift, y: height / 2)
+                    move(side + "Ankle", x: direction * 0.14 * lift, y: height)
+                }
+            case "hamstring-curl":
+                for (side, lift) in alternating {
+                    move(side + "Ankle", x: -0.11 * lift, y: 0.10 * lift)
                 }
             default: break
             }

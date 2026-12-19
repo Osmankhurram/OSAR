@@ -12,8 +12,14 @@
 <key>UILaunchScreen</key><dict/>
 <key>UIUserInterfaceStyle</key><string>Light</string>
 <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
-<key>NSCameraUsageDescription</key><string>See yourself while exercising and get movement feedback on this iPhone. Your exercise video is never uploaded.</string>
+<key>NSCameraUsageDescription</key><string>Record your exercise for review on this iPhone. If you turn on live coaching, OpenAI also receives live camera video.</string>
+<key>NSMicrophoneUsageDescription</key><string>Let Flo hear your questions during live coaching. Your microphone audio streams to OpenAI during the set. The saved video stays silent.</string>
 <key>NSFaceIDUsageDescription</key><string>Unlock your private Combo Flow training history with Face ID.</string>
+<key>GADApplicationIdentifier</key><string>$(ADMOB_APP_ID)</string>
+<key>ADMOB_NATIVE_UNIT_ID</key><string>$(ADMOB_NATIVE_UNIT_ID)</string>
+<key>GADDelayAppMeasurementInit</key><true/>
+<!-- Keep Google's test-only diagnostics popup off the exercise controls. -->
+<key>GADNativeAdValidatorEnabled</key><false/>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>SUPABASE_URL</key><string>$(SUPABASE_URL)</string>
 <key>SUPABASE_ANON_KEY</key><string>$(SUPABASE_ANON_KEY)</string>

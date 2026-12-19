@@ -13,10 +13,22 @@ enum FreeTrialPolicy {
     }
 }
 
+/// Any active purchase removes ads. Older and guest purchases are linked to
+/// the first account that uses Camera Coach by the server.
+struct ProEntitlement: Equatable {
+    let appAccountToken: UUID?
+
+    func allowsCoaching(for accountID: UUID) -> Bool {
+        appAccountToken == nil || appAccountToken == accountID
+    }
+}
+
 @MainActor final class SubscriptionStore: ObservableObject {
     static let productIDs = ["combo.flow.weekly", "combo.flow.monthly", "combo.flow.annual"]
     @Published private(set) var products: [Product] = []
-    @Published private(set) var hasPro = false
+    @Published private(set) var entitlement: ProEntitlement?
+    var hasPro: Bool { entitlement != nil }
+    @Published private(set) var hasCheckedEntitlements = false
     @Published private(set) var isLoading = false
     @Published var errorMessage: String?
     @Published private(set) var purchasePending = false
@@ -50,7 +62,7 @@ enum FreeTrialPolicy {
         }
         await refreshEntitlements()
     }
-    func purchase(_ product: Product, expectingFreeTrial: Bool = false) async {
+    func purchase(_ product: Product, expectingFreeTrial: Bool = false, accountID: UUID? = nil) async {
         guard !isLoading, Self.productIDs.contains(product.id) else { return }
         isLoading = true; errorMessage = nil; purchasePending = false
         defer { isLoading = false }
@@ -62,7 +74,9 @@ enum FreeTrialPolicy {
             }
         }
         do {
-            switch try await product.purchase() {
+            var options: Set<Product.PurchaseOption> = []
+            if let accountID { options.insert(.appAccountToken(accountID)) }
+            switch try await product.purchase(options: options) {
             case .success(.verified(let transaction)):
                 await refreshEntitlements()
                 await transaction.finish()
@@ -84,16 +98,24 @@ enum FreeTrialPolicy {
     }
     func refreshEntitlements() async {
         freeTrialProductIDs = []
-        var active = false
+        let proof = await Self.currentSubscriptionProof()
+        guard !Task.isCancelled else { return }
+        entitlement = proof?.entitlement
+        hasCheckedEntitlements = true
+        await refreshTrialEligibility()
+    }
+
+    // Read fresh StoreKit evidence for each live call. The signed transaction stays out of storage and logs.
+    static func currentSubscriptionProof() async -> (entitlement: ProEntitlement, jws: String)? {
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
-                  Self.productIDs.contains(transaction.productID), transaction.revocationDate == nil, !transaction.isUpgraded else { continue }
+                  productIDs.contains(transaction.productID), transaction.productType == .autoRenewable,
+                  transaction.revocationDate == nil, !transaction.isUpgraded else { continue }
             // StoreKit includes eligible billing-grace entitlements here even when the
             // previous billing period expired. Trust the verified current entitlement.
-            active = true
+            return (ProEntitlement(appAccountToken: transaction.appAccountToken), result.jwsRepresentation)
         }
-        hasPro = active
-        await refreshTrialEligibility()
+        return nil
     }
     private func refreshTrialEligibility() async {
         freeTrialProductIDs = []
